@@ -4,7 +4,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 
 ## Name
 
-- **Líp**: from the Czech sentence *"Umíš to i líp"* ("You can do it even better"), which the author's singing teacher used to say. The story belongs on the landing page.
+- **Líp**: from the Czech sentence _"Umíš to i líp"_ ("You can do it even better"), which the author's singing teacher used to say. The story belongs on the landing page.
 - The repository name is not final yet. Options: `lip-vocal-trainer`, `lip-voice`, `umis-to-i-lip`.
 
 ## Context
@@ -27,7 +27,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 ## Development
 
 - `npm install`, then `npm run dev` (Vite dev server; the microphone works on `localhost`).
-- `npm test` (Vitest), `npm run lint` (oxlint), `npm run build`.
+- `npm test` (Vitest), `npm run lint` (oxlint), `npm run format` (oxfmt; `npm run format:check` in CI), `npm run build`.
 - `src/pitch/`: note math (`notes.js`), detection of one frame of samples with Pitchy (`detect.js`), and the React hook that reads the microphone (`usePitch.js`).
 - `src/range/`: range measurement. A note counts only once it is held for 300 ms (`rangeTracker.js`); the range is saved in `localStorage` as MIDI note numbers (`storage.js`).
 - `src/intonation/`: intonation training. Difficulty levels with note count and tolerance in cents (`levels.js`), picking notes inside the range, away from its edges (`pickNotes.js`), splitting what is sung into notes and scoring them (`noteCollector.js`: a note ends when the singer stops or changes pitch and counts if it lasted at least 600 ms; it can be held as long as the singer likes, and its pitch is the average over the whole note except the first 150 ms). Listening has no time limit: the singer takes as long as they need (and can replay the notes), presses Done, and the last notes they sang are scored.

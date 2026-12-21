@@ -25,6 +25,9 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Lint
         run: npm run lint -- --format=github
+      - name: Format
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run format:check
       - name: Test
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
