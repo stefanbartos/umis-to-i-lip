@@ -99,6 +99,15 @@ body {
   border: none;
   border-radius: 999px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.app__nav-icon {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  flex: none;
 }
 
 .app__nav-button[aria-current='page'] {

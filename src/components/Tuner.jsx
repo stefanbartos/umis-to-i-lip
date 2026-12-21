@@ -1,3 +1,4 @@
+import { useNoteNames } from '../settings/notation.js'
 import './Tuner.css'
 
 // Within this many cents of the note counts as in tune on this screen.
@@ -11,6 +12,7 @@ function verdict(cents) {
 
 // Shows the sung note and a needle from -50 (flat) to +50 cents (sharp).
 export function Tuner({ reading }) {
+  const { parts } = useNoteNames()
   if (!reading) {
     return (
       <div className="tuner tuner--silent">
@@ -21,7 +23,8 @@ export function Tuner({ reading }) {
     )
   }
 
-  const { name, octave, cents, frequency } = reading
+  const { midi, cents, frequency } = reading
+  const { name, mark } = parts(midi)
   const { key, label } = verdict(cents)
   const sign = cents > 0 ? '+' : ''
 
@@ -29,7 +32,7 @@ export function Tuner({ reading }) {
     <div className={`tuner tuner--${key}`}>
       <p className="tuner__note">
         {name}
-        <sub>{octave}</sub>
+        {mark && <sub>{mark}</sub>}
       </p>
       <p className="tuner__verdict">
         {label} <span className="tuner__cents">{sign}{cents} cents</span>

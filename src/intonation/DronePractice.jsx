@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { startDrone, stopDrone } from '../audio/player.js'
-import { midiToLabel } from '../pitch/notes.js'
+import { useNoteNames } from '../settings/notation.js'
 import { pickNotes } from './pickNotes.js'
 import { PitchTrace } from './PitchTrace.jsx'
 import { TargetMeter } from './TargetMeter.jsx'
@@ -14,6 +14,7 @@ const GRAPH_PADDING = 1.5
 // The graph scrolls and shows how far the voice is from the note.
 // Needs headphones: with speakers, the microphone hears the note itself.
 export function DronePractice({ range, level, reading, onStop }) {
+  const { label: noteLabel } = useNoteNames()
   const [target, setTarget] = useState(() => pickNotes(range, level)[0])
   const [startedAt, setStartedAt] = useState(() => performance.now())
   const [now, setNow] = useState(0)
@@ -53,7 +54,7 @@ export function DronePractice({ range, level, reading, onStop }) {
 
   return (
     <section className="intonation">
-      <p className="intonation__status">Sing along: {midiToLabel(target)}</p>
+      <p className="intonation__status">Sing along: {noteLabel(target)}</p>
 
       <PitchTrace
         targets={[target]}
