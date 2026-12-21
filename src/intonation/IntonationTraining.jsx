@@ -10,9 +10,10 @@ import { PitchTrace } from './PitchTrace.jsx'
 import { TargetMeter } from './TargetMeter.jsx'
 import './IntonationTraining.css'
 
-// Time the singer gets to sing the notes back, in ms. Notes can be held as long as they like;
-// listening ends early once every note has been sung (and the last one has ended), or on Done.
-const listenTime = (noteCount) => 6000 + noteCount * 4000
+// There is no time limit: the singer takes as long as they need to find the notes and presses Done.
+// The last notes they sang are scored, so they can keep correcting themselves.
+// While listening, the graph scrolls and shows this much of the past, in ms.
+const WINDOW_MS = 10000
 
 // The app plays notes, then listens while the singer repeats them, then shows how close they were.
 // The microphone ignores everything while the reference is playing, so it doesn't hear the speakers.
@@ -25,7 +26,9 @@ export function IntonationTraining({ range, onMeasureRange }) {
   const [targets, setTargets] = useState([])
   const [sung, setSung] = useState([])
   const [points, setPoints] = useState([])
-  const round = useRef({ id: 0, collector: null, startedAt: 0, sung: [], targets: [] })
+  const [elapsed, setElapsed] = useState(0)
+  const [replaying, setReplaying] = useState(false)
+  const round = useRef({ id: 0, collector: null, startedAt: 0, sung: [], targets: [], paused: false })
   const level = levelById(levelId)
   const drone = droneWanted && level.notes === 1
 
@@ -34,7 +37,10 @@ export function IntonationTraining({ range, onMeasureRange }) {
     if (r.id !== id) return
     r.id += 1 // ignore any later readings or timers of this round
     const last = r.collector?.flush()
-    if (last && r.sung.length < r.targets.length) setSung((r.sung = [...r.sung, last.pitch]))
+    if (last) r.sung = [...r.sung, last.pitch]
+    // Score the last attempt: the last notes sung, one per target.
+    setSung(r.sung.slice(-r.targets.length))
+    setElapsed(performance.now() - r.startedAt)
     setPhase('results')
   }
 
@@ -43,6 +49,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
     setTargets(notes)
     setSung([])
     setPoints([])
+    setElapsed(0)
     setPhase('playing')
     await playNotes(notes)
     if (round.current.id !== id) return
@@ -52,13 +59,34 @@ export function IntonationTraining({ range, onMeasureRange }) {
       startedAt: performance.now(),
       sung: [],
       targets: notes,
+      paused: false,
     })
     setPhase('listening')
-    setTimeout(() => finish(id), listenTime(notes.length))
   }
 
+  // Plays the notes again mid-attempt. The microphone ignores the playback, as before.
+  const replay = async () => {
+    const r = round.current
+    const id = r.id
+    r.paused = true
+    const held = r.collector.flush() // a note held up to now still counts as an attempt
+    if (held) setSung((r.sung = [...r.sung, held.pitch]))
+    setReplaying(true)
+    await playNotes(r.targets)
+    if (r.id !== id) return
+    r.paused = false
+    setReplaying(false)
+  }
+
+  // Keep the graph scrolling even while the singer is silent.
   useEffect(() => {
     if (phase !== 'listening') return
+    const timer = setInterval(() => setElapsed(performance.now() - round.current.startedAt), 100)
+    return () => clearInterval(timer)
+  }, [phase])
+
+  useEffect(() => {
+    if (phase !== 'listening' || round.current.paused) return
     const r = round.current
     const now = performance.now()
     const t = now - r.startedAt
@@ -68,8 +96,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
     if (!note) return
     r.sung = [...r.sung, note.pitch]
     setSung(r.sung)
-    if (r.sung.length >= targets.length) finish(r.id)
-  }, [reading, phase, targets.length])
+  }, [reading, phase])
 
   // Stop timers and playback-waits from touching state after leaving the screen.
   useEffect(
@@ -89,6 +116,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
   const quit = () => {
     round.current.id += 1
     stop()
+    setReplaying(false)
     setPhase('setup')
   }
 
@@ -151,7 +179,6 @@ export function IntonationTraining({ range, onMeasureRange }) {
     return <DronePractice range={range} level={level} reading={reading} onStop={quit} />
   }
 
-  const durationMs = listenTime(targets.length)
   const results = targets.map((target, i) =>
     sung[i] === undefined ? null : scoreNote(target, sung[i], level.toleranceCents),
   )
@@ -160,17 +187,31 @@ export function IntonationTraining({ range, onMeasureRange }) {
     <section className="intonation">
       <p className="intonation__status" aria-live="polite">
         {phase === 'playing' && 'Listen…'}
-        {phase === 'listening' &&
-          `Sing it back${targets.length > 1 ? ` – note ${Math.min(sung.length + 1, targets.length)} of ${targets.length}` : ''}`}
+        {phase === 'listening' && (replaying ? 'Listen…' : 'Sing it back – take your time, then press Done')}
         {phase === 'results' && `${results.filter((r) => r?.inTune).length} of ${targets.length} in tune`}
       </p>
 
-      <PitchTrace targets={targets} toleranceCents={level.toleranceCents} points={points} durationMs={durationMs} />
+      {phase === 'listening' ? (
+        <PitchTrace
+          targets={targets}
+          toleranceCents={level.toleranceCents}
+          points={points}
+          durationMs={WINDOW_MS}
+          windowEndMs={Math.max(elapsed, WINDOW_MS)}
+        />
+      ) : (
+        <PitchTrace
+          targets={targets}
+          toleranceCents={level.toleranceCents}
+          points={points}
+          durationMs={Math.max(elapsed, 1000)}
+        />
+      )}
 
       {phase === 'listening' && (
         <TargetMeter
           reading={reading}
-          target={targets[Math.min(sung.length, targets.length - 1)]}
+          target={targets[sung.length % targets.length]}
           toleranceCents={level.toleranceCents}
         />
       )}
@@ -205,9 +246,14 @@ export function IntonationTraining({ range, onMeasureRange }) {
           </>
         )}
         {phase === 'listening' && (
-          <button type="button" className="app__button" onClick={() => finish(round.current.id)}>
-            Done
-          </button>
+          <>
+            <button type="button" className="app__button" onClick={() => finish(round.current.id)} disabled={replaying}>
+              Done
+            </button>
+            <button type="button" className="app__button app__button--secondary" onClick={replay} disabled={replaying}>
+              Play again
+            </button>
+          </>
         )}
         <button type="button" className="app__button app__button--secondary" onClick={quit}>
           {phase === 'results' ? 'Change level' : 'Stop'}
