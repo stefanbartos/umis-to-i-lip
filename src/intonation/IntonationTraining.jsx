@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { playNotes, unlockAudio } from '../audio/player.js'
+import { Scale } from '../components/Tuner.jsx'
 import { midiToLabel } from '../pitch/notes.js'
 import { usePitch } from '../pitch/usePitch.js'
 import { LEVELS, levelById } from './levels.js'
@@ -149,6 +150,14 @@ export function IntonationTraining({ range, onMeasureRange }) {
 
       <PitchTrace targets={targets} toleranceCents={level.toleranceCents} points={points} durationMs={durationMs} />
 
+      {phase === 'listening' && (
+        <TargetMeter
+          reading={reading}
+          target={targets[Math.min(sung.length, targets.length - 1)]}
+          toleranceCents={level.toleranceCents}
+        />
+      )}
+
       {phase === 'results' && (
         <ol className="intonation__results">
           {targets.map((target, i) => {
@@ -188,5 +197,26 @@ export function IntonationTraining({ range, onMeasureRange }) {
         </button>
       </div>
     </section>
+  )
+}
+
+// How far the voice is from the note to sing right now: a needle over the in-tune band.
+const METER_SPAN_CENTS = 100
+
+function TargetMeter({ reading, target, toleranceCents }) {
+  const cents = reading ? Math.round((reading.midi + reading.cents / 100 - target) * 100) : null
+  const verdict = cents === null ? 'silent' : Math.abs(cents) <= toleranceCents ? 'in' : 'out'
+  const text =
+    cents === null
+      ? 'Sing…'
+      : verdict === 'in'
+        ? 'In tune'
+        : `${cents > 0 ? '+' : ''}${cents} cents · ${cents < 0 ? 'too low' : 'too high'}`
+
+  return (
+    <div className={`meter meter--${verdict}`}>
+      <p className="meter__text">{text}</p>
+      <Scale cents={cents ?? undefined} band={toleranceCents} span={METER_SPAN_CENTS} />
+    </div>
   )
 }

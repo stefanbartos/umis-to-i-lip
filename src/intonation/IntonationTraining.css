@@ -140,3 +140,30 @@
 .trace__point--out {
   fill: var(--off);
 }
+
+.meter {
+  --verdict-color: var(--muted);
+  display: grid;
+  justify-items: center;
+  inline-size: 100%;
+}
+
+.meter--in {
+  --verdict-color: var(--in-tune);
+}
+
+.meter--out {
+  --verdict-color: var(--off);
+}
+
+.meter .tuner__scale {
+  block-size: 3rem;
+  margin-block: 0.5rem 0;
+}
+
+.meter__text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--verdict-color);
+  font-variant-numeric: tabular-nums;
+}

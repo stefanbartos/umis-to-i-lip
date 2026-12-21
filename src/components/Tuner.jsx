@@ -40,10 +40,12 @@ export function Tuner({ reading }) {
   )
 }
 
-function Scale({ cents }) {
+// A needle on a scale from -span to +span cents, with the in-tune band around the centre.
+// Needles further out than the span stop at the edge.
+export function Scale({ cents, band = IN_TUNE_CENTS, span = 50 }) {
   return (
-    <div className="tuner__scale" aria-hidden="true">
-      <div className="tuner__band" style={{ '--band': IN_TUNE_CENTS }} />
+    <div className="tuner__scale" aria-hidden="true" style={{ '--band': band, '--span': span }}>
+      <div className="tuner__band" />
       <div className="tuner__tick tuner__tick--center" />
       {cents !== undefined && <div className="tuner__needle" style={{ '--cents': cents }} />}
       <span className="tuner__label tuner__label--flat">♭</span>
