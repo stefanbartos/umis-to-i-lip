@@ -3,6 +3,7 @@ import { Tuner } from './components/Tuner.jsx'
 import { usePitch } from './pitch/usePitch.js'
 import { IntonationTraining } from './intonation/IntonationTraining.jsx'
 import { RangeMeasurement } from './range/RangeMeasurement.jsx'
+import { WarmUp } from './warmup/WarmUp.jsx'
 import { loadRange, saveRange } from './range/storage.js'
 import { loadNotation, NotationContext, saveNotation } from './settings/notation.js'
 import { Settings } from './settings/Settings.jsx'
@@ -11,6 +12,7 @@ import { Songs } from './songs/Songs.jsx'
 import { useView } from './navigation/useView.js'
 
 const VIEWS = [
+  { id: 'warmup', label: 'Warm-up' },
   { id: 'range', label: 'Range' },
   { id: 'intonation', label: 'Intonation' },
   { id: 'songs', label: 'Songs' },
@@ -23,7 +25,7 @@ export default function App() {
   const [range, setRange] = useState(loadRange)
   const [notation, setNotation] = useState(loadNotation)
   // Range measurement comes first: everything else depends on it.
-  const [view, setView] = useView(VIEW_IDS, range ? 'intonation' : 'range')
+  const [view, setView] = useView(VIEW_IDS, range ? 'warmup' : 'range')
 
   return (
     <NotationContext value={notation}>
@@ -48,6 +50,7 @@ export default function App() {
           ))}
         </nav>
 
+        {view === 'warmup' && <WarmUp range={range} onMeasureRange={() => setView('range')} />}
         {view === 'range' && <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />}
         {view === 'intonation' && <IntonationTraining range={range} onMeasureRange={() => setView('range')} />}
         {view === 'songs' && <Songs />}

@@ -61,3 +61,47 @@ export function stopDrone() {
   d.triggerRelease()
   setTimeout(() => d.dispose(), 1000)
 }
+
+// Warm-up accompaniment: the root chord sounds alone for CHORD_LEAD_IN as a cue, then stays
+// under the melody (the exercise's pattern), then REST_SECONDS of silence to breathe.
+const CHORD_LEAD_IN = 0.8
+const REST_SECONDS = 1.2
+const toFrequency = (midi) => Tone.Frequency(midi, 'midi').toFrequency()
+
+// Plays one step of a warm-up exercise. Resolves when the step (including the rest) is over,
+// or straight away when `signal` aborts, which also silences it.
+export async function playPattern({ pattern, noteSeconds }, root, chord, signal) {
+  await Tone.start()
+  if (signal?.aborted) return
+
+  // Fresh synths per step: disposing them is the reliable way to cancel notes already scheduled.
+  const melody = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: 'triangle' },
+    envelope: { attack: 0.02, decay: 0.15, sustain: 0.6, release: 0.15 },
+    volume: -8,
+  }).toDestination()
+  const harmony = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: 'sine' },
+    envelope: { attack: 0.05, decay: 0.3, sustain: 0.5, release: 0.6 },
+    volume: -18,
+  }).toDestination()
+
+  const start = Tone.now() + 0.05
+  const melodyStart = start + CHORD_LEAD_IN
+  const melodyEnd = melodyStart + pattern.length * noteSeconds
+  harmony.triggerAttackRelease(chord.map(toFrequency), melodyEnd - start, start)
+  pattern.forEach((semitones, i) => {
+    melody.triggerAttackRelease(toFrequency(root + semitones), noteSeconds * 0.9, melodyStart + i * noteSeconds)
+  })
+
+  await new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timer)
+      resolve()
+    }
+    const timer = setTimeout(finish, (melodyEnd - start + REST_SECONDS) * 1000)
+    signal?.addEventListener('abort', finish)
+  })
+  melody.dispose()
+  harmony.dispose()
+}
