@@ -1,0 +1,80 @@
+# AGENTS.md — Líp
+
+A web app for voice training for singers. This file sums up what was agreed during brainstorming, so an agent knows what it is building and why.
+
+## Name
+
+- **Líp**: from the Czech sentence *"Umíš to i líp"* ("You can do it even better"), which the author's singing teacher used to say. The story belongs on the landing page.
+- The repository name is not final yet. Options: `lip-vocal-trainer`, `lip-voice`, `umis-to-i-lip`.
+
+## Context
+
+- The author (Stefan) is a singer and is building this solo. He is also the first user and tester.
+- The main problem the app solves: a singer has no one to play reference tones **in their own range** while also telling them whether they are singing **in tune**.
+- Target audience: beginners and advanced singers. We start with the author and a few singers he knows, though. Singing teachers come later.
+- Competitors: Singing Carrots, Yousician. What sets Líp apart: a custom-built warm-up, guided by voice, that knows the singer's range.
+
+## Platform and stack
+
+- **Web only**, mainly on laptops. No native app.
+- **React + Vite**.
+- **Pitchy**: pitch detection (don't reinvent it).
+- **Tone.js**: playing tones and scales, transposing by a semitone.
+- **Plain JavaScript is enough.** Detecting the pitch of a single voice (~30 times per second, a few thousand samples) is light work for a modern laptop.
+- Run pitch detection on the **main thread** first: read the microphone through an `AnalyserNode` about 30 times per second and pass the samples to Pitchy. Move it to an **AudioWorklet** only if the screen actually stutters (measure first).
+- Consider **WebAssembly** only for voice timbre analysis (a trained model). Measure first, and rewrite only if it is actually slow.
+
+## Modules
+
+1. **Range measurement (config)**: the first step after launch. The app listens and finds the lowest and highest note the singer can reach. Everything else depends on it: where the warm-up starts, how high it climbs, which notes the intonation training uses.
+2. **Warm-up**: the user builds a routine from exercises (e.g. lip roll, humming). The app tells the singer by voice what comes next, plays the accompaniment, and moves the exercise up (and down) by a semitone within the singer's range. The warm-up **does not judge intonation**: its purpose is to warm up the voice, not to train pitch. Staying in tune is the singer's own business here. The warm-up **does not use the microphone**.
+3. **Intonation training**: the app plays a note or a sequence of notes, the singer repeats it, and the app shows how far off or how close they were. The user picks the difficulty (number of notes, etc.) to match their level.
+4. **Songs**: lyrics and chords to play along with. (See licensing below.)
+
+**Core and priority:** the warm-up and intonation training, both built around the singer's range. The warm-up plays an accompaniment in that range; intonation training is where the singer sees whether they are in tune. Songs and the rest come later.
+
+## Implementation order (MVP)
+
+1. Microphone → pitch detection → on screen, the note name and a needle (sharp / flat / in tune).
+2. Range measurement (the same thing + remember min/max).
+3. Intonation (the same thing + play a reference note first).
+4. Warm-up with semitone steps and voice guidance (the most work).
+5. Songs.
+6. Bonus: voice timbre recognition.
+
+## UI: the warm-up screen
+
+- At the top, the current exercise in large type (e.g. "Lip roll: ascending").
+- In the middle: progress through the routine, e.g. which exercise is running now and how many are left. No intonation feedback (see Modules).
+- At the bottom, a few large buttons: Start, Pause, Next exercise.
+- Minimal controls: a singer doesn't want to dig through menus mid-song.
+
+## UI: intonation feedback
+
+- A line for the voice running left to right, with soft bands for the target notes behind it. Inside a band = green, outside = orange.
+
+## Audio: technical notes
+
+- In `getUserMedia`, **turn off** browser processing: `echoCancellation: false`, `noiseSuppression: false`, `autoGainControl: false`. Otherwise the signal gets distorted (especially the timbre).
+- Bluetooth headphones add latency that ruins intonation exercises. Recommend wired headphones or speakers.
+- A built-in laptop microphone is fine for basic tuning.
+- With browser processing off, the microphone also hears what the speakers play. In intonation training, **play the reference first, then listen**; don't listen while the reference is playing, or the detector may lock onto it instead of the voice.
+- Rules for when a pitch counts as detected (detector confidence, how long a note must be held) and how close counts as in tune (tolerance in cents per difficulty level) are decided while building intonation training.
+
+## Later bonus: voice timbre
+
+- Goal: tell apart, for example, throaty singing from a well-placed (resonant) voice.
+- Indicators: the singer's formant (~3 kHz) in a well-placed voice; a more pressed, harsher sound in throaty singing.
+- Doing this reliably needs a model trained on labeled recordings, a quality input (XLR through an audio interface, or a good USB microphone), and browser processing turned off.
+- **Not for the first version.**
+
+## Licensing (songs)
+
+- Chord progressions on their own are not a problem.
+- **Lyrics of well-known songs are copyrighted.** Publishing them requires a license (in Slovakia through SOZA, or services such as LyricFind).
+- Safe options: folk songs, original songs, or songs the user adds only for themselves.
+- This is not legal advice. Verify before launch.
+
+## Ideas for later
+
+- A teacher builds a warm-up and sends it to students via a link.
