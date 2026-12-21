@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { playPattern, unlockAudio } from '../audio/player.js'
-import { midiToLabel } from '../pitch/notes.js'
+import { useNoteNames } from '../settings/notation.js'
 import { directionById, exerciseById } from './exercises.js'
 import { RoutineEditor } from './RoutineEditor.jsx'
 import { loadRoutine, saveRoutine } from './routine.js'
@@ -11,6 +11,7 @@ import './WarmUp.css'
 // The warm-up screen: exercise at the top, progress in the middle, a few large buttons at the bottom.
 // It doesn't use the microphone and doesn't judge intonation: it's for warming up.
 export function WarmUp({ range, onMeasureRange }) {
+  const { label: noteLabel } = useNoteNames()
   const [routine, setRoutine] = useState(loadRoutine)
   const [state, setState] = useState(null) // runner state, null when not running
   const runner = useRef(null)
@@ -87,7 +88,7 @@ export function WarmUp({ range, onMeasureRange }) {
         <div className="warmup__progress">
           <p className="warmup__key">
             <span className="warmup__key-label">Starting note</span>
-            {midiToLabel(state.roots[state.stepIndex])}
+            {noteLabel(state.roots[state.stepIndex])}
           </p>
           <progress max={state.roots.length} value={state.stepIndex + (state.status === 'playing' ? 1 : 0)} />
           <p className="warmup__counts">
