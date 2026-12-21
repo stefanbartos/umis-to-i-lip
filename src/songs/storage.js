@@ -1,16 +1,22 @@
 // The singer's own songs, kept in the browser (no backend yet).
-// Lyrics of well-known songs are copyrighted, so the app ships no lyrics: the singer
-// pastes in the text they practise from, for themselves only.
+// Lyrics of well-known songs are copyrighted: only ship lyrics the author holds a license for.
+import chlapZKriza from './lyrics/chlap-z-kriza.txt?raw'
 
 const KEY = 'lip.songs'
 
-// Songs the author practises. Only titles: the singer adds lyrics and chords.
+// Songs the author practises. Lyrics the app doesn't ship are added by the singer.
 export const STARTER_SONGS = [
-  { id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: 'City Tobias' },
+  { id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: 'City Tobias', body: chlapZKriza },
   { id: 'ak-nie-si-moja', title: 'Ak nie si moja', artist: 'Elán' },
   { id: 'voda-co-ma-drzi-nad-vodou', title: 'Voda, čo ma drží nad vodou', artist: 'Elán' },
   { id: 'i-only-want-to-say', title: 'I Only Want to Say (Gethsemane)', artist: 'Jesus Christ Superstar' },
-].map((song) => ({ ...song, body: '', transpose: 0 }))
+].map((song) => ({ body: '', ...song, transpose: 0 }))
+
+// A starter song the singer hasn't filled in yet gets the lyrics the app now ships.
+function withStarterLyrics(song) {
+  const starter = STARTER_SONGS.find((s) => s.id === song.id)
+  return starter && !song.body.trim() ? { ...song, body: starter.body } : song
+}
 
 function isSong(value) {
   return (
@@ -24,7 +30,7 @@ function isSong(value) {
 export function loadSongs(storage = globalThis.localStorage) {
   try {
     const value = JSON.parse(storage.getItem(KEY))
-    if (Array.isArray(value)) return value.filter(isSong).map((s) => ({ artist: '', ...s }))
+    if (Array.isArray(value)) return value.filter(isSong).map((s) => withStarterLyrics({ artist: '', ...s }))
   } catch {
     // Missing or broken data: start with the starter songs.
   }

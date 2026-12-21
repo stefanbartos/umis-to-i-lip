@@ -33,3 +33,19 @@ describe('song storage', () => {
     expect(loadSongs(storage)).toEqual(STARTER_SONGS)
   })
 })
+
+describe('starter lyrics', () => {
+  it('fills in lyrics for a saved starter song that has none', () => {
+    const storage = memoryStorage()
+    saveSongs([{ id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: '', body: '', transpose: 1 }], storage)
+    const [song] = loadSongs(storage)
+    expect(song.body).toContain('Kríž a na kríži')
+    expect(song.transpose).toBe(1)
+  })
+
+  it('keeps lyrics the singer wrote', () => {
+    const storage = memoryStorage()
+    saveSongs([{ id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: '', body: '[C]mine', transpose: 0 }], storage)
+    expect(loadSongs(storage)[0].body).toBe('[C]mine')
+  })
+})
