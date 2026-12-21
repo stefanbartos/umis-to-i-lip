@@ -7,10 +7,12 @@ import { loadRange, saveRange } from './range/storage.js'
 import { loadNotation, NotationContext, saveNotation } from './settings/notation.js'
 import { Settings } from './settings/Settings.jsx'
 import { GearIcon } from './icons/GearIcon.jsx'
+import { Songs } from './songs/Songs.jsx'
 
 const VIEWS = [
   { id: 'range', label: 'Range' },
   { id: 'intonation', label: 'Intonation' },
+  { id: 'songs', label: 'Songs' },
   { id: 'tuner', label: 'Tuner' },
   { id: 'settings', label: 'Settings', icon: <GearIcon className="app__nav-icon" /> },
 ]
@@ -46,6 +48,7 @@ export default function App() {
 
         {view === 'range' && <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />}
         {view === 'intonation' && <IntonationTraining range={range} onMeasureRange={() => setView('range')} />}
+        {view === 'songs' && <Songs />}
         {view === 'tuner' && <TunerView />}
         {view === 'settings' && (
           <Settings notation={notation} onNotationChange={(n) => setNotation(saveNotation(n))} />
