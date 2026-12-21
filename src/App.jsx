@@ -4,43 +4,52 @@ import { usePitch } from './pitch/usePitch.js'
 import { IntonationTraining } from './intonation/IntonationTraining.jsx'
 import { RangeMeasurement } from './range/RangeMeasurement.jsx'
 import { loadRange, saveRange } from './range/storage.js'
+import { loadNotation, NotationContext, saveNotation } from './settings/notation.js'
+import { Settings } from './settings/Settings.jsx'
 
 const VIEWS = [
   { id: 'range', label: 'Range' },
   { id: 'intonation', label: 'Intonation' },
   { id: 'tuner', label: 'Tuner' },
+  { id: 'settings', label: 'Settings' },
 ]
 
 export default function App() {
   const [range, setRange] = useState(loadRange)
+  const [notation, setNotation] = useState(loadNotation)
   // Range measurement comes first: everything else depends on it.
   const [view, setView] = useState(() => (range ? 'intonation' : 'range'))
 
   return (
-    <main className="app">
-      <header>
-        <h1>Líp</h1>
-        <p className="app__tagline">Umíš to i líp.</p>
-      </header>
+    <NotationContext value={notation}>
+      <main className="app">
+        <header>
+          <h1>Líp</h1>
+          <p className="app__tagline">Umíš to i líp.</p>
+        </header>
 
-      <nav className="app__nav" aria-label="Sections">
-        {VIEWS.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            className="app__nav-button"
-            aria-current={view === id ? 'page' : undefined}
-            onClick={() => setView(id)}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
+        <nav className="app__nav" aria-label="Sections">
+          {VIEWS.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              className="app__nav-button"
+              aria-current={view === id ? 'page' : undefined}
+              onClick={() => setView(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
 
-      {view === 'range' && <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />}
-      {view === 'intonation' && <IntonationTraining range={range} onMeasureRange={() => setView('range')} />}
-      {view === 'tuner' && <TunerView />}
-    </main>
+        {view === 'range' && <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />}
+        {view === 'intonation' && <IntonationTraining range={range} onMeasureRange={() => setView('range')} />}
+        {view === 'tuner' && <TunerView />}
+        {view === 'settings' && (
+          <Settings notation={notation} onNotationChange={(n) => setNotation(saveNotation(n))} />
+        )}
+      </main>
+    </NotationContext>
   )
 }
 

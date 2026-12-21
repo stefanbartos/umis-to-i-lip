@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { playNotes, unlockAudio } from '../audio/player.js'
-import { midiToLabel } from '../pitch/notes.js'
+import { useNoteNames } from '../settings/notation.js'
 import { usePitch } from '../pitch/usePitch.js'
 import { LEVELS, levelById } from './levels.js'
 import { createNoteCollector, scoreNote } from './noteCollector.js'
@@ -18,6 +18,7 @@ const WINDOW_MS = 10000
 // The app plays notes, then listens while the singer repeats them, then shows how close they were.
 // The microphone ignores everything while the reference is playing, so it doesn't hear the speakers.
 export function IntonationTraining({ range, onMeasureRange }) {
+  const { label: noteLabel } = useNoteNames()
   const { status, error, reading, start, stop } = usePitch()
   const [levelId, setLevelId] = useState('easy')
   const [phase, setPhase] = useState('setup') // setup | playing | listening | results | drone
@@ -223,7 +224,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
             const verdict = !r ? 'missed' : r.inTune ? 'in' : 'out'
             return (
               <li key={i} className={`intonation__result intonation__result--${verdict}`}>
-                <span className="intonation__result-target">{midiToLabel(target)}</span>
+                <span className="intonation__result-target">{noteLabel(target)}</span>
                 <span>
                   {!r && 'Not sung'}
                   {r && `${r.cents > 0 ? '+' : ''}${r.cents} cents · ${r.inTune ? 'In tune' : r.cents < 0 ? 'Flat' : 'Sharp'}`}

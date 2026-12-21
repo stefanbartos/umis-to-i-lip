@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { midiToLabel } from '../pitch/notes.js'
+import { useNoteNames } from '../settings/notation.js'
 import { usePitch } from '../pitch/usePitch.js'
 import { createRangeTracker } from './rangeTracker.js'
 import './RangeMeasurement.css'
@@ -12,6 +12,7 @@ function semitoneCount({ lowest, highest }) {
 // Listens while the singer slides to their lowest and highest note.
 // `saved` is the range stored earlier (or null); `onSave` receives { lowest, highest }.
 export function RangeMeasurement({ saved, onSave }) {
+  const { label: noteLabel } = useNoteNames()
   const { status, error, reading, start, stop } = usePitch()
   const tracker = useRef(null)
   const [range, setRange] = useState(null)
@@ -44,7 +45,7 @@ export function RangeMeasurement({ saved, onSave }) {
           <>
             <p className="range__label">Your range</p>
             <p className="range__result">
-              {midiToLabel(saved.lowest)} – {midiToLabel(saved.highest)}
+              {noteLabel(saved.lowest)} – {noteLabel(saved.highest)}
             </p>
             <p className="range__hint">{semitoneCount(saved)}</p>
           </>
@@ -74,7 +75,7 @@ export function RangeMeasurement({ saved, onSave }) {
       </p>
 
       <p className={`range__current${held !== null ? ' range__current--held' : ''}`}>
-        {reading ? midiToLabel(reading.midi) : '–'}
+        {reading ? noteLabel(reading.midi) : '–'}
       </p>
       <p className="range__hint">
         {held !== null ? 'Holding – counted' : 'A note counts once you hold it for a moment.'}
@@ -83,11 +84,11 @@ export function RangeMeasurement({ saved, onSave }) {
       <dl className="range__extremes">
         <div>
           <dt>Lowest</dt>
-          <dd>{range ? midiToLabel(range.lowest) : '–'}</dd>
+          <dd>{range ? noteLabel(range.lowest) : '–'}</dd>
         </div>
         <div>
           <dt>Highest</dt>
-          <dd>{range ? midiToLabel(range.highest) : '–'}</dd>
+          <dd>{range ? noteLabel(range.highest) : '–'}</dd>
         </div>
       </dl>
 

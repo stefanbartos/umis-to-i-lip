@@ -1,0 +1,60 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 32rem;
+}
+
+.settings__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.settings__legend {
+  margin-block-end: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.settings__option {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  border: 2px solid color-mix(in oklab, var(--muted) 30%, transparent);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.settings__option:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+
+.settings__option:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.settings__option input {
+  accent-color: var(--accent);
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+}
+
+.settings__option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.settings__hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+}

@@ -1,5 +1,6 @@
 // Note math: frequency <-> MIDI note number <-> note name + cents.
-// Note names use the English convention (B, not the Czech/Slovak H).
+// midiToName gives the internal English name (C#, B) and scientific octave (C4 = middle C).
+// What the singer sees is formatted by noteParts / midiToLabel in the chosen notation.
 
 export const A4_FREQUENCY = 440
 const A4_MIDI = 69
@@ -27,8 +28,33 @@ export function frequencyToNote(frequency, a4 = A4_FREQUENCY) {
   return { midi, cents, ...midiToName(midi) }
 }
 
-// "C4", "F#2" …
-export function midiToLabel(midi) {
+export const NOTATIONS = {
+  // Scientific pitch notation: middle C = C4, A 440 Hz = A4.
+  scientific: { label: 'International', example: 'C4, F#3, B4' },
+  // Helmholtz, as taught in Slovakia and Czechia: middle C = c1, B natural = h, sharps as -is.
+  helmholtz: { label: 'Slovak / Czech', example: 'c1, fis, h1' },
+}
+export const DEFAULT_NOTATION = 'helmholtz'
+
+const HELMHOLTZ_NAMES = ['c', 'cis', 'd', 'dis', 'e', 'f', 'fis', 'g', 'gis', 'a', 'ais', 'h']
+const SUBSCRIPT_DIGITS = '₀₁₂₃₄₅₆₇₈₉'
+
+// The pieces of a note name in a notation: { name, mark, below }.
+// `mark` is the octave digit(s); `below` means it belongs under the letter (Helmholtz C₁, the contra octave).
+export function noteParts(midi, notation = DEFAULT_NOTATION) {
   const { name, octave } = midiToName(midi)
-  return `${name}${octave}`
+  if (notation !== 'helmholtz') return { name, mark: String(octave), below: false }
+
+  const helmholtz = HELMHOLTZ_NAMES[((midi % 12) + 12) % 12]
+  // Scientific octave 3 = small octave (c), 4 = one-line (c1), 5 = two-line (c2) …
+  if (octave >= 3) return { name: helmholtz, mark: octave === 3 ? '' : String(octave - 3), below: false }
+  const upper = helmholtz[0].toUpperCase() + helmholtz.slice(1)
+  // 2 = great octave (C), 1 = contra (C₁), 0 = subcontra (C₂).
+  return { name: upper, mark: octave === 2 ? '' : String(2 - octave), below: true }
+}
+
+// "C4", "F#2" … or "c1", "Fis", "C₁" …
+export function midiToLabel(midi, notation = DEFAULT_NOTATION) {
+  const { name, mark, below } = noteParts(midi, notation)
+  return name + (below ? [...mark].map((d) => SUBSCRIPT_DIGITS[d]).join('') : mark)
 }

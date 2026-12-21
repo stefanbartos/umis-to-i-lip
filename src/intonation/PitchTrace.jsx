@@ -1,4 +1,4 @@
-import { midiToLabel } from '../pitch/notes.js'
+import { useNoteNames } from '../settings/notation.js'
 
 const WIDTH = 600
 const HEIGHT = 240
@@ -12,6 +12,7 @@ const PADDING = 2.5
 // windowEndMs: to scroll, show only the last durationMs before this time (omit for a fixed 0..durationMs).
 // centsGrid: faint lines at ±50 and ±100 cents around a single target, to read off the distance.
 export function PitchTrace({ targets, toleranceCents, points, durationMs, windowEndMs, padding = PADDING, centsGrid }) {
+  const { label: noteLabel } = useNoteNames()
   const top = Math.max(...targets) + padding
   const bottom = Math.min(...targets) - padding
   const windowStart = windowEndMs === undefined ? 0 : Math.max(0, windowEndMs - durationMs)
@@ -58,7 +59,7 @@ export function PitchTrace({ targets, toleranceCents, points, durationMs, window
           />
           <line className="trace__target" x1={LABEL_WIDTH} x2={WIDTH} y1={y(target)} y2={y(target)} />
           <text className="trace__label" x={LABEL_WIDTH - 8} y={y(target)} dominantBaseline="middle" textAnchor="end">
-            {midiToLabel(target)}
+            {noteLabel(target)}
           </text>
         </g>
       ))}
