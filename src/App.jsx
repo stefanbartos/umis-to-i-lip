@@ -8,6 +8,7 @@ import { loadNotation, NotationContext, saveNotation } from './settings/notation
 import { Settings } from './settings/Settings.jsx'
 import { GearIcon } from './icons/GearIcon.jsx'
 import { Songs } from './songs/Songs.jsx'
+import { useView } from './navigation/useView.js'
 
 const VIEWS = [
   { id: 'range', label: 'Range' },
@@ -16,12 +17,13 @@ const VIEWS = [
   { id: 'tuner', label: 'Tuner' },
   { id: 'settings', label: 'Settings', icon: <GearIcon className="app__nav-icon" /> },
 ]
+const VIEW_IDS = VIEWS.map((v) => v.id)
 
 export default function App() {
   const [range, setRange] = useState(loadRange)
   const [notation, setNotation] = useState(loadNotation)
   // Range measurement comes first: everything else depends on it.
-  const [view, setView] = useState(() => (range ? 'intonation' : 'range'))
+  const [view, setView] = useView(VIEW_IDS, range ? 'intonation' : 'range')
 
   return (
     <NotationContext value={notation}>
