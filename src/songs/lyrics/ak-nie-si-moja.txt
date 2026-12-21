@@ -1,22 +1,35 @@
+{Akordy: odhad z nahrávky, tónina e mol}
+
+{Intro}
+Bm
+
 {Sloha 1}
-Ak nie si moja, potom neviem čia si
-Máš detskú tvár a hrozne dobré vlasy
-Za tisíc dotykov postačí jediný
-Skúsme byť obaja vinní aj bez viny
+[Em]Ak nie si moja, [Bm]potom neviem [Am]čia si
+[Em]Máš detskú tvár a [Bm]hrozne dobré [Am]vlasy
+[Em]Za tisíc [D]dotykov [G]postačí [C]jedi[Bm]ný
+[Em]Skúsme byť [F#m]obaja [G]vinní aj [C]bez viny
+Bm   D
 
 {Sloha 2}
-Ak nie si moja, potom neviem čia si
-Máš detskú tvár a hrozne dobré vlasy
-Cestičkou vo vlasoch prejdem ti v ústrety
-Pesnička o nás dvoch už nie je pre deti
+[Em]Ak nie si moja, [Bm]potom neviem [Am]čia si
+[Em]Máš detskú tvár a [Bm]hrozne dobré [Am]vlasy
+[Em]Cestičkou [D]vo vlasoch [G]prejdem ti [C]v ústre[Bm]ty
+[Em]Pesnička [F#m]o nás dvoch [G]už nie je [C]pre deti
+D
 
 {Refrén}
-Všetci nám môžu závidieť
-Vravia, že lásky dávno niet
-Všetci nám môžu závidieť
-Že ťa mám rád
+[Em]Všetci nám môžu [C]závidieť
+[D]Vravia, že lásky [B]dávno niet
+[Em]Všetci nám môžu [C]závidieť
+[D]Že ťa mám [B]rád
 
-Zostanme takto chvíľu stáť
-Na všetko krásne máme čas
-Viem, že si práve, práve tá
-Ktorú mám rád
+[Em]Zostanme takto [C]chvíľu stáť
+[D]Na všetko krásne [B]máme čas
+[Em]Viem, že si práve, [C]práve tá
+[D]Ktorú mám [B]rád
+
+{Záver: refrén o tón vyššie (f# mol)}
+F#m   D   E   C#
+
+{Potom ešte o tón vyššie (g# mol), do konca}
+G#m   E   F#   D#
