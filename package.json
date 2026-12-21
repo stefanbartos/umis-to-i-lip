@@ -1,12 +1,14 @@
 {
   "name": "lip",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "preview": "vite preview",
     "test": "vitest run"
   },
@@ -20,6 +22,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.97.0",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"

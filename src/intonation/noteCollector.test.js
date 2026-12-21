@@ -36,7 +36,12 @@ describe('createNoteCollector', () => {
 
   it('ignores the slide onto the note', () => {
     const c = createNoteCollector()
-    const [, t] = sing(c, (elapsed) => (elapsed < SETTLE_MS - 50 ? note(60, -40) : note(60)), 0, MIN_NOTE_MS + 100)
+    const [, t] = sing(
+      c,
+      (elapsed) => (elapsed < SETTLE_MS - 50 ? note(60, -40) : note(60)),
+      0,
+      MIN_NOTE_MS + 100,
+    )
     expect(silence(c, t)).toBeCloseTo(60, 1)
   })
 

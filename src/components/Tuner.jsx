@@ -35,7 +35,11 @@ export function Tuner({ reading }) {
         {mark && <sub>{mark}</sub>}
       </p>
       <p className="tuner__verdict">
-        {label} <span className="tuner__cents">{sign}{cents} cents</span>
+        {label}{' '}
+        <span className="tuner__cents">
+          {sign}
+          {cents} cents
+        </span>
       </p>
       <Scale cents={cents} />
       <p className="tuner__frequency">{frequency.toFixed(1)} Hz</p>

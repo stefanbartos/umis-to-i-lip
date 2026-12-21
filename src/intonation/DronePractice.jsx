@@ -37,7 +37,10 @@ export function DronePractice({ range, level, reading, onStop }) {
     const t = performance.now() - startedAt
     // Readings arrive from the microphone (an external stream), so collecting them here is intended.
     // oxlint-disable-next-line react/set-state-in-effect
-    setPoints((p) => [...p.filter((q) => q.t > t - WINDOW_MS), { t, pitch: reading.midi + reading.cents / 100 }])
+    setPoints((p) => [
+      ...p.filter((q) => q.t > t - WINDOW_MS),
+      { t, pitch: reading.midi + reading.cents / 100 },
+    ])
   }, [reading, startedAt])
 
   const nextNote = () => {

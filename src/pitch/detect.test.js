@@ -37,7 +37,10 @@ describe('analyseFrame', () => {
   })
 
   it('detects the fundamental of a tone with overtones', () => {
-    expect(analyseFrame(detector, voiceLike(196), SAMPLE_RATE)).toMatchObject({ name: 'G', octave: 3 })
+    expect(analyseFrame(detector, voiceLike(196), SAMPLE_RATE)).toMatchObject({
+      name: 'G',
+      octave: 3,
+    })
   })
 
   it('measures a slightly sharp note', () => {

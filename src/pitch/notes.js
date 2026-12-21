@@ -47,7 +47,8 @@ export function noteParts(midi, notation = DEFAULT_NOTATION) {
 
   const helmholtz = HELMHOLTZ_NAMES[((midi % 12) + 12) % 12]
   // Scientific octave 3 = small octave (c), 4 = one-line (c1), 5 = two-line (c2) …
-  if (octave >= 3) return { name: helmholtz, mark: octave === 3 ? '' : String(octave - 3), below: false }
+  if (octave >= 3)
+    return { name: helmholtz, mark: octave === 3 ? '' : String(octave - 3), below: false }
   const upper = helmholtz[0].toUpperCase() + helmholtz.slice(1)
   // 2 = great octave (C), 1 = contra (C₁), 0 = subcontra (C₂).
   return { name: upper, mark: octave === 2 ? '' : String(2 - octave), below: true }

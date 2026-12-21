@@ -93,7 +93,12 @@ export function RangeMeasurement({ saved, onSave }) {
       </dl>
 
       <div className="range__actions">
-        <button type="button" className="app__button" onClick={save} disabled={!range || range.lowest === range.highest}>
+        <button
+          type="button"
+          className="app__button"
+          onClick={save}
+          disabled={!range || range.lowest === range.highest}
+        >
           Save
         </button>
         <button type="button" className="app__button app__button--secondary" onClick={stop}>
