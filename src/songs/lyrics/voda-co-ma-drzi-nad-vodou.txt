@@ -1,15 +1,25 @@
+{Akordy: odhad z nahrávky, tónina E dur}
+
+{Intro}
+E
+
 {Sloha 1}
-Keby bolo niečo, čo sa ti dá zniesť,
-okrem neba nado mnou a miliónov hviezd,
-tak by som to zniesol vždy, znova a rád
-k tvojim nohám dobré veci ako vodopád.
+Keby bo[A]lo niečo, [B/D#]čo sa ti dá [E]zniesť,
+okrem ne[A]ba nado mnou [F#m]a [B]miliónov [A]hviezd, [B]
+[E]tak by som to [A]zniesol vždy, [B]znova [G#m]a rád
+[A]k tvojim [E]nohám dobré veci [F#m]ako [B]vodo[A]pád.
 
 {Sloha 2}
-Keby som mal kráčať sám a zranený,
-šiel by som až tam, kde tvoja duša pramení.
-Keby som ten prameň našiel náhodou,
-bola by to voda, čo ma drží nad vodou.
+[E]Keby som mal [A]kráčať sám [B/D#]a zrane[E]ný,
+šiel by som až [A]tam, kde [F#m]tvoja duša [B]pramení. [A]
+[E]Keby som ten pra[A]meň [B]našiel [G#m]náhodou,
+[A]bola by to vo[E]da, čo ma dr[F#m]ží [B]nad vo[A]dou.
+C#m
 
 {Refrén}
-Môžeš zabudnúť stačí kým tu si,
-iba ďalej buď, nič viac nemusíš.
+[G#m]Môžeš zabud[C#m]núť [A]stačí kým tu si, [E]
+[G#m]iba ďa[C#m]lej buď, [A]nič viac ne[B]musíš. [G#]
+
+{Refrén ďalej}
+C#m   E   B   G#
+C#m B   A G#m   F#m   G#

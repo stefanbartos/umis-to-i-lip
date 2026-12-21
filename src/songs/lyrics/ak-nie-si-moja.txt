@@ -4,31 +4,32 @@
 Bm
 
 {Sloha 1}
-[Em]Ak nie si moja, [Bm]potom neviem [Am]čia si
-[Em]Máš detskú tvár a [Bm]hrozne dobré [Am]vlasy
-[Em]Za tisíc [D]dotykov [G]postačí [C]jedi[Bm]ný
-[Em]Skúsme byť [F#m]obaja [G]vinní aj [C]bez viny
-Bm   D
+[Em]Ak nie si mo[Bm]ja, potom neviem [Am]čia si
+[Em]Máš detskú tvár [Bm]a [Am]hrozne dobré vlasy
+[Em]Za ti[D]síc dotykov [G]postačí [C]jediný [Bm]
+[Em]Skúsme byť o[F#m]baja [G]vinní aj [C]bez viny
+Bm7
 
 {Sloha 2}
-[Em]Ak nie si moja, [Bm]potom neviem [Am]čia si
-[Em]Máš detskú tvár a [Bm]hrozne dobré [Am]vlasy
-[Em]Cestičkou [D]vo vlasoch [G]prejdem ti [C]v ústre[Bm]ty
-[Em]Pesnička [F#m]o nás dvoch [G]už nie je [C]pre deti
-D
+[Em]Ak nie si mo[Bm]ja, potom neviem [Am]čia si
+[Em]Máš detskú tvár [Bm]a [Am]hrozne dobré vlasy
+[Em]Cestičkou [F#m]vo vlasoch [G]prejdem ti [Em]v ústrety
+Pesnička [F#m]o nás dvoch [G]už nie je [C]pre deti
+Bm7
 
 {Refrén}
-[Em]Všetci nám môžu [C]závidieť
-[D]Vravia, že lásky [B]dávno niet
-[Em]Všetci nám môžu [C]závidieť
-[D]Že ťa mám [B]rád
+Všetci nám [Em]môžu závi[C]dieť
+Vravia, [D]že lásky [B7]dávno niet
+Všetci nám [Em]môžu závi[C]dieť
+Že ťa mám [D]rád [B7]
+C   Bm7
 
-[Em]Zostanme takto [C]chvíľu stáť
-[D]Na všetko krásne [B]máme čas
-[Em]Viem, že si práve, [C]práve tá
-[D]Ktorú mám [B]rád
+Zostanme [Em]takto chvíľu [C]stáť
+Na všetko [D]krásne [B7]máme čas
+Viem, že si [Em]práve, práve [C]tá
+Ktorú mám [D]rád [B7]
 
-{Záver: refrén o tón vyššie (f# mol)}
+{Dohra: o tón vyššie (f# mol)}
 F#m   D   E   C#
 
 {Potom ešte o tón vyššie (g# mol), do konca}
