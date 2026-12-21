@@ -30,6 +30,8 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - `npm test` (Vitest), `npm run lint` (oxlint), `npm run build`.
 - `src/pitch/`: note math (`notes.js`), detection of one frame of samples with Pitchy (`detect.js`), and the React hook that reads the microphone (`usePitch.js`).
 - `src/range/`: range measurement. A note counts only once it is held for 300 ms (`rangeTracker.js`); the range is saved in `localStorage` as MIDI note numbers (`storage.js`).
+- `src/intonation/`: intonation training. Difficulty levels with note count and tolerance in cents (`levels.js`), picking notes inside the range, away from its edges (`pickNotes.js`), splitting what is sung into notes and scoring them (`noteCollector.js`: a note counts after 600 ms, its pitch is the average after the first 150 ms).
+- `src/audio/player.js`: plays reference notes with Tone.js.
 - Test pitch detection with generated signals (sine waves at known frequencies), not a real microphone.
 - Work in a git worktree, never in the main checkout.
 
@@ -68,7 +70,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - Bluetooth headphones add latency that ruins intonation exercises. Recommend wired headphones or speakers.
 - A built-in laptop microphone is fine for basic tuning.
 - With browser processing off, the microphone also hears what the speakers play. In intonation training, **play the reference first, then listen**; don't listen while the reference is playing, or the detector may lock onto it instead of the voice.
-- Rules for when a pitch counts as detected (detector confidence, how long a note must be held) and how close counts as in tune (tolerance in cents per difficulty level) are decided while building intonation training.
+- In tune means within a tolerance set by the difficulty level: ±25 cents (Easy, 1 note) down to ±10 cents (Expert, 4 notes). See `src/intonation/levels.js`.
 
 ## Later bonus: voice timbre
 

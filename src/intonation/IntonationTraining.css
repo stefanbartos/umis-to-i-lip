@@ -1,0 +1,142 @@
+.intonation {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  inline-size: min(100%, 40rem);
+}
+
+.intonation p {
+  margin: 0;
+}
+
+.intonation__hint {
+  color: var(--muted);
+  max-inline-size: 32rem;
+}
+
+.intonation__error {
+  color: var(--off);
+  font-weight: 600;
+}
+
+.intonation__levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.intonation__levels legend {
+  margin-block-end: 0.75rem;
+  font-weight: 600;
+}
+
+.intonation__level {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.intonation__level:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+
+.intonation__level:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.intonation__level input {
+  position: absolute;
+  opacity: 0;
+}
+
+.intonation__level-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.intonation__level-detail {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.intonation__status {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.intonation__results {
+  display: grid;
+  gap: 0.5rem;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intonation__result {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border-inline-start: 6px solid var(--muted);
+  background: color-mix(in oklab, var(--line) 30%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.intonation__result--in {
+  border-inline-start-color: var(--in-tune);
+}
+
+.intonation__result--out {
+  border-inline-start-color: var(--off);
+}
+
+.intonation__result-target {
+  font-weight: 700;
+}
+
+.intonation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.trace {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.trace__band {
+  fill: color-mix(in oklab, var(--in-tune) 18%, transparent);
+}
+
+.trace__target {
+  stroke: color-mix(in oklab, var(--in-tune) 45%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.trace__label {
+  fill: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.trace__point--in {
+  fill: var(--in-tune);
+}
+
+.trace__point--out {
+  fill: var(--off);
+}

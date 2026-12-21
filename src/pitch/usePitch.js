@@ -52,8 +52,9 @@ export function usePitch() {
   }, [])
 
   // Must be called from a click: browsers only start audio after a user gesture.
+  // Resolves to true once the microphone is listening.
   const start = useCallback(async () => {
-    if (session.current) return
+    if (session.current) return true
     const myGeneration = generation.current
     setStatus('starting')
     setError(null)
@@ -65,15 +66,15 @@ export function usePitch() {
       stream = await navigator.mediaDevices.getUserMedia(MIC_CONSTRAINTS)
     } catch (e) {
       context.close()
-      if (generation.current !== myGeneration) return
+      if (generation.current !== myGeneration) return false
       setError(describeMicError(e))
       setStatus('error')
-      return
+      return false
     }
     if (generation.current !== myGeneration || session.current) {
       stream.getTracks().forEach((track) => track.stop())
       context.close()
-      return
+      return false
     }
 
     const analyser = context.createAnalyser()
@@ -102,6 +103,7 @@ export function usePitch() {
     }
     s.frame = requestAnimationFrame(tick)
     setStatus('listening')
+    return true
   }, [])
 
   useEffect(() => stop, [stop])

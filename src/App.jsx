@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import { Tuner } from './components/Tuner.jsx'
 import { usePitch } from './pitch/usePitch.js'
+import { IntonationTraining } from './intonation/IntonationTraining.jsx'
 import { RangeMeasurement } from './range/RangeMeasurement.jsx'
 import { loadRange, saveRange } from './range/storage.js'
 
 const VIEWS = [
   { id: 'range', label: 'Range' },
+  { id: 'intonation', label: 'Intonation' },
   { id: 'tuner', label: 'Tuner' },
 ]
 
 export default function App() {
   const [range, setRange] = useState(loadRange)
   // Range measurement comes first: everything else depends on it.
-  const [view, setView] = useState(() => (range ? 'tuner' : 'range'))
+  const [view, setView] = useState(() => (range ? 'intonation' : 'range'))
 
   return (
     <main className="app">
@@ -35,11 +37,9 @@ export default function App() {
         ))}
       </nav>
 
-      {view === 'range' ? (
-        <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />
-      ) : (
-        <TunerView />
-      )}
+      {view === 'range' && <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />}
+      {view === 'intonation' && <IntonationTraining range={range} onMeasureRange={() => setView('range')} />}
+      {view === 'tuner' && <TunerView />}
     </main>
   )
 }
