@@ -1,3 +1,4 @@
+import { useMessages } from '../i18n/language.js'
 import { useNoteNames } from '../settings/notation.js'
 
 const WIDTH = 600
@@ -20,6 +21,7 @@ export function PitchTrace({
   padding = PADDING,
   centsGrid,
 }) {
+  const { intonation: text } = useMessages()
   const { label: noteLabel } = useNoteNames()
   const top = Math.max(...targets) + padding
   const bottom = Math.min(...targets) - padding
@@ -43,7 +45,7 @@ export function PitchTrace({
       className="trace"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label="Your voice over time, with the target notes as bands"
+      aria-label={text.traceLabel}
     >
       {grid.map((c) => (
         <g key={c}>

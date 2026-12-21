@@ -30,9 +30,9 @@ export function frequencyToNote(frequency, a4 = A4_FREQUENCY) {
 
 export const NOTATIONS = {
   // Scientific pitch notation: middle C = C4, A 440 Hz = A4.
-  scientific: { label: 'International', example: 'C4, F#3, B4' },
+  scientific: { example: 'C4, F#3, B4' },
   // Helmholtz, as taught in Slovakia and Czechia: middle C = c1, B natural = h, sharps as -is.
-  helmholtz: { label: 'Slovak / Czech', example: 'c1, fis, h1' },
+  helmholtz: { example: 'c1, fis, h1' },
 }
 export const DEFAULT_NOTATION = 'helmholtz'
 

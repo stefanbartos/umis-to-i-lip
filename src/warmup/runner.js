@@ -8,11 +8,12 @@ import { chordFor, planRoots } from './plan.js'
 // as it moves by a semitone through the singer's range.
 //
 // play(exercise, root, chord, signal) and speak(text, signal) do the sound; both resolve when
-// finished or as soon as `signal` aborts. onUpdate(state) receives every change of state:
+// finished or as soon as `signal` aborts. phrases is what to say, in the singer's language
+// (`speech` in src/i18n). onUpdate(state) receives every change of state:
 // { status: 'announcing' | 'playing' | 'paused' | 'done' | 'stopped', exerciseIndex, stepIndex, roots }
 //
 // Pausing stops the current step; resuming plays that step again from its start.
-export function createWarmUpRunner({ routine, range, play, speak, onUpdate }) {
+export function createWarmUpRunner({ routine, range, phrases, play, speak, onUpdate }) {
   let state = { status: 'idle', exerciseIndex: 0, stepIndex: 0, roots: [] }
   let paused = false
   let skipping = false
@@ -49,7 +50,9 @@ export function createWarmUpRunner({ routine, range, play, speak, onUpdate }) {
       skipping = false
 
       update({ status: 'announcing', exerciseIndex: i, stepIndex: 0, roots })
-      await perform((signal) => speak(`${exercise.spokenName}, ${direction.spoken}.`, signal))
+      await perform((signal) =>
+        speak(`${phrases.exercises[exercise.id]}, ${phrases.directions[direction.id]}.`, signal),
+      )
 
       let step = 0
       while (step < roots.length && !stopped && !skipping) {
@@ -65,7 +68,7 @@ export function createWarmUpRunner({ routine, range, play, speak, onUpdate }) {
 
     if (stopped) return update({ status: 'stopped' })
     update({ status: 'done' })
-    await perform((signal) => speak('Rozcvička je hotová. Výborne!', signal))
+    await perform((signal) => speak(phrases.done, signal))
   }
 
   return {

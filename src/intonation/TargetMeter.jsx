@@ -1,17 +1,19 @@
 import { Scale } from '../components/Tuner.jsx'
+import { useMessages } from '../i18n/language.js'
 
 // How far the voice is from the note to sing right now: a needle over the in-tune band.
 const METER_SPAN_CENTS = 100
 
 export function TargetMeter({ reading, target, toleranceCents }) {
+  const { intonation: t, pitch } = useMessages()
   const cents = reading ? Math.round((reading.midi + reading.cents / 100 - target) * 100) : null
   const verdict = cents === null ? 'silent' : Math.abs(cents) <= toleranceCents ? 'in' : 'out'
   const text =
     cents === null
-      ? 'Sing…'
+      ? t.sing
       : verdict === 'in'
-        ? 'In tune'
-        : `${cents > 0 ? '+' : ''}${cents} cents · ${cents < 0 ? 'too low' : 'too high'}`
+        ? pitch.inTune
+        : `${cents > 0 ? '+' : ''}${pitch.cents(cents)} · ${cents < 0 ? t.tooLow : t.tooHigh}`
 
   return (
     <div className={`meter meter--${verdict}`}>

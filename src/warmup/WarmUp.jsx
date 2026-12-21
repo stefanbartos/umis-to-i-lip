@@ -1,32 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
 import { playPattern, unlockAudio } from '../audio/player.js'
+import { useLanguage } from '../i18n/language.js'
 import { useNoteNames } from '../settings/notation.js'
-import { directionById, exerciseById } from './exercises.js'
 import { RoutineEditor } from './RoutineEditor.jsx'
 import { loadRoutine, saveRoutine } from './routine.js'
 import { createWarmUpRunner } from './runner.js'
-import { hasSlovakVoice, prepareSpeech, speak } from './speech.js'
+import { hasVoice, prepareSpeech, speak } from './speech.js'
 import './WarmUp.css'
 
 // The warm-up screen: exercise at the top, progress in the middle, a few large buttons at the bottom.
 // It doesn't use the microphone and doesn't judge intonation: it's for warming up.
 export function WarmUp({ range, onMeasureRange }) {
+  const { locale, messages } = useLanguage()
+  const { common, warmup: t } = messages
   const { label: noteLabel } = useNoteNames()
   const [routine, setRoutine] = useState(loadRoutine)
   const [state, setState] = useState(null) // runner state, null when not running
   const runner = useRef(null)
-  const [slovakVoice, setSlovakVoice] = useState(hasSlovakVoice)
+  const [voiceFound, setVoiceFound] = useState(() => hasVoice(locale))
 
   useEffect(() => {
     prepareSpeech()
     // Voices can arrive after the page loads.
-    const onVoices = () => setSlovakVoice(hasSlovakVoice())
+    const onVoices = () => setVoiceFound(hasVoice(locale))
     globalThis.speechSynthesis?.addEventListener('voiceschanged', onVoices)
     return () => {
       globalThis.speechSynthesis?.removeEventListener('voiceschanged', onVoices)
       runner.current?.stop()
     }
-  }, [])
+  }, [locale])
 
   const updateRoutine = (next) => setRoutine(saveRoutine(next))
 
@@ -36,8 +38,9 @@ export function WarmUp({ range, onMeasureRange }) {
     runner.current = createWarmUpRunner({
       routine,
       range,
+      phrases: messages.speech,
       play: playPattern,
-      speak,
+      speak: (text, signal) => speak(text, locale, signal),
       onUpdate: setState,
     })
     runner.current.start()
@@ -52,9 +55,9 @@ export function WarmUp({ range, onMeasureRange }) {
   if (!range) {
     return (
       <section className="warmup">
-        <p className="warmup__hint">The warm-up moves through your range. Measure it first.</p>
+        <p className="warmup__hint">{t.needsRange}</p>
         <button type="button" className="app__button" onClick={onMeasureRange}>
-          Measure my range
+          {common.measureRange}
         </button>
       </section>
     )
@@ -64,22 +67,15 @@ export function WarmUp({ range, onMeasureRange }) {
     return (
       <section className="warmup">
         <RoutineEditor routine={routine} onChange={updateRoutine} />
-        {!slovakVoice && (
-          <p className="warmup__hint">
-            No Slovak voice was found in this browser, so the spoken guidance may sound off. On
-            macOS, add one in System Settings → Accessibility → Spoken Content.
-          </p>
-        )}
+        {!voiceFound && <p className="warmup__hint">{t.noVoice}</p>}
         <button type="button" className="app__button" onClick={start}>
-          Start
+          {common.start}
         </button>
       </section>
     )
   }
 
   const item = routine[state.exerciseIndex]
-  const exercise = exerciseById(item.exerciseId)
-  const direction = directionById(item.direction)
   const nextItem = routine[state.exerciseIndex + 1]
   const done = state.status === 'done'
   const paused = state.status === 'paused'
@@ -87,13 +83,15 @@ export function WarmUp({ range, onMeasureRange }) {
   return (
     <section className="warmup warmup--running">
       <h2 className="warmup__exercise">
-        {done ? 'Warm-up done' : `${exercise.name}: ${direction.label.toLowerCase()}`}
+        {done
+          ? t.done
+          : `${t.exercises[item.exerciseId]}: ${t.directions[item.direction].toLowerCase()}`}
       </h2>
 
       {!done && (
         <div className="warmup__progress">
           <p className="warmup__key">
-            <span className="warmup__key-label">Starting note</span>
+            <span className="warmup__key-label">{t.startingNote}</span>
             {noteLabel(state.roots[state.stepIndex])}
           </p>
           <progress
@@ -101,15 +99,17 @@ export function WarmUp({ range, onMeasureRange }) {
             value={state.stepIndex + (state.status === 'playing' ? 1 : 0)}
           />
           <p className="warmup__counts">
-            Step {state.stepIndex + 1} of {state.roots.length} · Exercise {state.exerciseIndex + 1}{' '}
-            of {routine.length}
+            {t.counts(
+              state.stepIndex + 1,
+              state.roots.length,
+              state.exerciseIndex + 1,
+              routine.length,
+            )}
           </p>
           <p className="warmup__status" aria-live="polite">
-            {paused ? 'Paused' : state.status === 'announcing' ? 'Get ready…' : 'Sing along'}
+            {paused ? t.paused : state.status === 'announcing' ? t.getReady : t.singAlong}
           </p>
-          {nextItem && (
-            <p className="warmup__next">Next: {exerciseById(nextItem.exerciseId).name}</p>
-          )}
+          {nextItem && <p className="warmup__next">{t.next(t.exercises[nextItem.exerciseId])}</p>}
         </div>
       )}
 
@@ -117,10 +117,10 @@ export function WarmUp({ range, onMeasureRange }) {
         {done ? (
           <>
             <button type="button" className="app__button" onClick={start}>
-              Again
+              {t.again}
             </button>
             <button type="button" className="app__button app__button--secondary" onClick={stop}>
-              Edit warm-up
+              {t.edit}
             </button>
           </>
         ) : (
@@ -130,17 +130,17 @@ export function WarmUp({ range, onMeasureRange }) {
               className="app__button"
               onClick={() => (paused ? runner.current.resume() : runner.current.pause())}
             >
-              {paused ? 'Resume' : 'Pause'}
+              {paused ? t.resume : t.pause}
             </button>
             <button
               type="button"
               className="app__button app__button--secondary"
               onClick={() => runner.current.next()}
             >
-              Next exercise
+              {t.nextExercise}
             </button>
             <button type="button" className="app__button app__button--secondary" onClick={stop}>
-              Stop
+              {common.stop}
             </button>
           </>
         )}
