@@ -49,3 +49,17 @@ describe('starter lyrics', () => {
     expect(loadSongs(storage)[0].body).toBe('[C]mine')
   })
 })
+
+describe('starter lyrics updates', () => {
+  it('replaces lyrics saved by an earlier version without chords', () => {
+    const storage = memoryStorage()
+    const shipped = loadSongs(storage)[0].body
+    const withoutChords = shipped.replace(/\[[^\]]*\]/g, '')
+    saveSongs([{ id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: 'City Tobias', body: withoutChords, transpose: 2 }], storage)
+    const [song] = loadSongs(storage)
+    expect(song.body).toBe(shipped)
+    expect(song.body).toContain('[Cm]')
+    expect(song.artist).toBe('Szidi Tobias')
+    expect(song.transpose).toBe(2)
+  })
+})

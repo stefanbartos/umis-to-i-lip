@@ -1,42 +1,49 @@
+{Akordy: odhad z nahrávky, tónina c mol}
+
 {Sloha 1}
-Kríž a na kríži chlap má celkom fajn tvár.
+[Cm]Kríž a na kríži chlap má celkom fajn tvár.
 Vráť už na zem sa vráť a svoj zákon bráň.
 Čas v nás zostal stáť, z pravdy púšť z lásky pád.
-Sladká lož slaný žiaľ, každý sám nesie svoj kríž.
+[Eb]Sladká lož slaný [Ab]žiaľ, [Fm]každý sám [Gm]nesie svoj [Bb]kríž.
 
 {Sloha 2}
-Tu už neplatí nič len prachy sú zbraň.
-Hej, tak vezmi svoj bič a vyčisti chrám.
-Len závisť, nenávisť, povedz kadiaľ mám ísť.
-Ja to už netuším, mám tiež dosť rán, ale na duši...
+[Cm]Tu už neplatí nič len prachy sú zbraň.
+Hej, tak vezmi svoj bič a vyčisti [Ab]chrám. [Bb]
+[Cm]Len závisť, nenávisť, [Ab]povedz kadiaľ mám ísť.
+[Cm]Ja to už netuším, [Ab]mám tiež dosť rán, ale na duši...
 
 {Refrén}
-Len z výšky sa dívaš ak si náš Kristus Pán.
-Sprav zázrak, zíď z kríža a zákon svoj bráň.
-Ukradli nádej, zabili krásu, predali lásku...
+[Eb]Len z výšky sa [Bb/D]dívaš ak si [Ab]náš Kristus [F]Pán.
+[Eb]Sprav zázrak, [Bb]zíď z kríža a [Ab]zákon svoj bráň.
+[Fm]Ukradli nádej, [Eb]zabili krásu, [Bb]predali lásku...
+Ab   Eb   Bb
 
 {Sloha 3}
-Svet si váži len päsť, zlo zo všetkých strán.
-Svet si zaslúži trest hru dvojaku hrá.
-Len závisť, nenávisť, povedz kadiaľ mám ísť.
-Ja to už netuším, mám tiež dosť rán, ale na duši.
+[Cm]Svet si váži len päsť, zlo zo všetkých strán.
+Svet si zaslúži trest hru dvojaku [Ab]hrá. [F]
+[Cm]Len závisť, nenávisť, [Ab]povedz kadiaľ mám ísť.
+[Cm]Ja to už netuším, [Ab]mám tiež dosť rán, ale na duši.
 
 {Refrén}
-Len z výšky sa dívaš ak si náš Kristus Pán.
-Sprav zázrak, zíď z kríža a zákon svoj bráň.
-Ukradli nádej, zabili krásu, predali lásku...
+[Eb]Len z výšky sa [Bb/D]dívaš ak si [Ab]náš Kristus [F]Pán.
+[Eb]Sprav zázrak, [Bb]zíď z kríža a [Ab]zákon svoj bráň.
+[Fm]Ukradli nádej, [Eb]zabili krásu, [Bb]predali lásku...
+Ab   Eb   Bb
 
 {Medzihra}
-Len závisť, nenávisť, povedz kadiaľ mám ísť.
-Sladká lož slaný žiaľ, každý sám nesie svoj kríž.
+Cm   F
+[Cm]Len závisť, nenávisť, [Ab]povedz kadiaľ mám ísť.
+[Cm]Sladká lož slaný žiaľ, [Ab]každý sám nesie svoj kríž.
 
 {Refrén}
-Len z výšky sa dívaš ak si náš Kristus Pán.
-Sprav zázrak, zíď z kríža a zákon svoj bráň.
-Ukradli nádej, zabili krásu, predali lásku...
+[Eb]Len z výšky sa [Bb/D]dívaš ak si [Ab]náš Kristus [F]Pán.
+[Eb]Sprav zázrak, [Bb]zíď z kríža a [Ab]zákon svoj bráň.
+[Fm]Ukradli nádej, [Eb]zabili krásu, [Bb]predali lásku...
+Ab   Eb   Bb
 
 {Záver}
-Kríž a na kríži chlap má celkom fajn tvár.
+Cm   Ab   Fm
+[Cm]Kríž a na kríži chlap má celkom fajn tvár.
 Vráť, už na zem sa vráť a svoj zákon bráň.
 Čas v nás zostal stáť, z pravdy púšť z lásky pád.
-Sladká lož, slaný žiaľ, každý sám nesie svoj kríž...
+[Eb]Sladká lož, slaný [Ab]žiaľ, [Fm]každý sám [Gm]nesie svoj [Bb]kríž... [Cm]

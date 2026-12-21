@@ -1,5 +1,6 @@
 // The singer's own songs, kept in the browser (no backend yet).
 // Lyrics of well-known songs are copyrighted: only ship lyrics the author holds a license for.
+import { isChord } from './chords.js'
 import chlapZKriza from './lyrics/chlap-z-kriza.txt?raw'
 
 const KEY = 'lip.songs'
@@ -18,7 +19,24 @@ function withStarterLyrics(song) {
   if (!starter) return song
   // Fix the artist saved by an earlier version that misspelled it.
   const artist = song.artist === 'City Tobias' ? starter.artist : song.artist
-  return { ...song, artist, body: song.body.trim() ? song.body : starter.body }
+  return { ...song, artist, body: isUnchangedStarter(song.body, starter.body) ? starter.body : song.body }
+}
+
+// True when the saved text is empty or still the shipped text of an earlier version
+// (same lyrics, chords possibly missing), so a newer shipped version can replace it.
+function isUnchangedStarter(body, starterBody) {
+  const lyrics = (text) =>
+    text
+      .replace(/\[[^\]]*\]/g, '')
+      .split('\n')
+      .map((line) => line.replace(/\s+/g, ' ').trim())
+      .filter((line) => line && !/^\{.*\}$/.test(line) && !isChordOnly(line))
+      .join('\n')
+  return !body.trim() || lyrics(body) === lyrics(starterBody)
+}
+
+function isChordOnly(line) {
+  return line.split(' ').every(isChord)
 }
 
 function isSong(value) {
