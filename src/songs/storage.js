@@ -6,7 +6,7 @@ const KEY = 'lip.songs'
 
 // Songs the author practises. Lyrics the app doesn't ship are added by the singer.
 export const STARTER_SONGS = [
-  { id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: 'City Tobias', body: chlapZKriza },
+  { id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: 'Szidi Tobias', body: chlapZKriza },
   { id: 'ak-nie-si-moja', title: 'Ak nie si moja', artist: 'Elán' },
   { id: 'voda-co-ma-drzi-nad-vodou', title: 'Voda, čo ma drží nad vodou', artist: 'Elán' },
   { id: 'i-only-want-to-say', title: 'I Only Want to Say (Gethsemane)', artist: 'Jesus Christ Superstar' },
@@ -15,7 +15,10 @@ export const STARTER_SONGS = [
 // A starter song the singer hasn't filled in yet gets the lyrics the app now ships.
 function withStarterLyrics(song) {
   const starter = STARTER_SONGS.find((s) => s.id === song.id)
-  return starter && !song.body.trim() ? { ...song, body: starter.body } : song
+  if (!starter) return song
+  // Fix the artist saved by an earlier version that misspelled it.
+  const artist = song.artist === 'City Tobias' ? starter.artist : song.artist
+  return { ...song, artist, body: song.body.trim() ? song.body : starter.body }
 }
 
 function isSong(value) {
