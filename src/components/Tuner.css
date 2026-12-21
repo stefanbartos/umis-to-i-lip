@@ -1,0 +1,106 @@
+.tuner {
+  --verdict-color: var(--muted);
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  inline-size: min(100%, 36rem);
+}
+
+.tuner--in-tune {
+  --verdict-color: var(--in-tune);
+}
+
+.tuner--flat,
+.tuner--sharp {
+  --verdict-color: var(--off);
+}
+
+.tuner p {
+  margin: 0;
+}
+
+.tuner__note {
+  font-size: clamp(5rem, 18vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--verdict-color);
+}
+
+.tuner__note sub {
+  font-size: 0.35em;
+  vertical-align: baseline;
+  margin-inline-start: 0.05em;
+}
+
+.tuner__verdict {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--verdict-color);
+}
+
+.tuner__cents,
+.tuner__frequency {
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tuner__scale {
+  position: relative;
+  inline-size: 100%;
+  block-size: 4rem;
+  margin-block: 1rem;
+  border-block-end: 2px solid var(--line);
+}
+
+/* Cents map to position: -50 = left edge, 0 = centre, +50 = right edge. */
+.tuner__band {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - var(--band) * 1%);
+  inline-size: calc(var(--band) * 2%);
+  background: color-mix(in oklab, var(--in-tune) 20%, transparent);
+  border-radius: 0.25rem;
+}
+
+.tuner__tick--center {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 2px;
+  translate: -50% 0;
+  background: var(--line);
+}
+
+.tuner__needle {
+  position: absolute;
+  inset-block: -0.5rem 0;
+  inset-inline-start: calc(50% + clamp(-50, var(--cents), 50) * 1%);
+  inline-size: 4px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: var(--verdict-color);
+  transition: inset-inline-start 80ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuner__needle {
+    transition: none;
+  }
+}
+
+.tuner__label {
+  position: absolute;
+  inset-block-end: 0.25rem;
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+
+.tuner__label--flat {
+  inset-inline-start: 0.25rem;
+}
+
+.tuner__label--sharp {
+  inset-inline-end: 0.25rem;
+}

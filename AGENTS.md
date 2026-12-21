@@ -24,6 +24,14 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - Run pitch detection on the **main thread** first: read the microphone through an `AnalyserNode` about 30 times per second and pass the samples to Pitchy. Move it to an **AudioWorklet** only if the screen actually stutters (measure first).
 - Consider **WebAssembly** only for voice timbre analysis (a trained model). Measure first, and rewrite only if it is actually slow.
 
+## Development
+
+- `npm install`, then `npm run dev` (Vite dev server; the microphone works on `localhost`).
+- `npm test` (Vitest), `npm run lint` (oxlint), `npm run build`.
+- `src/pitch/`: note math (`notes.js`), detection of one frame of samples with Pitchy (`detect.js`), and the React hook that reads the microphone (`usePitch.js`).
+- Test pitch detection with generated signals (sine waves at known frequencies), not a real microphone.
+- Work in a git worktree, never in the main checkout.
+
 ## Modules
 
 1. **Range measurement (config)**: the first step after launch. The app listens and finds the lowest and highest note the singer can reach. Everything else depends on it: where the warm-up starts, how high it climbs, which notes the intonation training uses.

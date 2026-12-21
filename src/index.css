@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fbfaf7, #16161a);
+  --text: light-dark(#1d1d22, #ececef);
+  --muted: light-dark(#5f5f69, #a2a2ad);
+  --line: light-dark(#d4d3cf, #3a3a42);
+  --in-tune: light-dark(#1f7a3d, #4cc776);
+  --off: light-dark(#b45309, #f59e42);
+  --accent: light-dark(#2a2a7a, #a9a9ff);
+
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  min-block-size: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.app h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.app__tagline {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.app__intro {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--muted);
+}
+
+.app__error {
+  margin: 0;
+  max-inline-size: 36rem;
+  color: var(--off);
+  font-weight: 600;
+}
+
+.app__button {
+  min-inline-size: 12rem;
+  padding: 1rem 2.5rem;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.app__button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.app__button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
