@@ -22,7 +22,7 @@ jobs:
           node-version: lts/*
           cache: npm
       - id: install
-        run: npm ci
+        run: npm ci --no-audit --no-fund
       - name: Lint
         run: npm run lint -- --format=github
       - name: Test
