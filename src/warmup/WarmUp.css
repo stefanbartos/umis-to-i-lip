@@ -1,0 +1,137 @@
+.warmup {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  inline-size: min(100%, 40rem);
+}
+
+.warmup p {
+  margin: 0;
+}
+
+.warmup__hint {
+  color: var(--muted);
+  max-inline-size: 32rem;
+}
+
+.warmup__exercise {
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.warmup__progress {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+}
+
+.warmup__key {
+  display: grid;
+  font-size: clamp(4rem, 14vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.warmup__key-label {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.warmup__progress progress {
+  inline-size: 100%;
+  block-size: 0.75rem;
+  accent-color: var(--accent);
+}
+
+.warmup__counts,
+.warmup__next {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.warmup__status {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.warmup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.routine {
+  display: grid;
+  gap: 1rem;
+  inline-size: 100%;
+  text-align: start;
+}
+
+.routine__title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.routine__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routine__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.routine__name {
+  flex: 1;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.routine__buttons {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.routine select,
+.routine button {
+  font: inherit;
+  min-block-size: 2.5rem;
+  padding: 0.25rem 0.75rem;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.routine button {
+  cursor: pointer;
+}
+
+.routine button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.routine select:focus-visible,
+.routine button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.routine__add {
+  display: flex;
+  gap: 0.5rem;
+}
