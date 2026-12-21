@@ -2,11 +2,25 @@ import { describe, expect, it } from 'vitest'
 import { isChord, parseSong, transposeChord, usesGermanNotation } from './chords.js'
 
 describe('isChord', () => {
-  it.each(['C', 'Am', 'F#m7', 'Bb', 'Ebmaj7', 'Dsus4', 'Asus2', 'G/H', 'C/E', 'Hmi', 'Cis', 'Fism', 'Adim', 'E7(b9)'])(
-    'accepts %s',
-    (c) => expect(isChord(c)).toBe(true),
+  it.each([
+    'C',
+    'Am',
+    'F#m7',
+    'Bb',
+    'Ebmaj7',
+    'Dsus4',
+    'Asus2',
+    'G/H',
+    'C/E',
+    'Hmi',
+    'Cis',
+    'Fism',
+    'Adim',
+    'E7(b9)',
+  ])('accepts %s', (c) => expect(isChord(c)).toBe(true))
+  it.each(['ja', 'Ako', 'Hej', 'Chlap', 'Ever', 'Am I', 'Do'])('rejects %s', (c) =>
+    expect(isChord(c)).toBe(false),
   )
-  it.each(['ja', 'Ako', 'Hej', 'Chlap', 'Ever', 'Am I', 'Do'])('rejects %s', (c) => expect(isChord(c)).toBe(false))
 })
 
 describe('transposeChord', () => {

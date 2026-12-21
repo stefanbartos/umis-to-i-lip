@@ -11,8 +11,18 @@ const KEY = 'lip.songs.transpose'
 export const SONGS = [
   { id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: 'Szidi Tobias', body: chlapZKriza },
   { id: 'ak-nie-si-moja', title: 'Ak nie si moja', artist: 'Elán', body: akNieSiMoja },
-  { id: 'voda-co-ma-drzi-nad-vodou', title: 'Voda, čo ma drží nad vodou', artist: 'Elán', body: vodaCoMaDrziNadVodou },
-  { id: 'i-only-want-to-say', title: 'I Only Want to Say (Gethsemane)', artist: 'Jesus Christ Superstar', body: iOnlyWantToSay },
+  {
+    id: 'voda-co-ma-drzi-nad-vodou',
+    title: 'Voda, čo ma drží nad vodou',
+    artist: 'Elán',
+    body: vodaCoMaDrziNadVodou,
+  },
+  {
+    id: 'i-only-want-to-say',
+    title: 'I Only Want to Say (Gethsemane)',
+    artist: 'Jesus Christ Superstar',
+    body: iOnlyWantToSay,
+  },
 ]
 
 // { [songId]: semitones }
@@ -20,7 +30,9 @@ export function loadTranspositions(storage = globalThis.localStorage) {
   try {
     const value = JSON.parse(storage.getItem(KEY))
     if (value && typeof value === 'object' && !Array.isArray(value)) {
-      return Object.fromEntries(Object.entries(value).filter(([, steps]) => Number.isInteger(steps)))
+      return Object.fromEntries(
+        Object.entries(value).filter(([, steps]) => Number.isInteger(steps)),
+      )
     }
   } catch {
     // Missing or broken data: every song in its original key.

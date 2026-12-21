@@ -51,8 +51,12 @@ export default function App() {
         </nav>
 
         {view === 'warmup' && <WarmUp range={range} onMeasureRange={() => setView('range')} />}
-        {view === 'range' && <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />}
-        {view === 'intonation' && <IntonationTraining range={range} onMeasureRange={() => setView('range')} />}
+        {view === 'range' && (
+          <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />
+        )}
+        {view === 'intonation' && (
+          <IntonationTraining range={range} onMeasureRange={() => setView('range')} />
+        )}
         {view === 'songs' && <Songs />}
         {view === 'tuner' && <TunerView />}
         {view === 'settings' && (

@@ -5,7 +5,8 @@ import { DIRECTIONS, EXERCISES, exerciseById } from './exercises.js'
 export function RoutineEditor({ routine, onChange }) {
   const [toAdd, setToAdd] = useState(EXERCISES[0].id)
 
-  const change = (index, changes) => onChange(routine.map((item, i) => (i === index ? { ...item, ...changes } : item)))
+  const change = (index, changes) =>
+    onChange(routine.map((item, i) => (i === index ? { ...item, ...changes } : item)))
   const remove = (index) => onChange(routine.filter((_, i) => i !== index))
   const move = (index, by) => {
     const next = [...routine]
@@ -65,14 +66,21 @@ export function RoutineEditor({ routine, onChange }) {
         })}
       </ol>
       <div className="routine__add">
-        <select aria-label="Exercise to add" value={toAdd} onChange={(e) => setToAdd(e.target.value)}>
+        <select
+          aria-label="Exercise to add"
+          value={toAdd}
+          onChange={(e) => setToAdd(e.target.value)}
+        >
           {EXERCISES.map((e) => (
             <option key={e.id} value={e.id}>
               {e.name}
             </option>
           ))}
         </select>
-        <button type="button" onClick={() => onChange([...routine, { exerciseId: toAdd, direction: 'up' }])}>
+        <button
+          type="button"
+          onClick={() => onChange([...routine, { exerciseId: toAdd, direction: 'up' }])}
+        >
           Add exercise
         </button>
       </div>

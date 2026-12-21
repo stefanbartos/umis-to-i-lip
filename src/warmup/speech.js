@@ -3,7 +3,11 @@ const LANG = 'sk-SK'
 
 function slovakVoice() {
   const voices = globalThis.speechSynthesis?.getVoices() ?? []
-  return voices.find((v) => v.lang === LANG) ?? voices.find((v) => v.lang?.toLowerCase().startsWith('sk')) ?? null
+  return (
+    voices.find((v) => v.lang === LANG) ??
+    voices.find((v) => v.lang?.toLowerCase().startsWith('sk')) ??
+    null
+  )
 }
 
 // Voices load asynchronously in some browsers; ask early so they're ready when needed.

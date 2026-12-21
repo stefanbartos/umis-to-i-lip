@@ -11,19 +11,32 @@ const PADDING = 2.5
 // points: [{ t (ms since listening started), pitch (exact MIDI) }]
 // windowEndMs: to scroll, show only the last durationMs before this time (omit for a fixed 0..durationMs).
 // centsGrid: faint lines at ±50 and ±100 cents around a single target, to read off the distance.
-export function PitchTrace({ targets, toleranceCents, points, durationMs, windowEndMs, padding = PADDING, centsGrid }) {
+export function PitchTrace({
+  targets,
+  toleranceCents,
+  points,
+  durationMs,
+  windowEndMs,
+  padding = PADDING,
+  centsGrid,
+}) {
   const { label: noteLabel } = useNoteNames()
   const top = Math.max(...targets) + padding
   const bottom = Math.min(...targets) - padding
   const windowStart = windowEndMs === undefined ? 0 : Math.max(0, windowEndMs - durationMs)
   const y = (pitch) => ((top - pitch) / (top - bottom)) * HEIGHT
-  const x = (t) => LABEL_WIDTH + (Math.min(t - windowStart, durationMs) / durationMs) * (WIDTH - LABEL_WIDTH)
+  const x = (t) =>
+    LABEL_WIDTH + (Math.min(t - windowStart, durationMs) / durationMs) * (WIDTH - LABEL_WIDTH)
   const bandHalf = toleranceCents / 100
   const uniqueTargets = [...new Set(targets)]
 
   const inTune = (pitch) => targets.some((target) => Math.abs(pitch - target) <= bandHalf)
   const visible = points.filter((p) => p.t >= windowStart && p.pitch <= top && p.pitch >= bottom)
-  const grid = centsGrid ? [-100, -50, 50, 100].filter((c) => targets[0] + c / 100 < top && targets[0] + c / 100 > bottom) : []
+  const grid = centsGrid
+    ? [-100, -50, 50, 100].filter(
+        (c) => targets[0] + c / 100 < top && targets[0] + c / 100 > bottom,
+      )
+    : []
 
   return (
     <svg
@@ -41,7 +54,12 @@ export function PitchTrace({ targets, toleranceCents, points, durationMs, window
             y1={y(targets[0] + c / 100)}
             y2={y(targets[0] + c / 100)}
           />
-          <text className="trace__grid-label" x={WIDTH - 4} y={y(targets[0] + c / 100) - 4} textAnchor="end">
+          <text
+            className="trace__grid-label"
+            x={WIDTH - 4}
+            y={y(targets[0] + c / 100) - 4}
+            textAnchor="end"
+          >
             {c > 0 ? '+' : '−'}
             {Math.abs(c)} ¢
           </text>
@@ -57,8 +75,20 @@ export function PitchTrace({ targets, toleranceCents, points, durationMs, window
             height={Math.max(2, y(target - bandHalf) - y(target + bandHalf))}
             rx="3"
           />
-          <line className="trace__target" x1={LABEL_WIDTH} x2={WIDTH} y1={y(target)} y2={y(target)} />
-          <text className="trace__label" x={LABEL_WIDTH - 8} y={y(target)} dominantBaseline="middle" textAnchor="end">
+          <line
+            className="trace__target"
+            x1={LABEL_WIDTH}
+            x2={WIDTH}
+            y1={y(target)}
+            y2={y(target)}
+          />
+          <text
+            className="trace__label"
+            x={LABEL_WIDTH - 8}
+            y={y(target)}
+            dominantBaseline="middle"
+            textAnchor="end"
+          >
             {noteLabel(target)}
           </text>
         </g>
@@ -66,7 +96,9 @@ export function PitchTrace({ targets, toleranceCents, points, durationMs, window
       {visible.map((p, i) => (
         <circle
           key={i}
-          className={inTune(p.pitch) ? 'trace__point trace__point--in' : 'trace__point trace__point--out'}
+          className={
+            inTune(p.pitch) ? 'trace__point trace__point--in' : 'trace__point trace__point--out'
+          }
           cx={x(p.t)}
           cy={y(p.pitch)}
           r="2.5"

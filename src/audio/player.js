@@ -91,7 +91,11 @@ export async function playPattern({ pattern, noteSeconds }, root, chord, signal)
   const melodyEnd = melodyStart + pattern.length * noteSeconds
   harmony.triggerAttackRelease(chord.map(toFrequency), melodyEnd - start, start)
   pattern.forEach((semitones, i) => {
-    melody.triggerAttackRelease(toFrequency(root + semitones), noteSeconds * 0.9, melodyStart + i * noteSeconds)
+    melody.triggerAttackRelease(
+      toFrequency(root + semitones),
+      noteSeconds * 0.9,
+      melodyStart + i * noteSeconds,
+    )
   })
 
   await new Promise((resolve) => {

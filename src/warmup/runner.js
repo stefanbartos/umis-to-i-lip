@@ -56,7 +56,9 @@ export function createWarmUpRunner({ routine, range, play, speak, onUpdate }) {
         await waitWhilePaused()
         if (stopped || skipping) break
         update({ status: 'playing', stepIndex: step })
-        const finished = await perform((signal) => play(exercise, roots[step], chordFor(roots[step]), signal))
+        const finished = await perform((signal) =>
+          play(exercise, roots[step], chordFor(roots[step]), signal),
+        )
         if (finished) step += 1
       }
     }

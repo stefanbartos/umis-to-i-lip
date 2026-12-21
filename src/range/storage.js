@@ -6,7 +6,11 @@ const KEY = 'lip.range'
 export function loadRange(storage = globalThis.localStorage) {
   try {
     const value = JSON.parse(storage.getItem(KEY))
-    if (Number.isInteger(value?.lowest) && Number.isInteger(value?.highest) && value.lowest <= value.highest) {
+    if (
+      Number.isInteger(value?.lowest) &&
+      Number.isInteger(value?.highest) &&
+      value.lowest <= value.highest
+    ) {
       return value
     }
   } catch {

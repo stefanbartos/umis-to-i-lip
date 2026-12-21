@@ -76,7 +76,9 @@
 .tuner__needle {
   position: absolute;
   inset-block: -0.5rem 0;
-  inset-inline-start: calc(50% + clamp(-1 * var(--span), var(--cents), var(--span)) / var(--span) * 50%);
+  inset-inline-start: calc(
+    50% + clamp(-1 * var(--span), var(--cents), var(--span)) / var(--span) * 50%
+  );
   inline-size: 4px;
   translate: -50% 0;
   border-radius: 2px;

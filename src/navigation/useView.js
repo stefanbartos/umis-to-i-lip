@@ -8,7 +8,10 @@ import { viewFromHash } from './hash.js'
  * `fallback` is used when the hash is missing or unknown.
  */
 export function useView(ids, fallback) {
-  const read = useCallback(() => viewFromHash(window.location.hash, ids) ?? fallback, [ids, fallback])
+  const read = useCallback(
+    () => viewFromHash(window.location.hash, ids) ?? fallback,
+    [ids, fallback],
+  )
   const [view, setView] = useState(read)
 
   useEffect(() => {

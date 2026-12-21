@@ -29,7 +29,14 @@ export function IntonationTraining({ range, onMeasureRange }) {
   const [points, setPoints] = useState([])
   const [elapsed, setElapsed] = useState(0)
   const [replaying, setReplaying] = useState(false)
-  const round = useRef({ id: 0, collector: null, startedAt: 0, sung: [], targets: [], paused: false })
+  const round = useRef({
+    id: 0,
+    collector: null,
+    startedAt: 0,
+    sung: [],
+    targets: [],
+    paused: false,
+  })
   const level = levelById(levelId)
   const drone = droneWanted && level.notes === 1
 
@@ -124,7 +131,9 @@ export function IntonationTraining({ range, onMeasureRange }) {
   if (!range) {
     return (
       <section className="intonation">
-        <p className="intonation__hint">Intonation training uses notes from your range. Measure it first.</p>
+        <p className="intonation__hint">
+          Intonation training uses notes from your range. Measure it first.
+        </p>
         <button type="button" className="app__button" onClick={onMeasureRange}>
           Measure my range
         </button>
@@ -155,7 +164,11 @@ export function IntonationTraining({ range, onMeasureRange }) {
         </fieldset>
         {level.notes === 1 && (
           <label className="intonation__drone-toggle">
-            <input type="checkbox" checked={droneWanted} onChange={(e) => setDroneWanted(e.target.checked)} />
+            <input
+              type="checkbox"
+              checked={droneWanted}
+              onChange={(e) => setDroneWanted(e.target.checked)}
+            />
             Keep the note playing while I sing
           </label>
         )}
@@ -169,7 +182,12 @@ export function IntonationTraining({ range, onMeasureRange }) {
             {error}
           </p>
         )}
-        <button type="button" className="app__button" onClick={begin} disabled={status === 'starting'}>
+        <button
+          type="button"
+          className="app__button"
+          onClick={begin}
+          disabled={status === 'starting'}
+        >
           Start
         </button>
       </section>
@@ -188,8 +206,10 @@ export function IntonationTraining({ range, onMeasureRange }) {
     <section className="intonation">
       <p className="intonation__status" aria-live="polite">
         {phase === 'playing' && 'Listen…'}
-        {phase === 'listening' && (replaying ? 'Listen…' : 'Sing it back – take your time, then press Done')}
-        {phase === 'results' && `${results.filter((r) => r?.inTune).length} of ${targets.length} in tune`}
+        {phase === 'listening' &&
+          (replaying ? 'Listen…' : 'Sing it back – take your time, then press Done')}
+        {phase === 'results' &&
+          `${results.filter((r) => r?.inTune).length} of ${targets.length} in tune`}
       </p>
 
       {phase === 'listening' ? (
@@ -227,7 +247,8 @@ export function IntonationTraining({ range, onMeasureRange }) {
                 <span className="intonation__result-target">{noteLabel(target)}</span>
                 <span>
                   {!r && 'Not sung'}
-                  {r && `${r.cents > 0 ? '+' : ''}${r.cents} cents · ${r.inTune ? 'In tune' : r.cents < 0 ? 'Flat' : 'Sharp'}`}
+                  {r &&
+                    `${r.cents > 0 ? '+' : ''}${r.cents} cents · ${r.inTune ? 'In tune' : r.cents < 0 ? 'Flat' : 'Sharp'}`}
                 </span>
               </li>
             )
@@ -238,20 +259,38 @@ export function IntonationTraining({ range, onMeasureRange }) {
       <div className="intonation__actions">
         {phase === 'results' && (
           <>
-            <button type="button" className="app__button" onClick={() => playRound(pickNotes(range, level))}>
+            <button
+              type="button"
+              className="app__button"
+              onClick={() => playRound(pickNotes(range, level))}
+            >
               Next
             </button>
-            <button type="button" className="app__button app__button--secondary" onClick={() => playRound(targets)}>
+            <button
+              type="button"
+              className="app__button app__button--secondary"
+              onClick={() => playRound(targets)}
+            >
               Try again
             </button>
           </>
         )}
         {phase === 'listening' && (
           <>
-            <button type="button" className="app__button" onClick={() => finish(round.current.id)} disabled={replaying}>
+            <button
+              type="button"
+              className="app__button"
+              onClick={() => finish(round.current.id)}
+              disabled={replaying}
+            >
               Done
             </button>
-            <button type="button" className="app__button app__button--secondary" onClick={replay} disabled={replaying}>
+            <button
+              type="button"
+              className="app__button app__button--secondary"
+              onClick={replay}
+              disabled={replaying}
+            >
               Play again
             </button>
           </>

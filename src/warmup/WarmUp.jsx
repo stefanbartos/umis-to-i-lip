@@ -33,7 +33,13 @@ export function WarmUp({ range, onMeasureRange }) {
   const start = () => {
     unlockAudio() // while the click still counts as a user gesture
     runner.current?.stop()
-    runner.current = createWarmUpRunner({ routine, range, play: playPattern, speak, onUpdate: setState })
+    runner.current = createWarmUpRunner({
+      routine,
+      range,
+      play: playPattern,
+      speak,
+      onUpdate: setState,
+    })
     runner.current.start()
   }
 
@@ -60,8 +66,8 @@ export function WarmUp({ range, onMeasureRange }) {
         <RoutineEditor routine={routine} onChange={updateRoutine} />
         {!slovakVoice && (
           <p className="warmup__hint">
-            No Slovak voice was found in this browser, so the spoken guidance may sound off. On macOS, add one in System
-            Settings → Accessibility → Spoken Content.
+            No Slovak voice was found in this browser, so the spoken guidance may sound off. On
+            macOS, add one in System Settings → Accessibility → Spoken Content.
           </p>
         )}
         <button type="button" className="app__button" onClick={start}>
@@ -90,14 +96,20 @@ export function WarmUp({ range, onMeasureRange }) {
             <span className="warmup__key-label">Starting note</span>
             {noteLabel(state.roots[state.stepIndex])}
           </p>
-          <progress max={state.roots.length} value={state.stepIndex + (state.status === 'playing' ? 1 : 0)} />
+          <progress
+            max={state.roots.length}
+            value={state.stepIndex + (state.status === 'playing' ? 1 : 0)}
+          />
           <p className="warmup__counts">
-            Step {state.stepIndex + 1} of {state.roots.length} · Exercise {state.exerciseIndex + 1} of {routine.length}
+            Step {state.stepIndex + 1} of {state.roots.length} · Exercise {state.exerciseIndex + 1}{' '}
+            of {routine.length}
           </p>
           <p className="warmup__status" aria-live="polite">
             {paused ? 'Paused' : state.status === 'announcing' ? 'Get ready…' : 'Sing along'}
           </p>
-          {nextItem && <p className="warmup__next">Next: {exerciseById(nextItem.exerciseId).name}</p>}
+          {nextItem && (
+            <p className="warmup__next">Next: {exerciseById(nextItem.exerciseId).name}</p>
+          )}
         </div>
       )}
 
@@ -120,7 +132,11 @@ export function WarmUp({ range, onMeasureRange }) {
             >
               {paused ? 'Resume' : 'Pause'}
             </button>
-            <button type="button" className="app__button app__button--secondary" onClick={() => runner.current.next()}>
+            <button
+              type="button"
+              className="app__button app__button--secondary"
+              onClick={() => runner.current.next()}
+            >
               Next exercise
             </button>
             <button type="button" className="app__button app__button--secondary" onClick={stop}>
