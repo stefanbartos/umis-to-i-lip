@@ -1,6 +1,7 @@
 // The fake sound is stepped through one call at a time, on purpose.
 /* oxlint-disable no-await-in-loop */
 import { describe, expect, it } from 'vitest'
+import { LANGUAGES } from '../i18n/language.js'
 import { createWarmUpRunner } from './runner.js'
 
 const range = { lowest: 48, highest: 64 } // lip roll (span 7): roots 50..55 going up
@@ -27,10 +28,16 @@ function fakeSound() {
   }
 }
 
-function setup(routine) {
+function setup(routine, language = 'sk') {
   const sound = fakeSound()
   const states = []
-  const runner = createWarmUpRunner({ routine, range, ...sound, onUpdate: (s) => states.push(s) })
+  const runner = createWarmUpRunner({
+    routine,
+    range,
+    phrases: LANGUAGES[language].messages.speech,
+    ...sound,
+    onUpdate: (s) => states.push(s),
+  })
   return { sound, states, runner, last: () => states.at(-1) }
 }
 
@@ -55,6 +62,13 @@ describe('createWarmUpRunner', () => {
       'say: Rozcvička je hotová. Výborne!',
     ])
     expect(last().status).toBe('done')
+  })
+
+  it('announces in the chosen language', async () => {
+    const { sound, runner } = setup([{ exerciseId: 'humming', direction: 'up-down' }], 'en')
+    runner.start()
+    await flush()
+    expect(sound.log).toEqual(['say: Humming, up and down.'])
   })
 
   it('pauses and replays the interrupted step on resume', async () => {

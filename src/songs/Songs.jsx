@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useMessages } from '../i18n/language.js'
 import { parseSong, transposeChord, usesGermanNotation } from './chords.js'
 import { loadTranspositions, saveTranspositions, SONGS } from './storage.js'
 import './Songs.css'
 
 export function Songs() {
+  const { songs: t } = useMessages()
   const [transpositions, setTranspositions] = useState(loadTranspositions)
   const [openId, setOpenId] = useState(null)
   const song = SONGS.find((s) => s.id === openId)
@@ -21,7 +23,7 @@ export function Songs() {
               <button type="button" className="songs__item" onClick={() => setOpenId(s.id)}>
                 <span className="songs__item-title">{s.title}</span>
                 {s.artist && <span className="songs__item-artist">{s.artist}</span>}
-                {!s.body.trim() && <span className="songs__item-empty">no lyrics yet</span>}
+                {!s.body.trim() && <span className="songs__item-empty">{t.noLyricsYet}</span>}
               </button>
             </li>
           ))}
@@ -34,7 +36,7 @@ export function Songs() {
     <section className="songs songs--open">
       <div className="songs__bar">
         <button type="button" className="songs__link" onClick={() => setOpenId(null)}>
-          ← All songs
+          ← {t.allSongs}
         </button>
       </div>
 
@@ -48,38 +50,38 @@ export function Songs() {
           <SongSheet body={song.body} transpose={transpose} />
         </>
       ) : (
-        <p className="songs__hint">No lyrics yet.</p>
+        <p className="songs__hint">{t.noLyricsYet}</p>
       )}
     </section>
   )
 }
 
 function Transpose({ value, onChange }) {
-  const label = value > 0 ? `+${value}` : String(value)
+  const { songs: t } = useMessages()
   return (
-    <div className="songs__transpose" role="group" aria-label="Transpose">
+    <div className="songs__transpose" role="group" aria-label={t.transpose}>
       <button
         type="button"
         className="songs__step"
         onClick={() => onChange(value - 1)}
-        aria-label="Transpose down a semitone"
+        aria-label={t.transposeDown}
       >
         −
       </button>
       <output className="songs__transpose-value" aria-live="polite">
-        {value === 0 ? 'Original key' : `${label} semitone${Math.abs(value) === 1 ? '' : 's'}`}
+        {value === 0 ? t.originalKey : t.transposedBy(value)}
       </output>
       <button
         type="button"
         className="songs__step"
         onClick={() => onChange(value + 1)}
-        aria-label="Transpose up a semitone"
+        aria-label={t.transposeUp}
       >
         +
       </button>
       {value !== 0 && (
         <button type="button" className="songs__link" onClick={() => onChange(0)}>
-          Reset
+          {t.reset}
         </button>
       )}
     </div>

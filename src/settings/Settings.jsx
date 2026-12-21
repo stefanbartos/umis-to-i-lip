@@ -1,15 +1,32 @@
+import { LANGUAGES, useMessages } from '../i18n/language.js'
 import { midiToLabel, NOTATIONS } from '../pitch/notes.js'
 import './Settings.css'
 
 const MIDDLE_C = 60
 
 // Choices that are set once and kept in the browser.
-export function Settings({ notation, onNotationChange }) {
+export function Settings({ language, onLanguageChange, notation, onNotationChange }) {
+  const { settings: t } = useMessages()
   return (
     <section className="settings">
       <fieldset className="settings__group">
-        <legend className="settings__legend">Note names</legend>
-        {Object.entries(NOTATIONS).map(([id, { label, example }]) => (
+        <legend className="settings__legend">{t.language}</legend>
+        {Object.entries(LANGUAGES).map(([id, { name }]) => (
+          <label key={id} className="settings__option">
+            <input
+              type="radio"
+              name="language"
+              value={id}
+              checked={language === id}
+              onChange={() => onLanguageChange(id)}
+            />
+            <strong lang={id}>{name}</strong>
+          </label>
+        ))}
+      </fieldset>
+      <fieldset className="settings__group">
+        <legend className="settings__legend">{t.noteNames}</legend>
+        {Object.entries(NOTATIONS).map(([id, { example }]) => (
           <label key={id} className="settings__option">
             <input
               type="radio"
@@ -19,9 +36,9 @@ export function Settings({ notation, onNotationChange }) {
               onChange={() => onNotationChange(id)}
             />
             <span className="settings__option-text">
-              <strong>{label}</strong>
+              <strong>{t.notations[id]}</strong>
               <span className="settings__hint">
-                Middle C = {midiToLabel(MIDDLE_C, id)} · e.g. {example}
+                {t.notationHint(midiToLabel(MIDDLE_C, id), example)}
               </span>
             </span>
           </label>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { playNotes, unlockAudio } from '../audio/player.js'
+import { useMessages } from '../i18n/language.js'
 import { useNoteNames } from '../settings/notation.js'
 import { usePitch } from '../pitch/usePitch.js'
 import { LEVELS, levelById } from './levels.js'
@@ -18,6 +19,7 @@ const WINDOW_MS = 10000
 // The app plays notes, then listens while the singer repeats them, then shows how close they were.
 // The microphone ignores everything while the reference is playing, so it doesn't hear the speakers.
 export function IntonationTraining({ range, onMeasureRange }) {
+  const { common, intonation: text, pitch } = useMessages()
   const { label: noteLabel } = useNoteNames()
   const { status, error, reading, start, stop } = usePitch()
   const [levelId, setLevelId] = useState('easy')
@@ -131,11 +133,9 @@ export function IntonationTraining({ range, onMeasureRange }) {
   if (!range) {
     return (
       <section className="intonation">
-        <p className="intonation__hint">
-          Intonation training uses notes from your range. Measure it first.
-        </p>
+        <p className="intonation__hint">{text.needsRange}</p>
         <button type="button" className="app__button" onClick={onMeasureRange}>
-          Measure my range
+          {common.measureRange}
         </button>
       </section>
     )
@@ -145,7 +145,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
     return (
       <section className="intonation">
         <fieldset className="intonation__levels">
-          <legend>Difficulty</legend>
+          <legend>{text.difficulty}</legend>
           {LEVELS.map((l) => (
             <label key={l.id} className="intonation__level">
               <input
@@ -155,9 +155,9 @@ export function IntonationTraining({ range, onMeasureRange }) {
                 checked={l.id === levelId}
                 onChange={() => setLevelId(l.id)}
               />
-              <span className="intonation__level-name">{l.label}</span>
+              <span className="intonation__level-name">{text.levels[l.id]}</span>
               <span className="intonation__level-detail">
-                {l.notes} {l.notes === 1 ? 'note' : 'notes'}, ±{l.toleranceCents} cents
+                {text.levelDetail(l.notes, l.toleranceCents)}
               </span>
             </label>
           ))}
@@ -169,14 +169,10 @@ export function IntonationTraining({ range, onMeasureRange }) {
               checked={droneWanted}
               onChange={(e) => setDroneWanted(e.target.checked)}
             />
-            Keep the note playing while I sing
+            {text.keepPlaying}
           </label>
         )}
-        <p className="intonation__hint">
-          {drone
-            ? 'The note keeps sounding until you stop it. Use wired headphones: with speakers, the microphone hears the note instead of you.'
-            : 'Listen, then sing the notes back, holding each one for a moment. Use wired headphones or speakers: Bluetooth adds a delay.'}
-        </p>
+        <p className="intonation__hint">{drone ? text.droneHint : text.hint}</p>
         {error && (
           <p className="intonation__error" role="alert">
             {error}
@@ -188,7 +184,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
           onClick={begin}
           disabled={status === 'starting'}
         >
-          Start
+          {common.start}
         </button>
       </section>
     )
@@ -205,11 +201,9 @@ export function IntonationTraining({ range, onMeasureRange }) {
   return (
     <section className="intonation">
       <p className="intonation__status" aria-live="polite">
-        {phase === 'playing' && 'Listen…'}
-        {phase === 'listening' &&
-          (replaying ? 'Listen…' : 'Sing it back – take your time, then press Done')}
-        {phase === 'results' &&
-          `${results.filter((r) => r?.inTune).length} of ${targets.length} in tune`}
+        {phase === 'playing' && text.listen}
+        {phase === 'listening' && (replaying ? text.listen : text.singBack)}
+        {phase === 'results' && text.score(results.filter((r) => r?.inTune).length, targets.length)}
       </p>
 
       {phase === 'listening' ? (
@@ -246,9 +240,9 @@ export function IntonationTraining({ range, onMeasureRange }) {
               <li key={i} className={`intonation__result intonation__result--${verdict}`}>
                 <span className="intonation__result-target">{noteLabel(target)}</span>
                 <span>
-                  {!r && 'Not sung'}
+                  {!r && text.notSung}
                   {r &&
-                    `${r.cents > 0 ? '+' : ''}${r.cents} cents · ${r.inTune ? 'In tune' : r.cents < 0 ? 'Flat' : 'Sharp'}`}
+                    `${r.cents > 0 ? '+' : ''}${pitch.cents(r.cents)} · ${r.inTune ? pitch.inTune : r.cents < 0 ? pitch.flat : pitch.sharp}`}
                 </span>
               </li>
             )
@@ -264,14 +258,14 @@ export function IntonationTraining({ range, onMeasureRange }) {
               className="app__button"
               onClick={() => playRound(pickNotes(range, level))}
             >
-              Next
+              {text.next}
             </button>
             <button
               type="button"
               className="app__button app__button--secondary"
               onClick={() => playRound(targets)}
             >
-              Try again
+              {text.tryAgain}
             </button>
           </>
         )}
@@ -283,7 +277,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
               onClick={() => finish(round.current.id)}
               disabled={replaying}
             >
-              Done
+              {text.done}
             </button>
             <button
               type="button"
@@ -291,12 +285,12 @@ export function IntonationTraining({ range, onMeasureRange }) {
               onClick={replay}
               disabled={replaying}
             >
-              Play again
+              {text.playAgain}
             </button>
           </>
         )}
         <button type="button" className="app__button app__button--secondary" onClick={quit}>
-          {phase === 'results' ? 'Change level' : 'Stop'}
+          {phase === 'results' ? text.changeLevel : common.stop}
         </button>
       </div>
     </section>

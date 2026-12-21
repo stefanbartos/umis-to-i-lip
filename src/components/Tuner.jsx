@@ -1,3 +1,4 @@
+import { useMessages } from '../i18n/language.js'
 import { useNoteNames } from '../settings/notation.js'
 import './Tuner.css'
 
@@ -6,18 +7,19 @@ import './Tuner.css'
 export const IN_TUNE_CENTS = 10
 
 function verdict(cents) {
-  if (Math.abs(cents) <= IN_TUNE_CENTS) return { key: 'in-tune', label: 'In tune' }
-  return cents < 0 ? { key: 'flat', label: 'Flat' } : { key: 'sharp', label: 'Sharp' }
+  if (Math.abs(cents) <= IN_TUNE_CENTS) return 'in-tune'
+  return cents < 0 ? 'flat' : 'sharp'
 }
 
 // Shows the sung note and a needle from -50 (flat) to +50 cents (sharp).
 export function Tuner({ reading }) {
+  const { pitch, tuner } = useMessages()
   const { parts } = useNoteNames()
   if (!reading) {
     return (
       <div className="tuner tuner--silent">
         <p className="tuner__note">–</p>
-        <p className="tuner__verdict">Sing a note</p>
+        <p className="tuner__verdict">{tuner.singNote}</p>
         <Scale />
       </div>
     )
@@ -25,7 +27,8 @@ export function Tuner({ reading }) {
 
   const { midi, cents, frequency } = reading
   const { name, mark } = parts(midi)
-  const { key, label } = verdict(cents)
+  const key = verdict(cents)
+  const label = { 'in-tune': pitch.inTune, flat: pitch.flat, sharp: pitch.sharp }[key]
   const sign = cents > 0 ? '+' : ''
 
   return (
@@ -38,7 +41,7 @@ export function Tuner({ reading }) {
         {label}{' '}
         <span className="tuner__cents">
           {sign}
-          {cents} cents
+          {pitch.cents(cents)}
         </span>
       </p>
       <Scale cents={cents} />

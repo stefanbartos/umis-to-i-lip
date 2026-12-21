@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
+import { useMessages } from '../i18n/language.js'
 import { useNoteNames } from '../settings/notation.js'
 import { usePitch } from '../pitch/usePitch.js'
 import { createRangeTracker } from './rangeTracker.js'
 import './RangeMeasurement.css'
 
-function semitoneCount({ lowest, highest }) {
-  const n = highest - lowest
-  return `${n} semitone${n === 1 ? '' : 's'}`
-}
-
 // Listens while the singer slides to their lowest and highest note.
 // `saved` is the range stored earlier (or null); `onSave` receives { lowest, highest }.
 export function RangeMeasurement({ saved, onSave }) {
+  const { common, range: t } = useMessages()
   const { label: noteLabel } = useNoteNames()
   const { status, error, reading, start, stop } = usePitch()
   const tracker = useRef(null)
@@ -43,16 +40,14 @@ export function RangeMeasurement({ saved, onSave }) {
       <section className="range">
         {saved ? (
           <>
-            <p className="range__label">Your range</p>
+            <p className="range__label">{t.yours}</p>
             <p className="range__result">
               {noteLabel(saved.lowest)} – {noteLabel(saved.highest)}
             </p>
-            <p className="range__hint">{semitoneCount(saved)}</p>
+            <p className="range__hint">{t.semitones(saved.highest - saved.lowest)}</p>
           </>
         ) : (
-          <p className="range__hint">
-            First, let’s find your range. Everything else (warm-up, intonation) is built around it.
-          </p>
+          <p className="range__hint">{t.intro}</p>
         )}
         {error && (
           <p className="range__error" role="alert">
@@ -60,7 +55,7 @@ export function RangeMeasurement({ saved, onSave }) {
           </p>
         )}
         <button type="button" className="app__button" onClick={begin}>
-          {saved ? 'Measure again' : 'Measure my range'}
+          {saved ? t.measureAgain : common.measureRange}
         </button>
       </section>
     )
@@ -69,25 +64,23 @@ export function RangeMeasurement({ saved, onSave }) {
   return (
     <section className="range">
       <p className="range__instructions">
-        Slide slowly down to your <strong>lowest</strong> note and hold it.
+        {t.slideDown}
         <br />
-        Then slide up to your <strong>highest</strong> note and hold it.
+        {t.slideUp}
       </p>
 
       <p className={`range__current${held !== null ? ' range__current--held' : ''}`}>
         {reading ? noteLabel(reading.midi) : '–'}
       </p>
-      <p className="range__hint">
-        {held !== null ? 'Holding – counted' : 'A note counts once you hold it for a moment.'}
-      </p>
+      <p className="range__hint">{held !== null ? t.counted : t.holdHint}</p>
 
       <dl className="range__extremes">
         <div>
-          <dt>Lowest</dt>
+          <dt>{t.lowest}</dt>
           <dd>{range ? noteLabel(range.lowest) : '–'}</dd>
         </div>
         <div>
-          <dt>Highest</dt>
+          <dt>{t.highest}</dt>
           <dd>{range ? noteLabel(range.highest) : '–'}</dd>
         </div>
       </dl>
@@ -99,10 +92,10 @@ export function RangeMeasurement({ saved, onSave }) {
           onClick={save}
           disabled={!range || range.lowest === range.highest}
         >
-          Save
+          {t.save}
         </button>
         <button type="button" className="app__button app__button--secondary" onClick={stop}>
-          Cancel
+          {t.cancel}
         </button>
       </div>
     </section>

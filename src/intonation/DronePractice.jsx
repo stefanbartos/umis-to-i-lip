@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { startDrone, stopDrone } from '../audio/player.js'
+import { useMessages } from '../i18n/language.js'
 import { useNoteNames } from '../settings/notation.js'
 import { pickNotes } from './pickNotes.js'
 import { PitchTrace } from './PitchTrace.jsx'
@@ -14,6 +15,7 @@ const GRAPH_PADDING = 1.5
 // The graph scrolls and shows how far the voice is from the note.
 // Needs headphones: with speakers, the microphone hears the note itself.
 export function DronePractice({ range, level, reading, onStop }) {
+  const { common, intonation: text } = useMessages()
   const { label: noteLabel } = useNoteNames()
   const [target, setTarget] = useState(() => pickNotes(range, level)[0])
   const [startedAt, setStartedAt] = useState(() => performance.now())
@@ -57,7 +59,7 @@ export function DronePractice({ range, level, reading, onStop }) {
 
   return (
     <section className="intonation">
-      <p className="intonation__status">Sing along: {noteLabel(target)}</p>
+      <p className="intonation__status">{text.singAlong(noteLabel(target))}</p>
 
       <PitchTrace
         targets={[target]}
@@ -73,10 +75,10 @@ export function DronePractice({ range, level, reading, onStop }) {
 
       <div className="intonation__actions">
         <button type="button" className="app__button" onClick={nextNote}>
-          Next note
+          {text.nextNote}
         </button>
         <button type="button" className="app__button app__button--secondary" onClick={onStop}>
-          Stop
+          {common.stop}
         </button>
       </div>
     </section>

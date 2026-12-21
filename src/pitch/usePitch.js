@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useMessages } from '../i18n/language.js'
 import { FRAME_SIZE, analyseFrame, createDetector } from './detect.js'
 
 // How often to read the pitch. ~30 per second is smooth and cheap.
@@ -15,22 +16,24 @@ const MIC_CONSTRAINTS = {
   },
 }
 
-function describeMicError(error) {
+// The key of the message to show (see `microphone` in src/i18n).
+function micErrorKey(error) {
   switch (error?.name) {
     case 'NotAllowedError':
-      return 'Microphone access was blocked. Allow it in the browser’s site settings and try again.'
+      return 'blocked'
     case 'NotFoundError':
-      return 'No microphone was found. Connect one and try again.'
+      return 'notFound'
     case 'NotReadableError':
-      return 'The microphone is being used by another app.'
+      return 'busy'
     default:
-      return 'The microphone could not be started.'
+      return 'failed'
   }
 }
 
 // Listens to the microphone and returns the current reading.
 // Runs on the main thread; move to an AudioWorklet only if the UI stutters.
 export function usePitch() {
+  const { microphone } = useMessages()
   const [status, setStatus] = useState('idle') // idle | starting | listening | error
   const [error, setError] = useState(null)
   const [reading, setReading] = useState(null)
@@ -67,7 +70,7 @@ export function usePitch() {
     } catch (e) {
       context.close()
       if (generation.current !== myGeneration) return false
-      setError(describeMicError(e))
+      setError(micErrorKey(e))
       setStatus('error')
       return false
     }
@@ -108,5 +111,5 @@ export function usePitch() {
 
   useEffect(() => stop, [stop])
 
-  return { status, error, reading, start, stop }
+  return { status, error: error && microphone[error], reading, start, stop }
 }
