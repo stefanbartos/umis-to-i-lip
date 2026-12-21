@@ -29,6 +29,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - `npm install`, then `npm run dev` (Vite dev server; the microphone works on `localhost`).
 - `npm test` (Vitest), `npm run lint` (oxlint), `npm run build`.
 - `src/pitch/`: note math (`notes.js`), detection of one frame of samples with Pitchy (`detect.js`), and the React hook that reads the microphone (`usePitch.js`).
+- `src/range/`: range measurement. A note counts only once it is held for 300 ms (`rangeTracker.js`); the range is saved in `localStorage` as MIDI note numbers (`storage.js`).
 - Test pitch detection with generated signals (sine waves at known frequencies), not a real microphone.
 - Work in a git worktree, never in the main checkout.
 

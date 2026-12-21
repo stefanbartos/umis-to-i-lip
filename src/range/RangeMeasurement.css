@@ -1,0 +1,64 @@
+.range {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  inline-size: min(100%, 36rem);
+}
+
+.range p {
+  margin: 0;
+}
+
+.range__label,
+.range__hint {
+  color: var(--muted);
+}
+
+.range__instructions {
+  font-size: 1.25rem;
+}
+
+.range__result {
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.range__current {
+  font-size: clamp(5rem, 18vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.range__current--held {
+  color: var(--in-tune);
+}
+
+.range__extremes {
+  display: flex;
+  gap: 3rem;
+  margin: 0;
+}
+
+.range__extremes dt {
+  color: var(--muted);
+}
+
+.range__extremes dd {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.range__error {
+  color: var(--off);
+  font-weight: 600;
+}
+
+.range__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}

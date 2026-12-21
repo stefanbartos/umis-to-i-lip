@@ -1,9 +1,18 @@
+import { useState } from 'react'
 import { Tuner } from './components/Tuner.jsx'
 import { usePitch } from './pitch/usePitch.js'
+import { RangeMeasurement } from './range/RangeMeasurement.jsx'
+import { loadRange, saveRange } from './range/storage.js'
+
+const VIEWS = [
+  { id: 'range', label: 'Range' },
+  { id: 'tuner', label: 'Tuner' },
+]
 
 export default function App() {
-  const { status, error, reading, start, stop } = usePitch()
-  const listening = status === 'listening'
+  const [range, setRange] = useState(loadRange)
+  // Range measurement comes first: everything else depends on it.
+  const [view, setView] = useState(() => (range ? 'tuner' : 'range'))
 
   return (
     <main className="app">
@@ -12,6 +21,35 @@ export default function App() {
         <p className="app__tagline">Umíš to i líp.</p>
       </header>
 
+      <nav className="app__nav" aria-label="Sections">
+        {VIEWS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            className="app__nav-button"
+            aria-current={view === id ? 'page' : undefined}
+            onClick={() => setView(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      {view === 'range' ? (
+        <RangeMeasurement saved={range} onSave={(r) => setRange(saveRange(r))} />
+      ) : (
+        <TunerView />
+      )}
+    </main>
+  )
+}
+
+function TunerView() {
+  const { status, error, reading, start, stop } = usePitch()
+  const listening = status === 'listening'
+
+  return (
+    <>
       {listening ? (
         <Tuner reading={reading} />
       ) : (
@@ -32,6 +70,6 @@ export default function App() {
       >
         {listening ? 'Stop' : 'Start'}
       </button>
-    </main>
+    </>
   )
 }

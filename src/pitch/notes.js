@@ -26,3 +26,9 @@ export function frequencyToNote(frequency, a4 = A4_FREQUENCY) {
   const cents = Math.round((exact - midi) * 100)
   return { midi, cents, ...midiToName(midi) }
 }
+
+// "C4", "F#2" …
+export function midiToLabel(midi) {
+  const { name, octave } = midiToName(midi)
+  return `${name}${octave}`
+}
