@@ -8,8 +8,9 @@ import { pickNotes } from './pickNotes.js'
 import { PitchTrace } from './PitchTrace.jsx'
 import './IntonationTraining.css'
 
-// Time the singer gets to sing the notes back, in ms.
-const listenTime = (noteCount) => 3000 + noteCount * 2500
+// Time the singer gets to sing the notes back, in ms. Notes can be held as long as they like;
+// listening ends early once every note has been sung (and the last one has ended), or on Done.
+const listenTime = (noteCount) => 6000 + noteCount * 4000
 
 // The app plays notes, then listens while the singer repeats them, then shows how close they were.
 // The microphone ignores everything while the reference is playing, so it doesn't hear the speakers.
@@ -20,12 +21,15 @@ export function IntonationTraining({ range, onMeasureRange }) {
   const [targets, setTargets] = useState([])
   const [sung, setSung] = useState([])
   const [points, setPoints] = useState([])
-  const round = useRef({ id: 0, collector: null, startedAt: 0, sung: [] })
+  const round = useRef({ id: 0, collector: null, startedAt: 0, sung: [], targets: [] })
   const level = levelById(levelId)
 
   const finish = (id) => {
-    if (round.current.id !== id) return
-    round.current.id += 1 // ignore any later readings or timers of this round
+    const r = round.current
+    if (r.id !== id) return
+    r.id += 1 // ignore any later readings or timers of this round
+    const last = r.collector?.flush()
+    if (last && r.sung.length < r.targets.length) setSung((r.sung = [...r.sung, last.pitch]))
     setPhase('results')
   }
 
@@ -38,7 +42,12 @@ export function IntonationTraining({ range, onMeasureRange }) {
     await playNotes(notes)
     if (round.current.id !== id) return
 
-    Object.assign(round.current, { collector: createNoteCollector(), startedAt: performance.now(), sung: [] })
+    Object.assign(round.current, {
+      collector: createNoteCollector(),
+      startedAt: performance.now(),
+      sung: [],
+      targets: notes,
+    })
     setPhase('listening')
     setTimeout(() => finish(id), listenTime(notes.length))
   }
@@ -168,6 +177,11 @@ export function IntonationTraining({ range, onMeasureRange }) {
               Try again
             </button>
           </>
+        )}
+        {phase === 'listening' && (
+          <button type="button" className="app__button" onClick={() => finish(round.current.id)}>
+            Done
+          </button>
         )}
         <button type="button" className="app__button app__button--secondary" onClick={quit}>
           {phase === 'results' ? 'Change level' : 'Stop'}

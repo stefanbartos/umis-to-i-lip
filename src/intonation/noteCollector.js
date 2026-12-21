@@ -1,47 +1,52 @@
 // Splits what the singer sings into separate notes.
-// A note is collected once it has been held for HOLD_MS. Its pitch is the average
-// after the first SETTLE_MS, so the slide onto the note (the attack) doesn't count.
-// After a note is collected, the next one starts only when the pitch moves away
-// or the singer pauses, so one long note isn't counted twice.
+// A note ends when the singer stops (a null reading) or moves to another pitch.
+// It counts if it lasted at least MIN_NOTE_MS. Its pitch is the average over the
+// whole note except the first SETTLE_MS, so the slide onto the note doesn't count.
+// The singer can hold a note as long as they like.
 
-export const HOLD_MS = 600
+export const MIN_NOTE_MS = 600
 export const SETTLE_MS = 150
 // How far (in semitones) the voice may drift while still singing the same note.
 export const DRIFT_SEMITONES = 0.75
-export const MAX_GAP_MS = 300
 
 export function createNoteCollector() {
-  let current = null // { start, lastSeen, anchor, samples: [{ t, pitch }], collected }
+  let current = null // { start, lastSeen, anchor, samples: [{ t, pitch }] }
+
+  // Ends the current note. Returns { pitch, durationMs } if it was long enough, else null.
+  function end() {
+    const note = current
+    current = null
+    if (!note || note.lastSeen - note.start < MIN_NOTE_MS) return null
+    const settled = note.samples.filter((s) => s.t - note.start >= SETTLE_MS)
+    return {
+      pitch: settled.reduce((sum, s) => sum + s.pitch, 0) / settled.length,
+      durationMs: note.lastSeen - note.start,
+    }
+  }
 
   return {
-    // Feed one reading (from analyseFrame, or null) and its time in ms.
-    // Returns { pitch } (exact MIDI pitch, e.g. 60.12) when a note is complete, else null.
+    // Feed one reading (from analyseFrame) and its time in ms; null means the singer stopped.
+    // Returns a finished note ({ pitch: exact MIDI pitch, durationMs }) or null.
     update(reading, now) {
-      if (!reading) {
-        if (current && now - current.lastSeen > MAX_GAP_MS) current = null
-        return null
-      }
+      if (!reading) return end()
 
       const pitch = reading.midi + reading.cents / 100
-      const continues =
-        current && now - current.lastSeen <= MAX_GAP_MS && Math.abs(pitch - current.anchor) <= DRIFT_SEMITONES
+      let finished = null
+      if (current && Math.abs(pitch - current.anchor) > DRIFT_SEMITONES) finished = end()
 
-      if (!continues) {
-        current = { start: now, lastSeen: now, anchor: pitch, samples: [], collected: false }
-      }
+      current ??= { start: now, lastSeen: now, anchor: pitch, samples: [] }
       current.lastSeen = now
       current.samples.push({ t: now, pitch })
-
-      if (current.collected || now - current.start < HOLD_MS) return null
-
-      const settled = current.samples.filter((s) => s.t - current.start >= SETTLE_MS)
-      current.collected = true
-      return { pitch: settled.reduce((sum, s) => sum + s.pitch, 0) / settled.length }
+      return finished
     },
 
-    reset() {
-      current = null
+    // Is a note being held long enough to count right now?
+    get holding() {
+      return current !== null && current.lastSeen - current.start >= MIN_NOTE_MS
     },
+
+    // Ends whatever is being sung (e.g. when time runs out).
+    flush: end,
   }
 }
 

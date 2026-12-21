@@ -1,59 +1,78 @@
 import { describe, expect, it } from 'vitest'
-import { HOLD_MS, MAX_GAP_MS, SETTLE_MS, createNoteCollector, scoreNote } from './noteCollector.js'
+import { MIN_NOTE_MS, SETTLE_MS, createNoteCollector, scoreNote } from './noteCollector.js'
 
 const FRAME = 33
 const note = (midi, cents = 0) => ({ midi, cents })
 
-// Feeds readings every frame; returns [collected notes, time after].
+// Feeds a reading every frame for `duration` ms; returns [finished notes, time after].
 function sing(collector, readingAt, from, duration) {
-  const collected = []
+  const finished = []
   let t = from
   for (; t < from + duration; t += FRAME) {
     const result = collector.update(readingAt(t - from), t)
-    if (result) collected.push(result.pitch)
+    if (result) finished.push(result.pitch)
   }
-  return [collected, t]
+  return [finished, t]
 }
 
+// Singer stops: one null reading.
+const silence = (collector, t) => collector.update(null, t)?.pitch
+
 describe('createNoteCollector', () => {
-  it('collects a held note once', () => {
+  it('finishes a note when the singer stops', () => {
     const c = createNoteCollector()
-    const [notes] = sing(c, () => note(60, 10), 0, 2000)
-    expect(notes).toHaveLength(1)
-    expect(notes[0]).toBeCloseTo(60.1)
+    const [during, t] = sing(c, () => note(60, 10), 0, 2000)
+    expect(during).toHaveLength(0)
+    expect(silence(c, t)).toBeCloseTo(60.1)
+  })
+
+  it('lets a note be held for a long time and averages all of it', () => {
+    const c = createNoteCollector()
+    // 4 s at 60 +20 cents, then 4 s at 60 -20 cents: one note, about in tune on average.
+    let [, t] = sing(c, () => note(60, 20), 0, 4000)
+    ;[, t] = sing(c, () => note(60, -20), t, 4000)
+    expect(silence(c, t)).toBeCloseTo(60, 1)
   })
 
   it('ignores the slide onto the note', () => {
     const c = createNoteCollector()
-    // Starts 40 cents flat, settles on pitch after 100 ms.
-    const [notes] = sing(c, (t) => (t < SETTLE_MS - 50 ? note(60, -40) : note(60)), 0, HOLD_MS + 100)
-    expect(notes[0]).toBeCloseTo(60, 1)
+    const [, t] = sing(c, (t) => (t < SETTLE_MS - 50 ? note(60, -40) : note(60)), 0, MIN_NOTE_MS + 100)
+    expect(silence(c, t)).toBeCloseTo(60, 1)
   })
 
-  it('does not collect a note held too briefly', () => {
+  it('drops a note held too briefly', () => {
     const c = createNoteCollector()
-    const [notes] = sing(c, () => note(60), 0, HOLD_MS - 100)
-    expect(notes).toHaveLength(0)
+    const [, t] = sing(c, () => note(60), 0, MIN_NOTE_MS - 100)
+    expect(silence(c, t)).toBeUndefined()
   })
 
-  it('collects a sequence of different notes', () => {
+  it('finishes a note when the singer moves to another one', () => {
     const c = createNoteCollector()
-    let t = 0
     const all = []
+    let t = 0
     for (const midi of [60, 64, 67]) {
-      const [notes, after] = sing(c, () => note(midi), t, HOLD_MS + 200)
-      all.push(...notes)
+      const [finished, after] = sing(c, () => note(midi), t, MIN_NOTE_MS + 200)
+      all.push(...finished)
       t = after
     }
+    all.push(silence(c, t))
     expect(all.map(Math.round)).toEqual([60, 64, 67])
   })
 
   it('collects a repeated note after a pause', () => {
     const c = createNoteCollector()
-    let [first, t] = sing(c, () => note(60), 0, HOLD_MS + 100)
-    ;[, t] = sing(c, () => null, t, MAX_GAP_MS + 100)
-    const [second] = sing(c, () => note(60), t, HOLD_MS + 100)
-    expect([...first, ...second]).toHaveLength(2)
+    let [, t] = sing(c, () => note(60), 0, MIN_NOTE_MS + 100)
+    const first = silence(c, t)
+    ;[, t] = sing(c, () => note(60), t + 300, MIN_NOTE_MS + 100)
+    expect([first, silence(c, t)].map(Math.round)).toEqual([60, 60])
+  })
+
+  it('flushes the note being sung', () => {
+    const c = createNoteCollector()
+    sing(c, () => note(62), 0, MIN_NOTE_MS + 100)
+    expect(c.holding).toBe(true)
+    expect(c.flush().pitch).toBeCloseTo(62)
+    expect(c.holding).toBe(false)
   })
 })
 
