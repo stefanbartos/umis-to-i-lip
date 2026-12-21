@@ -45,8 +45,7 @@
 
 .songs__item:focus-visible,
 .songs__link:focus-visible,
-.songs__step:focus-visible,
-.songs__delete:focus-visible {
+.songs__step:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
@@ -157,43 +156,4 @@
 
 .songs__line:not(:has(.songs__chord:not(:empty))) .songs__chord {
   display: none;
-}
-
-.songs__editor {
-  display: grid;
-  gap: 1rem;
-}
-
-.songs__editor label {
-  display: grid;
-  gap: 0.25rem;
-  font-weight: 600;
-}
-
-.songs__editor input,
-.songs__editor textarea {
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  font-weight: 400;
-  color: var(--text);
-  background: transparent;
-  border: 2px solid var(--line);
-  border-radius: 0.5rem;
-}
-
-.songs__editor textarea {
-  font-family: ui-monospace, monospace;
-  font-size: 0.95rem;
-  resize: vertical;
-}
-
-.songs__delete {
-  justify-self: start;
-  padding: 0.5rem 1rem;
-  font: inherit;
-  color: var(--off);
-  background: transparent;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  cursor: pointer;
 }

@@ -1,46 +1,21 @@
 import { useState } from 'react'
 import { parseSong, transposeChord, usesGermanNotation } from './chords.js'
-import { loadSongs, saveSongs } from './storage.js'
+import { loadTranspositions, saveTranspositions, SONGS } from './storage.js'
 import './Songs.css'
 
-const FORMAT_HELP = `Paste lyrics with chords. Either inline:
-[Am]First line of the [F]song
-
-or a line of chords above the lyrics:
-Am           F
-First line of the song
-
-{Chorus} or "Chorus:" on its own line is a heading.
-Czech/Slovak notation (H, B = B flat) works too.`
-
 export function Songs() {
-  const [songs, setSongs] = useState(loadSongs)
+  const [transpositions, setTranspositions] = useState(loadTranspositions)
   const [openId, setOpenId] = useState(null)
-  const [editing, setEditing] = useState(false)
-  const song = songs.find((s) => s.id === openId)
+  const song = SONGS.find((s) => s.id === openId)
+  const transpose = transpositions[openId] ?? 0
 
-  const update = (next) => setSongs(saveSongs(next))
-  const patch = (id, changes) => update(songs.map((s) => (s.id === id ? { ...s, ...changes } : s)))
-
-  const addSong = () => {
-    const id = crypto.randomUUID()
-    update([...songs, { id, title: 'New song', artist: '', body: '', transpose: 0 }])
-    setOpenId(id)
-    setEditing(true)
-  }
-
-  const deleteSong = () => {
-    if (!confirm(`Delete “${song.title}”?`)) return
-    update(songs.filter((s) => s.id !== song.id))
-    setOpenId(null)
-    setEditing(false)
-  }
+  const setTranspose = (steps) => setTranspositions(saveTranspositions({ ...transpositions, [openId]: steps }))
 
   if (!song) {
     return (
       <section className="songs">
         <ul className="songs__list">
-          {songs.map((s) => (
+          {SONGS.map((s) => (
             <li key={s.id}>
               <button type="button" className="songs__item" onClick={() => setOpenId(s.id)}>
                 <span className="songs__item-title">{s.title}</span>
@@ -50,9 +25,6 @@ export function Songs() {
             </li>
           ))}
         </ul>
-        <button type="button" className="app__button app__button--secondary" onClick={addSong}>
-          Add song
-        </button>
       </section>
     )
   }
@@ -60,31 +32,22 @@ export function Songs() {
   return (
     <section className="songs songs--open">
       <div className="songs__bar">
-        <button type="button" className="songs__link" onClick={() => (setOpenId(null), setEditing(false))}>
+        <button type="button" className="songs__link" onClick={() => setOpenId(null)}>
           ← All songs
-        </button>
-        <button type="button" className="songs__link" onClick={() => setEditing(!editing)}>
-          {editing ? 'Done' : 'Edit'}
         </button>
       </div>
 
-      {editing ? (
-        <SongEditor song={song} onChange={(changes) => patch(song.id, changes)} onDelete={deleteSong} />
-      ) : (
+      <header className="songs__header">
+        <h2>{song.title}</h2>
+        {song.artist && <p className="songs__artist">{song.artist}</p>}
+      </header>
+      {song.body.trim() ? (
         <>
-          <header className="songs__header">
-            <h2>{song.title}</h2>
-            {song.artist && <p className="songs__artist">{song.artist}</p>}
-          </header>
-          <Transpose value={song.transpose} onChange={(transpose) => patch(song.id, { transpose })} />
-          {song.body.trim() ? (
-            <SongSheet body={song.body} transpose={song.transpose} />
-          ) : (
-            <p className="songs__hint">
-              No lyrics yet. Press <strong>Edit</strong> and paste the lyrics with chords.
-            </p>
-          )}
+          <Transpose value={transpose} onChange={setTranspose} />
+          <SongSheet body={song.body} transpose={transpose} />
         </>
+      ) : (
+        <p className="songs__hint">No lyrics yet.</p>
       )}
     </section>
   )
@@ -132,37 +95,6 @@ function SongSheet({ body, transpose }) {
           </div>
         ),
       )}
-    </div>
-  )
-}
-
-function SongEditor({ song, onChange, onDelete }) {
-  return (
-    <div className="songs__editor">
-      <label>
-        Title
-        <input value={song.title} onChange={(e) => onChange({ title: e.target.value })} />
-      </label>
-      <label>
-        Artist
-        <input value={song.artist} onChange={(e) => onChange({ artist: e.target.value })} />
-      </label>
-      <label>
-        Lyrics and chords
-        <textarea
-          value={song.body}
-          rows={20}
-          spellCheck={false}
-          placeholder={FORMAT_HELP}
-          onChange={(e) => onChange({ body: e.target.value })}
-        />
-      </label>
-      <p className="songs__hint">
-        Songs stay in this browser only. Lyrics of well-known songs are copyrighted: keep them for your own practice.
-      </p>
-      <button type="button" className="songs__delete" onClick={onDelete}>
-        Delete song
-      </button>
     </div>
   )
 }
