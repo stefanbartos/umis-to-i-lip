@@ -34,3 +34,30 @@ export async function playNotes(midiNotes) {
   const total = midiNotes.length * (NOTE_SECONDS + GAP_SECONDS) + TAIL_SECONDS
   await new Promise((resolve) => setTimeout(resolve, total * 1000))
 }
+
+let drone = null
+// Bumped by stopDrone(), so a startDrone() still waiting for Tone.start() doesn't sound after a stop.
+let droneToken = 0
+
+// Starts a note that keeps sounding until stopDrone() (or another startDrone()).
+export async function startDrone(midi) {
+  stopDrone()
+  const token = droneToken
+  await Tone.start()
+  if (token !== droneToken) return
+  drone = new Tone.Synth({
+    oscillator: { type: 'triangle' },
+    envelope: { attack: 0.05, decay: 0.2, sustain: 0.7, release: 0.3 },
+    volume: -10,
+  }).toDestination()
+  drone.triggerAttack(Tone.Frequency(midi, 'midi').toFrequency())
+}
+
+export function stopDrone() {
+  droneToken += 1
+  if (!drone) return
+  const d = drone
+  drone = null
+  d.triggerRelease()
+  setTimeout(() => d.dispose(), 1000)
+}

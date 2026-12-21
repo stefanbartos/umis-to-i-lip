@@ -167,3 +167,27 @@
   color: var(--verdict-color);
   font-variant-numeric: tabular-nums;
 }
+
+.trace__grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.trace__grid-label {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.intonation__drone-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.intonation__drone-toggle input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  accent-color: var(--accent);
+}

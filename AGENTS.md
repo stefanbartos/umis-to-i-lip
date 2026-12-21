@@ -31,6 +31,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - `src/pitch/`: note math (`notes.js`), detection of one frame of samples with Pitchy (`detect.js`), and the React hook that reads the microphone (`usePitch.js`).
 - `src/range/`: range measurement. A note counts only once it is held for 300 ms (`rangeTracker.js`); the range is saved in `localStorage` as MIDI note numbers (`storage.js`).
 - `src/intonation/`: intonation training. Difficulty levels with note count and tolerance in cents (`levels.js`), picking notes inside the range, away from its edges (`pickNotes.js`), splitting what is sung into notes and scoring them (`noteCollector.js`: a note ends when the singer stops or changes pitch and counts if it lasted at least 600 ms; it can be held as long as the singer likes, and its pitch is the average over the whole note except the first 150 ms). Listening lasts 6 s + 4 s per note, ends early once all notes are sung, or on Done.
+- `src/intonation/DronePractice.jsx`: Easy only, optional ("Keep the note playing while I sing"): the note sounds until stopped while a scrolling graph shows how far the voice is from it. Needs headphones, since the microphone listens while the note plays.
 - `src/audio/player.js`: plays reference notes with Tone.js.
 - Test pitch detection with generated signals (sine waves at known frequencies), not a real microphone.
 - Work in a git worktree, never in the main checkout.

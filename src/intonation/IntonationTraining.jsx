@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { playNotes, unlockAudio } from '../audio/player.js'
-import { Scale } from '../components/Tuner.jsx'
 import { midiToLabel } from '../pitch/notes.js'
 import { usePitch } from '../pitch/usePitch.js'
 import { LEVELS, levelById } from './levels.js'
 import { createNoteCollector, scoreNote } from './noteCollector.js'
 import { pickNotes } from './pickNotes.js'
+import { DronePractice } from './DronePractice.jsx'
 import { PitchTrace } from './PitchTrace.jsx'
+import { TargetMeter } from './TargetMeter.jsx'
 import './IntonationTraining.css'
 
 // Time the singer gets to sing the notes back, in ms. Notes can be held as long as they like;
@@ -18,12 +19,15 @@ const listenTime = (noteCount) => 6000 + noteCount * 4000
 export function IntonationTraining({ range, onMeasureRange }) {
   const { status, error, reading, start, stop } = usePitch()
   const [levelId, setLevelId] = useState('easy')
-  const [phase, setPhase] = useState('setup') // setup | playing | listening | results
+  const [phase, setPhase] = useState('setup') // setup | playing | listening | results | drone
+  // Easy only: keep the note sounding while the singer sings along.
+  const [droneWanted, setDroneWanted] = useState(false)
   const [targets, setTargets] = useState([])
   const [sung, setSung] = useState([])
   const [points, setPoints] = useState([])
   const round = useRef({ id: 0, collector: null, startedAt: 0, sung: [], targets: [] })
   const level = levelById(levelId)
+  const drone = droneWanted && level.notes === 1
 
   const finish = (id) => {
     const r = round.current
@@ -77,7 +81,9 @@ export function IntonationTraining({ range, onMeasureRange }) {
 
   const begin = async () => {
     unlockAudio() // before any await, while the click still counts as a user gesture
-    if (await start()) playRound(pickNotes(range, level))
+    if (!(await start())) return
+    if (drone) setPhase('drone')
+    else playRound(pickNotes(range, level))
   }
 
   const quit = () => {
@@ -118,9 +124,16 @@ export function IntonationTraining({ range, onMeasureRange }) {
             </label>
           ))}
         </fieldset>
+        {level.notes === 1 && (
+          <label className="intonation__drone-toggle">
+            <input type="checkbox" checked={droneWanted} onChange={(e) => setDroneWanted(e.target.checked)} />
+            Keep the note playing while I sing
+          </label>
+        )}
         <p className="intonation__hint">
-          Listen, then sing the notes back, holding each one for a moment. Use wired headphones or speakers: Bluetooth
-          adds a delay.
+          {drone
+            ? 'The note keeps sounding until you stop it. Use wired headphones: with speakers, the microphone hears the note instead of you.'
+            : 'Listen, then sing the notes back, holding each one for a moment. Use wired headphones or speakers: Bluetooth adds a delay.'}
         </p>
         {error && (
           <p className="intonation__error" role="alert">
@@ -132,6 +145,10 @@ export function IntonationTraining({ range, onMeasureRange }) {
         </button>
       </section>
     )
+  }
+
+  if (phase === 'drone') {
+    return <DronePractice range={range} level={level} reading={reading} onStop={quit} />
   }
 
   const durationMs = listenTime(targets.length)
@@ -197,26 +214,5 @@ export function IntonationTraining({ range, onMeasureRange }) {
         </button>
       </div>
     </section>
-  )
-}
-
-// How far the voice is from the note to sing right now: a needle over the in-tune band.
-const METER_SPAN_CENTS = 100
-
-function TargetMeter({ reading, target, toleranceCents }) {
-  const cents = reading ? Math.round((reading.midi + reading.cents / 100 - target) * 100) : null
-  const verdict = cents === null ? 'silent' : Math.abs(cents) <= toleranceCents ? 'in' : 'out'
-  const text =
-    cents === null
-      ? 'Sing…'
-      : verdict === 'in'
-        ? 'In tune'
-        : `${cents > 0 ? '+' : ''}${cents} cents · ${cents < 0 ? 'too low' : 'too high'}`
-
-  return (
-    <div className={`meter meter--${verdict}`}>
-      <p className="meter__text">{text}</p>
-      <Scale cents={cents ?? undefined} band={toleranceCents} span={METER_SPAN_CENTS} />
-    </div>
   )
 }

@@ -9,16 +9,20 @@ const PADDING = 2.5
 // The voice as a line running left to right, with soft bands for the target notes behind it.
 // Inside a band = green, outside = orange.
 // points: [{ t (ms since listening started), pitch (exact MIDI) }]
-export function PitchTrace({ targets, toleranceCents, points, durationMs }) {
-  const top = Math.max(...targets) + PADDING
-  const bottom = Math.min(...targets) - PADDING
+// windowEndMs: to scroll, show only the last durationMs before this time (omit for a fixed 0..durationMs).
+// centsGrid: faint lines at ±50 and ±100 cents around a single target, to read off the distance.
+export function PitchTrace({ targets, toleranceCents, points, durationMs, windowEndMs, padding = PADDING, centsGrid }) {
+  const top = Math.max(...targets) + padding
+  const bottom = Math.min(...targets) - padding
+  const windowStart = windowEndMs === undefined ? 0 : Math.max(0, windowEndMs - durationMs)
   const y = (pitch) => ((top - pitch) / (top - bottom)) * HEIGHT
-  const x = (t) => LABEL_WIDTH + (Math.min(t, durationMs) / durationMs) * (WIDTH - LABEL_WIDTH)
+  const x = (t) => LABEL_WIDTH + (Math.min(t - windowStart, durationMs) / durationMs) * (WIDTH - LABEL_WIDTH)
   const bandHalf = toleranceCents / 100
   const uniqueTargets = [...new Set(targets)]
 
   const inTune = (pitch) => targets.some((target) => Math.abs(pitch - target) <= bandHalf)
-  const visible = points.filter((p) => p.pitch <= top && p.pitch >= bottom)
+  const visible = points.filter((p) => p.t >= windowStart && p.pitch <= top && p.pitch >= bottom)
+  const grid = centsGrid ? [-100, -50, 50, 100].filter((c) => targets[0] + c / 100 < top && targets[0] + c / 100 > bottom) : []
 
   return (
     <svg
@@ -27,6 +31,21 @@ export function PitchTrace({ targets, toleranceCents, points, durationMs }) {
       role="img"
       aria-label="Your voice over time, with the target notes as bands"
     >
+      {grid.map((c) => (
+        <g key={c}>
+          <line
+            className="trace__grid"
+            x1={LABEL_WIDTH}
+            x2={WIDTH}
+            y1={y(targets[0] + c / 100)}
+            y2={y(targets[0] + c / 100)}
+          />
+          <text className="trace__grid-label" x={WIDTH - 4} y={y(targets[0] + c / 100) - 4} textAnchor="end">
+            {c > 0 ? '+' : '−'}
+            {Math.abs(c)} ¢
+          </text>
+        </g>
+      ))}
       {uniqueTargets.map((target) => (
         <g key={target}>
           <rect
