@@ -1,8 +1,57 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "oxc"],
+  "plugins": ["react", "oxc", "unicorn", "import", "jsx-a11y", "promise"],
+  "env": { "browser": true, "es2024": true },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
   "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    // Our index-keyed lists are never reordered and their items hold no state.
+    "react/no-array-index-key": "off",
+    // Reports refs as missing dependencies; react/exhaustive-deps already covers this.
+    "react/exhaustive-effect-dependencies": "off",
+    // Suggests <fieldset> even for a small group of buttons.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // Look deeper than the default for the text inside a label.
+    "jsx-a11y/label-has-associated-control": ["error", { "depth": 4 }],
+
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "react/button-has-type": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/no-danger": "error",
+    "react/no-unknown-property": "error",
+    "react/self-closing-comp": "error",
+
+    "import/no-cycle": "error",
+
+    "eslint/eqeqeq": "error",
+    "eslint/no-console": ["error", { "allow": ["warn", "error"] }],
+    "eslint/no-else-return": "error",
+    "eslint/no-undef": "error",
+    "eslint/no-var": "error",
+    "eslint/object-shorthand": "error",
+    "eslint/prefer-const": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.{js,jsx}"],
+      "plugins": ["vitest"],
+      "rules": {
+        "vitest/expect-expect": "error",
+        "vitest/no-conditional-expect": "error",
+        "vitest/no-disabled-tests": "error",
+        "vitest/no-focused-tests": "error",
+        "vitest/no-identical-title": "error",
+        "vitest/no-standalone-expect": "error",
+        "vitest/valid-expect": "error",
+        "vitest/valid-title": "error"
+      }
+    }
+  ]
 }

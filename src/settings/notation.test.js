@@ -27,6 +27,6 @@ describe('notation storage', () => {
     const storage = memoryStorage()
     storage.setItem('lip.notation', 'solfege')
     expect(loadNotation(storage)).toBe(DEFAULT_NOTATION)
-    expect(() => saveNotation('solfege', storage)).toThrow()
+    expect(() => saveNotation('solfege', storage)).toThrow('Unknown notation: solfege')
   })
 })
