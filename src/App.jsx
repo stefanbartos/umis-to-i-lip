@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { SettingsIcon } from 'lucide-react'
+import SettingsIcon from 'lucide-react/icons/settings'
 import {
   LanguageContext,
   LANGUAGES,

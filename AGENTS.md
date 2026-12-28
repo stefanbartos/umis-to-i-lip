@@ -20,7 +20,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - **React + Vite**.
 - **Pitchy**: pitch detection (don't reinvent it).
 - **Tone.js**: playing tones and scales, transposing by a semitone.
-- **Lucide** (`lucide-react`): icons. Import them one by one under the `…Icon` name (`SettingsIcon`); they take the text colour and are hidden from screen readers by default.
+- **Lucide** (`lucide-react`): icons. Import each from its own file, under an `…Icon` name: `import SettingsIcon from 'lucide-react/icons/settings'` (oxlint rejects imports from `lucide-react` itself); they take the text colour and are hidden from screen readers by default.
 - **TypeScript** (strict), adopted gradually: the logic is converted; components, tests and the remaining `.js` files follow when they are next touched. Write new files in TypeScript. Import without the extension (`./notes`), except for assets such as `.css`.
 - **No WebAssembly needed for pitch detection.** Detecting the pitch of a single voice (~30 times per second, a few thousand samples) is light work for a modern laptop.
 - Run pitch detection on the **main thread** first: read the microphone through an `AnalyserNode` about 30 times per second and pass the samples to Pitchy. Move it to an **AudioWorklet** only if the screen actually stutters (measure first).
