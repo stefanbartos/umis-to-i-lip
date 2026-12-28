@@ -1,41 +1,21 @@
-.songs {
-  display: grid;
-  justify-items: center;
-  gap: 1.25rem;
-  inline-size: min(100%, 40rem);
-}
-
 .songs--open {
   justify-items: stretch;
   inline-size: min(100%, 52rem);
   text-align: start;
 }
 
-.songs p,
 .songs h2,
 .songs h3 {
   margin: 0;
 }
 
-.songs__list {
-  display: grid;
-  gap: 0.5rem;
-  inline-size: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .songs__item {
   display: grid;
   inline-size: 100%;
-  padding: 0.75rem 1rem;
   font: inherit;
   color: inherit;
   text-align: start;
   background: transparent;
-  border: 2px solid var(--line);
-  border-radius: 0.75rem;
   cursor: pointer;
 }
 
@@ -43,27 +23,18 @@
   border-color: var(--accent);
 }
 
-.songs__item:focus-visible,
-.songs__link:focus-visible,
-.songs__step:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .songs__item-title {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 700;
 }
 
-.songs__item-artist,
-.songs__artist,
-.songs__hint {
+.songs__artist {
   color: var(--muted);
 }
 
 .songs__item-empty {
   color: var(--off);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .songs__bar {
@@ -72,13 +43,13 @@
 }
 
 .songs__link {
-  padding: 0.25rem 0.5rem;
+  padding: var(--space-2xs) var(--space-xs);
   font: inherit;
   font-weight: 600;
   color: var(--accent);
   background: transparent;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -94,7 +65,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--space-md);
 }
 
 .songs__step {
@@ -124,7 +95,7 @@
 }
 
 .songs__heading {
-  margin-block: 1rem 0.25rem;
+  margin-block: var(--space-md) var(--space-2xs);
   font-size: 1rem;
   color: var(--muted);
   text-transform: uppercase;

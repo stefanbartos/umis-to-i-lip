@@ -54,8 +54,8 @@ export function WarmUp({ range, onMeasureRange }) {
 
   if (!range) {
     return (
-      <section className="warmup">
-        <p className="warmup__hint">{t.needsRange}</p>
+      <section className="screen">
+        <p className="hint">{t.needsRange}</p>
         <button type="button" className="app__button" onClick={onMeasureRange}>
           {common.measureRange}
         </button>
@@ -65,9 +65,9 @@ export function WarmUp({ range, onMeasureRange }) {
 
   if (!state || state.status === 'stopped') {
     return (
-      <section className="warmup">
+      <section className="screen">
         <RoutineEditor routine={routine} onChange={updateRoutine} />
-        {!voiceFound && <p className="warmup__hint">{t.noVoice}</p>}
+        {!voiceFound && <p className="hint">{t.noVoice}</p>}
         <button type="button" className="app__button" onClick={start}>
           {common.start}
         </button>
@@ -81,7 +81,7 @@ export function WarmUp({ range, onMeasureRange }) {
   const paused = state.status === 'paused'
 
   return (
-    <section className="warmup warmup--running">
+    <section className="screen">
       <h2 className="warmup__exercise">
         {done
           ? t.done
@@ -113,7 +113,7 @@ export function WarmUp({ range, onMeasureRange }) {
         </div>
       )}
 
-      <div className="warmup__actions">
+      <div className="actions">
         {done ? (
           <>
             <button type="button" className="app__button" onClick={start}>

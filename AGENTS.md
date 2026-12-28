@@ -37,6 +37,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - `src/audio/player.js`: plays reference notes with Tone.js.
 - `src/warmup/`: the warm-up. Exercise library (`exercises.js`: lip roll 1-2-3-4-5-4-3-2-1, humming 1-2-3-2-1), the roots each exercise is played on (`plan.js`: semitone steps, 2 semitones away from both edges of the range), the routine saved in `localStorage` (`routine.js`), spoken guidance in the app's language with the browser's speech synthesis (`speech.js`), and the runner that announces, plays, pauses and skips (`runner.js`, tested with fake sound). Each exercise in a routine has its own direction: up, down, or up and down.
 - `src/i18n/`: the app's language, English (default), Slovak or Czech, picked in Settings and saved in `localStorage` (`language.js`). All text shown or spoken lives in `en.jsx`, `sk.jsx` and `cs.jsx`, never in components; all need the same keys (tested).
+- Styles are plain CSS, no framework. `src/index.css` holds the variables (colours, spacing, text sizes, corner radius), the one focus outline, and the classes shared by all screens (`screen`, `actions`, `list`, `card`, `hint`, `detail`, `error`). Each feature's own CSS file holds only what is specific to it; reuse the shared classes and variables first.
 - Test pitch detection with generated signals (sine waves at known frequencies), not a real microphone.
 - Work in a git worktree, never in the main checkout.
 

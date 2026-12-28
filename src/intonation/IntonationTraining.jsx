@@ -132,8 +132,8 @@ export function IntonationTraining({ range, onMeasureRange }) {
 
   if (!range) {
     return (
-      <section className="intonation">
-        <p className="intonation__hint">{text.needsRange}</p>
+      <section className="screen">
+        <p className="hint">{text.needsRange}</p>
         <button type="button" className="app__button" onClick={onMeasureRange}>
           {common.measureRange}
         </button>
@@ -143,11 +143,11 @@ export function IntonationTraining({ range, onMeasureRange }) {
 
   if (phase === 'setup' || status === 'error') {
     return (
-      <section className="intonation">
+      <section className="screen">
         <fieldset className="intonation__levels">
           <legend>{text.difficulty}</legend>
           {LEVELS.map((l) => (
-            <label key={l.id} className="intonation__level">
+            <label key={l.id} className="card card--choice intonation__level">
               <input
                 type="radio"
                 name="level"
@@ -156,9 +156,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
                 onChange={() => setLevelId(l.id)}
               />
               <span className="intonation__level-name">{text.levels[l.id]}</span>
-              <span className="intonation__level-detail">
-                {text.levelDetail(l.notes, l.toleranceCents)}
-              </span>
+              <span className="detail">{text.levelDetail(l.notes, l.toleranceCents)}</span>
             </label>
           ))}
         </fieldset>
@@ -172,9 +170,9 @@ export function IntonationTraining({ range, onMeasureRange }) {
             {text.keepPlaying}
           </label>
         )}
-        <p className="intonation__hint">{drone ? text.droneHint : text.hint}</p>
+        <p className="hint">{drone ? text.droneHint : text.hint}</p>
         {error && (
-          <p className="intonation__error" role="alert">
+          <p className="error" role="alert">
             {error}
           </p>
         )}
@@ -199,7 +197,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
   )
 
   return (
-    <section className="intonation">
+    <section className="screen">
       <p className="intonation__status" aria-live="polite">
         {phase === 'playing' && text.listen}
         {phase === 'listening' && (replaying ? text.listen : text.singBack)}
@@ -232,7 +230,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
       )}
 
       {phase === 'results' && (
-        <ol className="intonation__results">
+        <ol className="list">
           {targets.map((target, i) => {
             const r = results[i]
             const verdict = !r ? 'missed' : r.inTune ? 'in' : 'out'
@@ -250,7 +248,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
         </ol>
       )}
 
-      <div className="intonation__actions">
+      <div className="actions">
         {phase === 'results' && (
           <>
             <button

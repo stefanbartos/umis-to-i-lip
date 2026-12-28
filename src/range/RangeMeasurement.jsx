@@ -37,20 +37,20 @@ export function RangeMeasurement({ saved, onSave }) {
 
   if (!listening && status !== 'starting') {
     return (
-      <section className="range">
+      <section className="screen">
         {saved ? (
           <>
-            <p className="range__label">{t.yours}</p>
+            <p className="hint">{t.yours}</p>
             <p className="range__result">
               {noteLabel(saved.lowest)} – {noteLabel(saved.highest)}
             </p>
-            <p className="range__hint">{t.semitones(saved.highest - saved.lowest)}</p>
+            <p className="hint">{t.semitones(saved.highest - saved.lowest)}</p>
           </>
         ) : (
-          <p className="range__hint">{t.intro}</p>
+          <p className="hint">{t.intro}</p>
         )}
         {error && (
-          <p className="range__error" role="alert">
+          <p className="error" role="alert">
             {error}
           </p>
         )}
@@ -62,7 +62,7 @@ export function RangeMeasurement({ saved, onSave }) {
   }
 
   return (
-    <section className="range">
+    <section className="screen">
       <p className="range__instructions">
         {t.slideDown}
         <br />
@@ -72,7 +72,7 @@ export function RangeMeasurement({ saved, onSave }) {
       <p className={`range__current${held !== null ? ' range__current--held' : ''}`}>
         {reading ? noteLabel(reading.midi) : '–'}
       </p>
-      <p className="range__hint">{held !== null ? t.counted : t.holdHint}</p>
+      <p className="hint">{held !== null ? t.counted : t.holdHint}</p>
 
       <dl className="range__extremes">
         <div>
@@ -85,7 +85,7 @@ export function RangeMeasurement({ saved, onSave }) {
         </div>
       </dl>
 
-      <div className="range__actions">
+      <div className="actions">
         <button
           type="button"
           className="app__button"
