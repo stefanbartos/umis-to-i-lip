@@ -7,12 +7,8 @@ import './Songs.css'
 export function Songs() {
   const { songs: t } = useMessages()
   const [transpositions, setTranspositions] = useState(loadTranspositions)
-  const [openId, setOpenId] = useState(null)
+  const [openId, setOpenId] = useState<string | null>(null)
   const song = SONGS.find((s) => s.id === openId)
-  const transpose = transpositions[openId] ?? 0
-
-  const setTranspose = (steps) =>
-    setTranspositions(saveTranspositions({ ...transpositions, [openId]: steps }))
 
   if (!song) {
     return (
@@ -31,6 +27,10 @@ export function Songs() {
       </section>
     )
   }
+
+  const transpose = transpositions[song.id] ?? 0
+  const setTranspose = (steps: number) =>
+    setTranspositions(saveTranspositions({ ...transpositions, [song.id]: steps }))
 
   return (
     <section className="screen songs songs--open">
@@ -56,7 +56,13 @@ export function Songs() {
   )
 }
 
-function Transpose({ value, onChange }) {
+interface TransposeProps {
+  /** Semitones from the original key. */
+  value: number
+  onChange: (value: number) => void
+}
+
+function Transpose({ value, onChange }: TransposeProps) {
   const { songs: t } = useMessages()
   return (
     <div className="songs__transpose" role="group" aria-label={t.transpose}>
@@ -88,7 +94,7 @@ function Transpose({ value, onChange }) {
   )
 }
 
-function SongSheet({ body, transpose }) {
+function SongSheet({ body, transpose }: { body: string; transpose: number }) {
   const german = usesGermanNotation(body)
   return (
     <div className="songs__sheet">

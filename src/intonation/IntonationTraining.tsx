@@ -3,13 +3,30 @@ import { playNotes, unlockAudio } from '../audio/player'
 import { useMessages } from '../i18n/language'
 import { useNoteNames } from '../settings/notation'
 import { usePitch } from '../pitch/usePitch'
-import { LEVELS, levelById } from './levels'
+import type { Range } from '../range/storage'
+import { LEVELS, levelById, type LevelId } from './levels'
 import { createNoteCollector, scoreNote } from './noteCollector'
 import { pickNotes } from './pickNotes'
 import { DronePractice } from './DronePractice'
-import { PitchTrace } from './PitchTrace'
+import { PitchTrace, type TracePoint } from './PitchTrace'
 import { TargetMeter } from './TargetMeter'
 import './IntonationTraining.css'
+
+type Phase = 'setup' | 'playing' | 'listening' | 'results' | 'drone'
+
+interface Props {
+  range: Range | null
+  onMeasureRange: () => void
+}
+
+interface Round {
+  id: number
+  collector: ReturnType<typeof createNoteCollector> | null
+  startedAt: number
+  sung: number[]
+  targets: number[]
+  paused: boolean
+}
 
 // There is no time limit: the singer takes as long as they need to find the notes and presses Done.
 // The last notes they sang are scored, so they can keep correcting themselves.
@@ -18,20 +35,20 @@ const WINDOW_MS = 10000
 
 // The app plays notes, then listens while the singer repeats them, then shows how close they were.
 // The microphone ignores everything while the reference is playing, so it doesn't hear the speakers.
-export function IntonationTraining({ range, onMeasureRange }) {
+export function IntonationTraining({ range, onMeasureRange }: Props) {
   const { common, intonation: text, pitch } = useMessages()
   const { label: noteLabel } = useNoteNames()
   const { status, error, reading, start, stop } = usePitch()
-  const [levelId, setLevelId] = useState('easy')
-  const [phase, setPhase] = useState('setup') // setup | playing | listening | results | drone
+  const [levelId, setLevelId] = useState<LevelId>('easy')
+  const [phase, setPhase] = useState<Phase>('setup')
   // Easy only: keep the note sounding while the singer sings along.
   const [droneWanted, setDroneWanted] = useState(false)
-  const [targets, setTargets] = useState([])
-  const [sung, setSung] = useState([])
-  const [points, setPoints] = useState([])
+  const [targets, setTargets] = useState<number[]>([])
+  const [sung, setSung] = useState<number[]>([])
+  const [points, setPoints] = useState<TracePoint[]>([])
   const [elapsed, setElapsed] = useState(0)
   const [replaying, setReplaying] = useState(false)
-  const round = useRef({
+  const round = useRef<Round>({
     id: 0,
     collector: null,
     startedAt: 0,
@@ -42,7 +59,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
   const level = levelById(levelId)
   const drone = droneWanted && level.notes === 1
 
-  const finish = (id) => {
+  const finish = (id: number) => {
     const r = round.current
     if (r.id !== id) return
     r.id += 1 // ignore any later readings or timers of this round
@@ -54,7 +71,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
     setPhase('results')
   }
 
-  const playRound = async (notes) => {
+  const playRound = async (notes: number[]) => {
     const id = ++round.current.id
     setTargets(notes)
     setSung([])
@@ -64,7 +81,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
     await playNotes(notes)
     if (round.current.id !== id) return
 
-    Object.assign(round.current, {
+    Object.assign<Round, Partial<Round>>(round.current, {
       collector: createNoteCollector(),
       startedAt: performance.now(),
       sung: [],
@@ -79,7 +96,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
     const r = round.current
     const id = r.id
     r.paused = true
-    const held = r.collector.flush() // a note held up to now still counts as an attempt
+    const held = r.collector?.flush() // a note held up to now still counts as an attempt
     if (held) setSung((r.sung = [...r.sung, held.pitch]))
     setReplaying(true)
     await playNotes(r.targets)
@@ -102,7 +119,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
     const t = now - r.startedAt
     if (reading) setPoints((p) => [...p, { t, pitch: reading.midi + reading.cents / 100 }])
 
-    const note = r.collector.update(reading, now)
+    const note = r.collector?.update(reading, now)
     if (!note) return
     r.sung = [...r.sung, note.pitch]
     setSung(r.sung)
@@ -117,6 +134,7 @@ export function IntonationTraining({ range, onMeasureRange }) {
   )
 
   const begin = async () => {
+    if (!range) return
     unlockAudio() // before any await, while the click still counts as a user gesture
     if (!(await start())) return
     if (drone) setPhase('drone')

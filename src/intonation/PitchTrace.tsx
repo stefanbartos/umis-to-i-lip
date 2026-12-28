@@ -1,6 +1,24 @@
 import { useMessages } from '../i18n/language'
 import { useNoteNames } from '../settings/notation'
 
+// A moment of singing: time in ms since listening started, and the exact MIDI pitch.
+export interface TracePoint {
+  t: number
+  pitch: number
+}
+
+interface Props {
+  targets: number[]
+  toleranceCents: number
+  points: TracePoint[]
+  durationMs: number
+  /** To scroll, show only the last durationMs before this time. Omit for a fixed 0..durationMs. */
+  windowEndMs?: number
+  padding?: number
+  /** Faint lines at ±50 and ±100 cents around a single target, to read off the distance. */
+  centsGrid?: boolean
+}
+
 const WIDTH = 600
 const HEIGHT = 240
 const LABEL_WIDTH = 44
@@ -9,9 +27,6 @@ const PADDING = 2.5
 
 // The voice as a line running left to right, with soft bands for the target notes behind it.
 // Inside a band = green, outside = orange.
-// points: [{ t (ms since listening started), pitch (exact MIDI) }]
-// windowEndMs: to scroll, show only the last durationMs before this time (omit for a fixed 0..durationMs).
-// centsGrid: faint lines at ±50 and ±100 cents around a single target, to read off the distance.
 export function PitchTrace({
   targets,
   toleranceCents,
@@ -20,19 +35,19 @@ export function PitchTrace({
   windowEndMs,
   padding = PADDING,
   centsGrid,
-}) {
+}: Props) {
   const { intonation: text } = useMessages()
   const { label: noteLabel } = useNoteNames()
   const top = Math.max(...targets) + padding
   const bottom = Math.min(...targets) - padding
   const windowStart = windowEndMs === undefined ? 0 : Math.max(0, windowEndMs - durationMs)
-  const y = (pitch) => ((top - pitch) / (top - bottom)) * HEIGHT
-  const x = (t) =>
+  const y = (pitch: number) => ((top - pitch) / (top - bottom)) * HEIGHT
+  const x = (t: number) =>
     LABEL_WIDTH + (Math.min(t - windowStart, durationMs) / durationMs) * (WIDTH - LABEL_WIDTH)
   const bandHalf = toleranceCents / 100
   const uniqueTargets = [...new Set(targets)]
 
-  const inTune = (pitch) => targets.some((target) => Math.abs(pitch - target) <= bandHalf)
+  const inTune = (pitch: number) => targets.some((target) => Math.abs(pitch - target) <= bandHalf)
   const visible = points.filter((p) => p.t >= windowStart && p.pitch <= top && p.pitch >= bottom)
   const grid = centsGrid
     ? [-100, -50, 50, 100].filter(

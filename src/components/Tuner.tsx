@@ -1,4 +1,5 @@
 import { useMessages } from '../i18n/language'
+import type { Reading } from '../pitch/detect'
 import { useNoteNames } from '../settings/notation'
 import './Tuner.css'
 
@@ -6,13 +7,13 @@ import './Tuner.css'
 // The real tolerances per difficulty level come with intonation training.
 export const IN_TUNE_CENTS = 10
 
-function verdict(cents) {
+function verdict(cents: number) {
   if (Math.abs(cents) <= IN_TUNE_CENTS) return 'in-tune'
   return cents < 0 ? 'flat' : 'sharp'
 }
 
 // Shows the sung note and a needle from -50 (flat) to +50 cents (sharp).
-export function Tuner({ reading }) {
+export function Tuner({ reading }: { reading: Reading | null }) {
   const { pitch, tuner } = useMessages()
   const { parts } = useNoteNames()
   if (!reading) {
@@ -50,9 +51,16 @@ export function Tuner({ reading }) {
   )
 }
 
+interface ScaleProps {
+  /** Omit to hide the needle. */
+  cents?: number
+  band?: number
+  span?: number
+}
+
 // A needle on a scale from -span to +span cents, with the in-tune band around the centre.
 // Needles further out than the span stop at the edge.
-export function Scale({ cents, band = IN_TUNE_CENTS, span = 50 }) {
+export function Scale({ cents, band = IN_TUNE_CENTS, span = 50 }: ScaleProps) {
   return (
     <div className="tuner__scale" aria-hidden="true" style={{ '--band': band, '--span': span }}>
       <div className="tuner__band" />
