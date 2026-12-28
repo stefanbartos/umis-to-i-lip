@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react'
+import FlameIcon from 'lucide-react/icons/flame'
+import GaugeIcon from 'lucide-react/icons/gauge'
+import MoveVerticalIcon from 'lucide-react/icons/move-vertical'
+import MusicIcon from 'lucide-react/icons/music'
 import SettingsIcon from 'lucide-react/icons/settings'
+import TargetIcon from 'lucide-react/icons/target'
 import {
   LanguageContext,
   LANGUAGES,
@@ -20,6 +25,15 @@ import { Songs } from './songs/Songs'
 import { useView } from './navigation/useView'
 
 const VIEW_IDS = ['warmup', 'range', 'intonation', 'songs', 'tuner', 'settings'] as const
+
+const VIEW_ICONS = {
+  warmup: FlameIcon,
+  range: MoveVerticalIcon,
+  intonation: TargetIcon,
+  songs: MusicIcon,
+  tuner: GaugeIcon,
+  settings: SettingsIcon,
+} satisfies Record<(typeof VIEW_IDS)[number], typeof SettingsIcon>
 
 export default function App() {
   const [range, setRange] = useState(loadRange)
@@ -49,18 +63,21 @@ export default function App() {
           </header>
 
           <nav className="app__nav" aria-label={messages.nav.label}>
-            {VIEW_IDS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="app__nav-button"
-                aria-current={view === id ? 'page' : undefined}
-                onClick={() => setView(id)}
-              >
-                {id === 'settings' && <SettingsIcon className="app__nav-icon" />}
-                {messages.nav[id]}
-              </button>
-            ))}
+            {VIEW_IDS.map((id) => {
+              const Icon = VIEW_ICONS[id]
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className="app__nav-button"
+                  aria-current={view === id ? 'page' : undefined}
+                  onClick={() => setView(id)}
+                >
+                  <Icon className="app__nav-icon" />
+                  {messages.nav[id]}
+                </button>
+              )
+            })}
           </nav>
 
           {view === 'warmup' && <WarmUp range={range} onMeasureRange={() => setView('range')} />}
