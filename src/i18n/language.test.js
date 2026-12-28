@@ -44,8 +44,8 @@ describe('language storage', () => {
 })
 
 describe('messages', () => {
-  it('has the same messages in every language', () => {
-    expect(shape(LANGUAGES.sk.messages)).toEqual(shape(LANGUAGES.en.messages))
+  it.each(Object.keys(LANGUAGES))('has the same messages as English: %s', (id) => {
+    expect(shape(LANGUAGES[id].messages)).toEqual(shape(LANGUAGES.en.messages))
   })
 
   it.each(Object.keys(LANGUAGES))(
@@ -72,5 +72,17 @@ describe('messages', () => {
     ])
     expect(LANGUAGES.sk.messages.songs.transposedBy(-2)).toBe('-2 poltóny')
     expect(LANGUAGES.en.messages.songs.transposedBy(1)).toBe('+1 semitone')
+  })
+
+  it('uses the right Czech plural', () => {
+    const { semitones } = LANGUAGES.cs.messages.range
+    expect([1, 2, 4, 5, 24].map(semitones)).toEqual([
+      '1 půltón',
+      '2 půltóny',
+      '4 půltóny',
+      '5 půltónů',
+      '24 půltónů',
+    ])
+    expect(LANGUAGES.cs.messages.songs.transposedBy(-2)).toBe('-2 půltóny')
   })
 })
