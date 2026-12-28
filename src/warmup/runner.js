@@ -1,52 +1,27 @@
 // Steps must run one after another, and pause(), next() and stop() change the loop flags
 // while a step is being awaited, so these two rules don't fit this file.
 /* oxlint-disable no-await-in-loop, no-unmodified-loop-condition */
-import type { Messages } from '../i18n/language.ts'
-import type { Range } from '../range/storage.ts'
-import { directionById, exerciseById, type Exercise } from './exercises.ts'
-import { chordFor, planRoots } from './plan.ts'
-import type { Routine } from './routine.ts'
-
-export interface WarmUpState {
-  status: 'idle' | 'announcing' | 'playing' | 'paused' | 'done' | 'stopped'
-  exerciseIndex: number
-  stepIndex: number
-  roots: number[]
-}
-
-interface WarmUpOptions {
-  routine: Routine
-  range: Range
-  phrases: Messages['speech']
-  play: (exercise: Exercise, root: number, chord: number[], signal: AbortSignal) => Promise<void>
-  speak: (text: string, signal: AbortSignal) => Promise<void>
-  onUpdate: (state: WarmUpState) => void
-}
+import { directionById, exerciseById } from './exercises.js'
+import { chordFor, planRoots } from './plan.js'
 
 // Runs a warm-up routine: announces each exercise by voice, then plays it on every root
 // as it moves by a semitone through the singer's range.
 //
 // play(exercise, root, chord, signal) and speak(text, signal) do the sound; both resolve when
 // finished or as soon as `signal` aborts. phrases is what to say, in the singer's language
-// (`speech` in src/i18n). onUpdate(state) receives every change of state.
+// (`speech` in src/i18n). onUpdate(state) receives every change of state:
+// { status: 'announcing' | 'playing' | 'paused' | 'done' | 'stopped', exerciseIndex, stepIndex, roots }
 //
 // Pausing stops the current step; resuming plays that step again from its start.
-export function createWarmUpRunner({
-  routine,
-  range,
-  phrases,
-  play,
-  speak,
-  onUpdate,
-}: WarmUpOptions) {
-  let state: WarmUpState = { status: 'idle', exerciseIndex: 0, stepIndex: 0, roots: [] }
+export function createWarmUpRunner({ routine, range, phrases, play, speak, onUpdate }) {
+  let state = { status: 'idle', exerciseIndex: 0, stepIndex: 0, roots: [] }
   let paused = false
   let skipping = false
   let stopped = false
-  let current: AbortController | null = null // AbortController of the step or announcement in progress
-  let wake: (() => void) | null = null // resolves the wait while paused
+  let current = null // AbortController of the step or announcement in progress
+  let wake = null // resolves the wait while paused
 
-  const update = (changes: Partial<WarmUpState>) => {
+  const update = (changes) => {
     state = { ...state, ...changes }
     onUpdate(state)
   }
@@ -55,11 +30,11 @@ export function createWarmUpRunner({
 
   async function waitWhilePaused() {
     while (paused && !stopped && !skipping) {
-      await new Promise<void>((resolve) => (wake = resolve))
+      await new Promise((resolve) => (wake = resolve))
     }
   }
 
-  async function perform(action: (signal: AbortSignal) => Promise<void>) {
+  async function perform(action) {
     current = new AbortController()
     await action(current.signal)
     const interrupted = current.signal.aborted

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MIN_NOTE_MS, SETTLE_MS, createNoteCollector, scoreNote } from './noteCollector.ts'
+import { MIN_NOTE_MS, SETTLE_MS, createNoteCollector, scoreNote } from './noteCollector.js'
 
 const FRAME = 33
 const note = (midi, cents = 0) => ({ midi, cents })

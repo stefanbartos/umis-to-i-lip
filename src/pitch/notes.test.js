@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { frequencyToNote, midiToFrequency, midiToLabel, midiToName, noteParts } from './notes.ts'
+import { frequencyToNote, midiToFrequency, midiToLabel, midiToName, noteParts } from './notes.js'
 
 describe('frequencyToNote', () => {
   it('names A4 at 440 Hz exactly in tune', () => {

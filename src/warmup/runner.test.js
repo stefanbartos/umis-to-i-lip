@@ -1,8 +1,8 @@
 // The fake sound is stepped through one call at a time, on purpose.
 /* oxlint-disable no-await-in-loop */
 import { describe, expect, it } from 'vitest'
-import { LANGUAGES } from '../i18n/language.ts'
-import { createWarmUpRunner } from './runner.ts'
+import { LANGUAGES } from '../i18n/language.js'
+import { createWarmUpRunner } from './runner.js'
 
 const range = { lowest: 48, highest: 64 } // lip roll (span 7): roots 50..55 going up
 

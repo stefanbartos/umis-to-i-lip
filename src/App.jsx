@@ -5,13 +5,13 @@ import {
   loadLanguage,
   saveLanguage,
   useMessages,
-} from './i18n/language.ts'
+} from './i18n/language.js'
 import { Tuner } from './components/Tuner.jsx'
-import { usePitch } from './pitch/usePitch.ts'
+import { usePitch } from './pitch/usePitch.js'
 import { IntonationTraining } from './intonation/IntonationTraining.jsx'
 import { RangeMeasurement } from './range/RangeMeasurement.jsx'
 import { WarmUp } from './warmup/WarmUp.jsx'
-import { loadRange, saveRange } from './range/storage.ts'
+import { loadRange, saveRange } from './range/storage.js'
 import { loadNotation, NotationContext, saveNotation } from './settings/notation.js'
 import { Settings } from './settings/Settings.jsx'
 import { GearIcon } from './icons/GearIcon.jsx'

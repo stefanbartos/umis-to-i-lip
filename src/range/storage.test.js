@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { loadRange, saveRange } from './storage.ts'
+import { loadRange, saveRange } from './storage.js'
 
 function memoryStorage() {
   const data = new Map()

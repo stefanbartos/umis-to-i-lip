@@ -1,14 +1,12 @@
-import type { Messages } from './en.tsx'
-
 // Czech has three forms: 1 tón, 2–4 tóny, 5 and more (and 0) tónů.
-const plural = (n: number, one: string, few: string, many: string) => {
+const plural = (n, one, few, many) => {
   const count = Math.abs(n)
   if (count === 1) return one
   return count >= 2 && count <= 4 ? few : many
 }
-const semitones = (n: number) => `${n} ${plural(n, 'půltón', 'půltóny', 'půltónů')}`
+const semitones = (n) => `${n} ${plural(n, 'půltón', 'půltóny', 'půltónů')}`
 
-export const cs: Messages = {
+export const cs = {
   nav: {
     label: 'Sekce',
     warmup: 'Rozezpívání',

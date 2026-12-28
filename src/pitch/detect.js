@@ -1,11 +1,5 @@
 import { PitchDetector } from 'pitchy'
-import { frequencyToNote, type Note } from './notes.ts'
-
-// A sung note detected in one frame of samples.
-export interface Reading extends Note {
-  frequency: number
-  clarity: number
-}
+import { frequencyToNote } from './notes.js'
 
 // Samples analysed per reading. 2048 at 44.1/48 kHz is ~45 ms: enough for low voices.
 export const FRAME_SIZE = 2048
@@ -26,11 +20,7 @@ export function createDetector(frameSize = FRAME_SIZE) {
 }
 
 // Analyse one frame of samples. Returns null when no sung note is detected.
-export function analyseFrame(
-  detector: PitchDetector<Float32Array>,
-  samples: Float32Array,
-  sampleRate: number,
-): Reading | null {
+export function analyseFrame(detector, samples, sampleRate) {
   const [frequency, clarity] = detector.findPitch(samples, sampleRate)
   if (clarity < MIN_CLARITY) return null
   if (frequency < MIN_FREQUENCY || frequency > MAX_FREQUENCY) return null

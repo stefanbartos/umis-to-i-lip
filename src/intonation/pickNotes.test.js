@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { LEVELS } from './levels.ts'
-import { EDGE_MARGIN, pickNotes, usableRange } from './pickNotes.ts'
+import { LEVELS } from './levels.js'
+import { EDGE_MARGIN, pickNotes, usableRange } from './pickNotes.js'
 
 // Deterministic pseudo-random numbers for repeatable tests.
 function seeded(seed) {

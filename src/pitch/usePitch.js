@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useMessages, type Messages } from '../i18n/language.ts'
-import { FRAME_SIZE, analyseFrame, createDetector, type Reading } from './detect.ts'
+import { useMessages } from '../i18n/language.js'
+import { FRAME_SIZE, analyseFrame, createDetector } from './detect.js'
 
 // How often to read the pitch. ~30 per second is smooth and cheap.
 const READ_INTERVAL_MS = 1000 / 30
@@ -16,20 +16,9 @@ const MIC_CONSTRAINTS = {
   },
 }
 
-type Status = 'idle' | 'starting' | 'listening' | 'error'
-type MicError = keyof Messages['microphone']
-
-interface Session {
-  stream: MediaStream
-  context: AudioContext
-  frame: number
-  lastRead: number
-  lastHeard: number
-}
-
 // The key of the message to show (see `microphone` in src/i18n).
-function micErrorKey(error: unknown): MicError {
-  switch (error instanceof Error ? error.name : null) {
+function micErrorKey(error) {
+  switch (error?.name) {
     case 'NotAllowedError':
       return 'blocked'
     case 'NotFoundError':
@@ -45,10 +34,10 @@ function micErrorKey(error: unknown): MicError {
 // Runs on the main thread; move to an AudioWorklet only if the UI stutters.
 export function usePitch() {
   const { microphone } = useMessages()
-  const [status, setStatus] = useState<Status>('idle')
-  const [error, setError] = useState<MicError | null>(null)
-  const [reading, setReading] = useState<Reading | null>(null)
-  const session = useRef<Session | null>(null)
+  const [status, setStatus] = useState('idle') // idle | starting | listening | error
+  const [error, setError] = useState(null)
+  const [reading, setReading] = useState(null)
+  const session = useRef(null)
   // Bumped by stop(), so a start() still waiting for the microphone knows to give up.
   const generation = useRef(0)
 
@@ -75,7 +64,7 @@ export function usePitch() {
     // Created before any await, while the click still counts as a user gesture (Safari).
     const context = new AudioContext()
 
-    let stream: MediaStream
+    let stream
     try {
       stream = await navigator.mediaDevices.getUserMedia(MIC_CONSTRAINTS)
     } catch (e) {
@@ -97,10 +86,10 @@ export function usePitch() {
 
     const detector = createDetector(analyser.fftSize)
     const samples = new Float32Array(analyser.fftSize)
-    const s: Session = { stream, context, frame: 0, lastRead: 0, lastHeard: -Infinity }
+    const s = { stream, context, frame: 0, lastRead: 0, lastHeard: -Infinity }
     session.current = s
 
-    const tick = (now: number) => {
+    const tick = (now) => {
       if (session.current !== s) return
       if (now - s.lastRead >= READ_INTERVAL_MS) {
         s.lastRead = now

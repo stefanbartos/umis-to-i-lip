@@ -1,14 +1,12 @@
-import type { Messages } from './en.tsx'
-
 // Slovak has three forms: 1 tón, 2–4 tóny, 5 and more (and 0) tónov.
-const plural = (n: number, one: string, few: string, many: string) => {
+const plural = (n, one, few, many) => {
   const count = Math.abs(n)
   if (count === 1) return one
   return count >= 2 && count <= 4 ? few : many
 }
-const semitones = (n: number) => `${n} ${plural(n, 'poltón', 'poltóny', 'poltónov')}`
+const semitones = (n) => `${n} ${plural(n, 'poltón', 'poltóny', 'poltónov')}`
 
-export const sk: Messages = {
+export const sk = {
   nav: {
     label: 'Sekcie',
     warmup: 'Rozcvička',

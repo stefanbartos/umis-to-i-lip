@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useMessages } from '../i18n/language.ts'
+import { useMessages } from '../i18n/language.js'
 import { parseSong, transposeChord, usesGermanNotation } from './chords.js'
 import { loadTranspositions, saveTranspositions, SONGS } from './storage.js'
 import './Songs.css'

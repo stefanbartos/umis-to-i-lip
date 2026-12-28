@@ -1,6 +1,6 @@
 // Spoken guidance with the browser's built-in speech synthesis.
 // `locale` is the language to speak, e.g. 'sk-SK'.
-function voicesFor(locale: string) {
+function voicesFor(locale) {
   const voices = globalThis.speechSynthesis?.getVoices() ?? []
   const language = locale.split('-')[0]
   // Some browsers write the locale as sk_SK.
@@ -9,7 +9,7 @@ function voicesFor(locale: string) {
 
 // With several voices to choose from, take the system default or let the browser pick by language:
 // the first one in the list may be a novelty voice (macOS has many English ones).
-function pickVoice(locale: string) {
+function pickVoice(locale) {
   const voices = voicesFor(locale)
   return voices.find((v) => v.default) ?? (voices.length === 1 ? voices[0] : null)
 }
@@ -19,13 +19,13 @@ export function prepareSpeech() {
   globalThis.speechSynthesis?.getVoices()
 }
 
-export function hasVoice(locale: string) {
+export function hasVoice(locale) {
   return voicesFor(locale).length > 0
 }
 
 // Says `text`. Resolves when it has been said, the signal aborts, or (as a safety net) after a while.
-export function speak(text: string, locale: string, signal?: AbortSignal) {
-  return new Promise<void>((resolve) => {
+export function speak(text, locale, signal) {
+  return new Promise((resolve) => {
     const synth = globalThis.speechSynthesis
     if (!synth || signal?.aborted) return resolve()
 

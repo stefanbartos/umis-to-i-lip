@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_NOTATION } from '../pitch/notes.ts'
+import { DEFAULT_NOTATION } from '../pitch/notes.js'
 import { loadNotation, saveNotation } from './notation.js'
 
 function memoryStorage() {
