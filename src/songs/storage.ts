@@ -12,7 +12,7 @@ export interface Song {
   id: string
   title: string
   artist: string
-  /** Lyrics with chords; empty on the public site. */
+  /** Lyrics with chords. */
   body: string
 }
 
