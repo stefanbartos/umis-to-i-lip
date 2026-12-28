@@ -60,6 +60,11 @@ describe('usesGermanNotation', () => {
   })
 })
 
+function firstSegments(text: string) {
+  const [line] = parseSong(text)
+  return line.type === 'line' ? line.segments : []
+}
+
 describe('parseSong', () => {
   it('reads inline chords', () => {
     expect(parseSong('[Am]Hello [F]world')).toEqual([
@@ -74,21 +79,21 @@ describe('parseSong', () => {
   })
 
   it('keeps text before the first chord', () => {
-    expect(parseSong('Oh [C]yes')[0].segments).toEqual([
+    expect(firstSegments('Oh [C]yes')).toEqual([
       { chord: null, text: 'Oh ' },
       { chord: 'C', text: 'yes' },
     ])
   })
 
   it('merges a chord line into the lyric line below it', () => {
-    expect(parseSong('Am    F\nHello world')[0].segments).toEqual([
+    expect(firstSegments('Am    F\nHello world')).toEqual([
       { chord: 'Am', text: 'Hello ' },
       { chord: 'F', text: 'world' },
     ])
   })
 
   it('keeps a chord line without lyrics', () => {
-    expect(parseSong('C  G\n\nla')[0].segments.map((s) => s.chord)).toEqual(['C', 'G'])
+    expect(firstSegments('C  G\n\nla').map((s) => s.chord)).toEqual(['C', 'G'])
   })
 
   it('reads headings and empty lines', () => {

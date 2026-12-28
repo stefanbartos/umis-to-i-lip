@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { HOLD_MS, MAX_GAP_MS, createRangeTracker } from './rangeTracker'
 
+type Tracker = ReturnType<typeof createRangeTracker>
+type Sung = Parameters<Tracker['update']>[0]
+
 const FRAME = 33 // ~30 readings a second
 
-const note = (midi, cents = 0) => ({ midi, cents })
+const note = (midi: number, cents = 0) => ({ midi, cents })
 
 // Feed `reading` every frame from `from` for `duration` ms. Returns the time after.
-function sing(tracker, reading, from, duration) {
+function sing(tracker: Tracker, reading: Sung, from: number, duration: number) {
   let t = from
   for (; t < from + duration; t += FRAME) tracker.update(reading, t)
   return t
@@ -45,7 +48,7 @@ describe('createRangeTracker', () => {
     for (let i = 0; i < 20; i++, t += FRAME) {
       tracker.update(i % 2 ? note(58, 40) : note(59, -40), t)
     }
-    const { lowest, highest } = tracker.range
+    const { lowest, highest } = tracker.range ?? { lowest: NaN, highest: NaN }
     expect(highest - lowest).toBeLessThanOrEqual(1)
   })
 

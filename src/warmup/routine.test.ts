@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_ROUTINE, loadRoutine, saveRoutine } from './routine'
-
-function memoryStorage() {
-  const data = new Map()
-  return { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)) }
-}
+import { memoryStorage } from '../testing/memoryStorage'
+import { DEFAULT_ROUTINE, loadRoutine, saveRoutine, type Routine } from './routine'
 
 describe('routine storage', () => {
   it('starts with the default routine', () => {
@@ -13,7 +9,7 @@ describe('routine storage', () => {
 
   it('saves and loads a routine', () => {
     const storage = memoryStorage()
-    const routine = [{ exerciseId: 'humming', direction: 'down' }]
+    const routine: Routine = [{ exerciseId: 'humming', direction: 'down' }]
     saveRoutine(routine, storage)
     expect(loadRoutine(storage)).toEqual(routine)
   })

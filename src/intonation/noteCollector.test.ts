@@ -1,12 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { MIN_NOTE_MS, SETTLE_MS, createNoteCollector, scoreNote } from './noteCollector'
 
+type Collector = ReturnType<typeof createNoteCollector>
+type Sung = Parameters<Collector['update']>[0]
+
 const FRAME = 33
-const note = (midi, cents = 0) => ({ midi, cents })
+const note = (midi: number, cents = 0) => ({ midi, cents })
 
 // Feeds a reading every frame for `duration` ms; returns [finished notes, time after].
-function sing(collector, readingAt, from, duration) {
-  const finished = []
+function sing(
+  collector: Collector,
+  readingAt: (elapsed: number) => Sung,
+  from: number,
+  duration: number,
+): [finished: number[], after: number] {
+  const finished: number[] = []
   let t = from
   for (; t < from + duration; t += FRAME) {
     const result = collector.update(readingAt(t - from), t)
@@ -16,7 +24,7 @@ function sing(collector, readingAt, from, duration) {
 }
 
 // Singer stops: one null reading.
-const silence = (collector, t) => collector.update(null, t)?.pitch
+const silence = (collector: Collector, t: number) => collector.update(null, t)?.pitch
 
 describe('createNoteCollector', () => {
   it('finishes a note when the singer stops', () => {
@@ -53,7 +61,7 @@ describe('createNoteCollector', () => {
 
   it('finishes a note when the singer moves to another one', () => {
     const c = createNoteCollector()
-    const all = []
+    const all: (number | undefined)[] = []
     let t = 0
     for (const midi of [60, 64, 67]) {
       const [finished, after] = sing(c, () => note(midi), t, MIN_NOTE_MS + 200)
@@ -61,7 +69,7 @@ describe('createNoteCollector', () => {
       t = after
     }
     all.push(silence(c, t))
-    expect(all.map(Math.round)).toEqual([60, 64, 67])
+    expect(all.map((pitch) => Math.round(pitch ?? NaN))).toEqual([60, 64, 67])
   })
 
   it('collects a repeated note after a pause', () => {
@@ -69,14 +77,14 @@ describe('createNoteCollector', () => {
     let [, t] = sing(c, () => note(60), 0, MIN_NOTE_MS + 100)
     const first = silence(c, t)
     ;[, t] = sing(c, () => note(60), t + 300, MIN_NOTE_MS + 100)
-    expect([first, silence(c, t)].map(Math.round)).toEqual([60, 60])
+    expect([first, silence(c, t)].map((pitch) => Math.round(pitch ?? NaN))).toEqual([60, 60])
   })
 
   it('flushes the note being sung', () => {
     const c = createNoteCollector()
     sing(c, () => note(62), 0, MIN_NOTE_MS + 100)
     expect(c.holding).toBe(true)
-    expect(c.flush().pitch).toBeCloseTo(62)
+    expect(c.flush()?.pitch).toBeCloseTo(62)
     expect(c.holding).toBe(false)
   })
 })

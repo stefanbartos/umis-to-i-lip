@@ -3,7 +3,7 @@ import { FRAME_SIZE, analyseFrame, createDetector } from './detect'
 
 const SAMPLE_RATE = 48000
 
-function sine(frequency, amplitude = 0.5) {
+function sine(frequency: number, amplitude = 0.5) {
   const samples = new Float32Array(FRAME_SIZE)
   for (let i = 0; i < samples.length; i++) {
     samples[i] = amplitude * Math.sin((2 * Math.PI * frequency * i) / SAMPLE_RATE)
@@ -12,7 +12,7 @@ function sine(frequency, amplitude = 0.5) {
 }
 
 // A voice-like tone: fundamental plus weaker overtones.
-function voiceLike(frequency) {
+function voiceLike(frequency: number) {
   const samples = new Float32Array(FRAME_SIZE)
   for (let i = 0; i < samples.length; i++) {
     const t = (2 * Math.PI * frequency * i) / SAMPLE_RATE
@@ -33,7 +33,7 @@ describe('analyseFrame', () => {
   ])('detects a %s Hz sine as %s%s', (frequency, name, octave) => {
     const reading = analyseFrame(detector, sine(frequency), SAMPLE_RATE)
     expect(reading).toMatchObject({ name, octave })
-    expect(Math.abs(reading.cents)).toBeLessThanOrEqual(2)
+    expect(Math.abs(reading?.cents ?? NaN)).toBeLessThanOrEqual(2)
   })
 
   it('detects the fundamental of a tone with overtones', () => {
@@ -45,8 +45,8 @@ describe('analyseFrame', () => {
 
   it('measures a slightly sharp note', () => {
     const reading = analyseFrame(detector, sine(440 * 2 ** (20 / 1200)), SAMPLE_RATE)
-    expect(reading.cents).toBeGreaterThanOrEqual(18)
-    expect(reading.cents).toBeLessThanOrEqual(22)
+    expect(reading?.cents).toBeGreaterThanOrEqual(18)
+    expect(reading?.cents).toBeLessThanOrEqual(22)
   })
 
   it('ignores silence', () => {

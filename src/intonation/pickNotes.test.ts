@@ -3,7 +3,7 @@ import { LEVELS } from './levels'
 import { EDGE_MARGIN, pickNotes, usableRange } from './pickNotes'
 
 // Deterministic pseudo-random numbers for repeatable tests.
-function seeded(seed) {
+function seeded(seed: number) {
   return () => {
     seed = (seed * 16807) % 2147483647
     return (seed - 1) / 2147483646
@@ -13,7 +13,7 @@ function seeded(seed) {
 const range = { lowest: 40, highest: 67 }
 
 describe('pickNotes', () => {
-  it.each(LEVELS)('$label: right count, inside the range, small enough jumps', (level) => {
+  it.each(LEVELS)('$id: right count, inside the range, small enough jumps', (level) => {
     const random = seeded(7)
     const inner = usableRange(range)
     for (let i = 0; i < 200; i++) {
