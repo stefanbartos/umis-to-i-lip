@@ -1,4 +1,4 @@
-{Akordy: odhad z nahrávky, tónina e mol}
+{Akordy: tónina e mol}
 
 {Intro}
 Bm

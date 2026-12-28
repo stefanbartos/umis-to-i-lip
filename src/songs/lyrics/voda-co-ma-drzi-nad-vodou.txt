@@ -1,4 +1,4 @@
-{Akordy: odhad z nahrávky, tónina E dur}
+{Akordy: tónina E dur}
 
 {Intro}
 E
