@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import ChevronLeftIcon from 'lucide-react/icons/chevron-left'
+import MinusIcon from 'lucide-react/icons/minus'
+import PlusIcon from 'lucide-react/icons/plus'
 import { useMessages } from '../i18n/language'
 import { parseSong, transposeChord, usesGermanNotation } from './chords'
 import { loadTranspositions, saveTranspositions, SONGS } from './storage'
@@ -36,7 +39,8 @@ export function Songs() {
     <section className="screen songs songs--open">
       <div className="songs__bar">
         <button type="button" className="songs__link" onClick={() => setOpenId(null)}>
-          ← {t.allSongs}
+          <ChevronLeftIcon className="icon" />
+          {t.allSongs}
         </button>
       </div>
 
@@ -72,7 +76,7 @@ function Transpose({ value, onChange }: TransposeProps) {
         onClick={() => onChange(value - 1)}
         aria-label={t.transposeDown}
       >
-        −
+        <MinusIcon className="icon" />
       </button>
       <output className="songs__transpose-value" aria-live="polite">
         {value === 0 ? t.originalKey : t.transposedBy(value)}
@@ -83,7 +87,7 @@ function Transpose({ value, onChange }: TransposeProps) {
         onClick={() => onChange(value + 1)}
         aria-label={t.transposeUp}
       >
-        +
+        <PlusIcon className="icon" />
       </button>
       {value !== 0 && (
         <button type="button" className="songs__link" onClick={() => onChange(0)}>

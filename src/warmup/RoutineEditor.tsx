@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import ArrowDownIcon from 'lucide-react/icons/arrow-down'
+import ArrowUpIcon from 'lucide-react/icons/arrow-up'
+import RemoveIcon from 'lucide-react/icons/x'
 import { useMessages } from '../i18n/language'
 import { directionById, DIRECTIONS, exerciseById, EXERCISES } from './exercises'
 import type { Routine, RoutineItem } from './routine'
@@ -50,7 +53,7 @@ export function RoutineEditor({ routine, onChange }: Props) {
                   disabled={i === 0}
                   onClick={() => move(i, -1)}
                 >
-                  ↑
+                  <ArrowUpIcon className="icon" />
                 </button>
                 <button
                   type="button"
@@ -58,7 +61,7 @@ export function RoutineEditor({ routine, onChange }: Props) {
                   disabled={i === routine.length - 1}
                   onClick={() => move(i, 1)}
                 >
-                  ↓
+                  <ArrowDownIcon className="icon" />
                 </button>
                 <button
                   type="button"
@@ -66,7 +69,7 @@ export function RoutineEditor({ routine, onChange }: Props) {
                   disabled={routine.length === 1}
                   onClick={() => remove(i)}
                 >
-                  ✕
+                  <RemoveIcon className="icon" />
                 </button>
               </span>
             </li>
