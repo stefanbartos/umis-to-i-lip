@@ -1,7 +1,10 @@
+import type { LevelId } from '../intonation/levels'
+import type { Notation } from '../pitch/notes'
+import type { DirectionId, ExerciseId } from '../warmup/exercises'
 import { pluralFor } from './plural'
 
 const plural = pluralFor('en')
-const semitones = (n) => `${n} ${plural(n, { one: 'semitone', other: 'semitones' })}`
+const semitones = (n: number) => `${n} ${plural(n, { one: 'semitone', other: 'semitones' })}`
 
 export const en = {
   nav: {
@@ -22,7 +25,7 @@ export const en = {
     inTune: 'In tune',
     flat: 'Flat',
     sharp: 'Sharp',
-    cents: (n) => `${n} cents`,
+    cents: (n: number) => `${n} cents`,
   },
   microphone: {
     blocked:
@@ -61,8 +64,11 @@ export const en = {
   intonation: {
     needsRange: 'Intonation training uses notes from your range. Measure it first.',
     difficulty: 'Difficulty',
-    levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' },
-    levelDetail: (notes, cents) =>
+    levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' } satisfies Record<
+      LevelId,
+      string
+    >,
+    levelDetail: (notes: number, cents: number) =>
       `${notes} ${plural(notes, { one: 'note', other: 'notes' })}, ±${cents} cents`,
     keepPlaying: 'Keep the note playing while I sing',
     droneHint:
@@ -70,14 +76,14 @@ export const en = {
     hint: 'Listen, then sing the notes back, holding each one for a moment. Use wired headphones or speakers: Bluetooth adds a delay.',
     listen: 'Listen…',
     singBack: 'Sing it back – take your time, then press Done',
-    score: (inTune, total) => `${inTune} of ${total} in tune`,
+    score: (inTune: number, total: number) => `${inTune} of ${total} in tune`,
     notSung: 'Not sung',
     next: 'Next',
     tryAgain: 'Try again',
     done: 'Done',
     playAgain: 'Play again',
     changeLevel: 'Change level',
-    singAlong: (note) => `Sing along: ${note}`,
+    singAlong: (note: string) => `Sing along: ${note}`,
     nextNote: 'Next note',
     sing: 'Sing…',
     tooLow: 'too low',
@@ -86,25 +92,28 @@ export const en = {
   },
   warmup: {
     needsRange: 'The warm-up moves through your range. Measure it first.',
-    exercises: { 'lip-roll': 'Lip roll', humming: 'Humming' },
-    directions: { up: 'Up', down: 'Down', 'up-down': 'Up and down' },
+    exercises: { 'lip-roll': 'Lip roll', humming: 'Humming' } satisfies Record<ExerciseId, string>,
+    directions: { up: 'Up', down: 'Down', 'up-down': 'Up and down' } satisfies Record<
+      DirectionId,
+      string
+    >,
     noVoice:
       'No English voice was found in this browser, so the spoken guidance may sound off. On macOS, add one in System Settings → Accessibility → Spoken Content.',
     title: 'Your warm-up',
-    directionFor: (exercise) => `Direction for ${exercise}`,
-    moveUp: (exercise) => `Move ${exercise} up`,
-    moveDown: (exercise) => `Move ${exercise} down`,
-    remove: (exercise) => `Remove ${exercise}`,
+    directionFor: (exercise: string) => `Direction for ${exercise}`,
+    moveUp: (exercise: string) => `Move ${exercise} up`,
+    moveDown: (exercise: string) => `Move ${exercise} down`,
+    remove: (exercise: string) => `Remove ${exercise}`,
     exerciseToAdd: 'Exercise to add',
     addExercise: 'Add exercise',
     done: 'Warm-up done',
     startingNote: 'Starting note',
-    counts: (step, steps, exercise, exercises) =>
+    counts: (step: number, steps: number, exercise: number, exercises: number) =>
       `Step ${step} of ${steps} · Exercise ${exercise} of ${exercises}`,
     paused: 'Paused',
     getReady: 'Get ready…',
     singAlong: 'Sing along',
-    next: (exercise) => `Next: ${exercise}`,
+    next: (exercise: string) => `Next: ${exercise}`,
     again: 'Again',
     edit: 'Edit warm-up',
     resume: 'Resume',
@@ -113,8 +122,11 @@ export const en = {
   },
   // What the voice says during the warm-up.
   speech: {
-    exercises: { 'lip-roll': 'Lip roll', humming: 'Humming' },
-    directions: { up: 'going up', down: 'going down', 'up-down': 'up and down' },
+    exercises: { 'lip-roll': 'Lip roll', humming: 'Humming' } satisfies Record<ExerciseId, string>,
+    directions: { up: 'going up', down: 'going down', 'up-down': 'up and down' } satisfies Record<
+      DirectionId,
+      string
+    >,
     done: 'Warm-up complete. Well done!',
   },
   songs: {
@@ -124,13 +136,19 @@ export const en = {
     transposeDown: 'Transpose down a semitone',
     transposeUp: 'Transpose up a semitone',
     originalKey: 'Original key',
-    transposedBy: (n) => (n > 0 ? '+' : '') + semitones(n),
+    transposedBy: (n: number) => (n > 0 ? '+' : '') + semitones(n),
     reset: 'Reset',
   },
   settings: {
     language: 'Language',
     noteNames: 'Note names',
-    notations: { scientific: 'International', helmholtz: 'Slovak / Czech' },
-    notationHint: (middleC, example) => `Middle C = ${middleC} · e.g. ${example}`,
+    notations: { scientific: 'International', helmholtz: 'Slovak / Czech' } satisfies Record<
+      Notation,
+      string
+    >,
+    notationHint: (middleC: string, example: string) => `Middle C = ${middleC} · e.g. ${example}`,
   },
 }
+
+// Every other language must have the same messages.
+export type Messages = typeof en

@@ -1,9 +1,11 @@
+import type { Messages } from './en'
 import { pluralFor } from './plural'
 
 const plural = pluralFor('cs')
-const semitones = (n) => `${n} ${plural(n, { one: 'půltón', few: 'půltóny', other: 'půltónů' })}`
+const semitones = (n: number) =>
+  `${n} ${plural(n, { one: 'půltón', few: 'půltóny', other: 'půltónů' })}`
 
-export const cs = {
+export const cs: Messages = {
   nav: {
     label: 'Sekce',
     warmup: 'Rozezpívání',
