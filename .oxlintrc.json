@@ -38,6 +38,22 @@
     "eslint/eqeqeq": "error",
     "eslint/no-console": ["error", { "allow": ["warn", "error"] }],
     "eslint/no-else-return": "error",
+    // Each Lucide icon comes from its own file, not from the barrel with all of them.
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "lucide-react",
+            "message": "Import the icon from its own file: import SettingsIcon from 'lucide-react/icons/settings'"
+          },
+          {
+            "name": "lucide-react/icons",
+            "message": "Import the icon from its own file: import SettingsIcon from 'lucide-react/icons/settings'"
+          }
+        ]
+      }
+    ],
     "eslint/no-undef": "error",
     "eslint/no-var": "error",
     "eslint/object-shorthand": "error",
