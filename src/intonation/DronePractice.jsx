@@ -58,7 +58,7 @@ export function DronePractice({ range, level, reading, onStop }) {
   }
 
   return (
-    <section className="intonation">
+    <section className="screen">
       <p className="intonation__status">{text.singAlong(noteLabel(target))}</p>
 
       <PitchTrace
@@ -73,7 +73,7 @@ export function DronePractice({ range, level, reading, onStop }) {
 
       <TargetMeter reading={reading} target={target} toleranceCents={level.toleranceCents} />
 
-      <div className="intonation__actions">
+      <div className="actions">
         <button type="button" className="app__button" onClick={nextNote}>
           {text.nextNote}
         </button>

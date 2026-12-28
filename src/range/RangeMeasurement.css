@@ -1,21 +1,5 @@
-.range {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  inline-size: min(100%, 36rem);
-}
-
-.range p {
-  margin: 0;
-}
-
-.range__label,
-.range__hint {
-  color: var(--muted);
-}
-
 .range__instructions {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
 }
 
 .range__result {
@@ -49,16 +33,4 @@
   margin: 0;
   font-size: 2.5rem;
   font-weight: 700;
-}
-
-.range__error {
-  color: var(--off);
-  font-weight: 600;
-}
-
-.range__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
 }

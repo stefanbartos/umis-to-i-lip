@@ -16,13 +16,13 @@ export function Songs() {
 
   if (!song) {
     return (
-      <section className="songs">
-        <ul className="songs__list">
+      <section className="screen songs">
+        <ul className="list">
           {SONGS.map((s) => (
             <li key={s.id}>
-              <button type="button" className="songs__item" onClick={() => setOpenId(s.id)}>
+              <button type="button" className="card songs__item" onClick={() => setOpenId(s.id)}>
                 <span className="songs__item-title">{s.title}</span>
-                {s.artist && <span className="songs__item-artist">{s.artist}</span>}
+                {s.artist && <span className="songs__artist">{s.artist}</span>}
                 {!s.body.trim() && <span className="songs__item-empty">{t.noLyricsYet}</span>}
               </button>
             </li>
@@ -33,7 +33,7 @@ export function Songs() {
   }
 
   return (
-    <section className="songs songs--open">
+    <section className="screen songs songs--open">
       <div className="songs__bar">
         <button type="button" className="songs__link" onClick={() => setOpenId(null)}>
           ← {t.allSongs}
@@ -50,7 +50,7 @@ export function Songs() {
           <SongSheet body={song.body} transpose={transpose} />
         </>
       ) : (
-        <p className="songs__hint">{t.noLyricsYet}</p>
+        <p className="hint">{t.noLyricsYet}</p>
       )}
     </section>
   )

@@ -92,7 +92,7 @@ function TunerView() {
       {listening ? <Tuner reading={reading} /> : <p className="app__intro">{tuner.intro}</p>}
 
       {error && (
-        <p className="app__error" role="alert">
+        <p className="error" role="alert">
           {error}
         </p>
       )}

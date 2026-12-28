@@ -12,7 +12,7 @@ export function Settings({ language, onLanguageChange, notation, onNotationChang
       <fieldset className="settings__group">
         <legend className="settings__legend">{t.language}</legend>
         {Object.entries(LANGUAGES).map(([id, { name }]) => (
-          <label key={id} className="settings__option">
+          <label key={id} className="card card--choice settings__option">
             <input
               type="radio"
               name="language"
@@ -27,7 +27,7 @@ export function Settings({ language, onLanguageChange, notation, onNotationChang
       <fieldset className="settings__group">
         <legend className="settings__legend">{t.noteNames}</legend>
         {Object.entries(NOTATIONS).map(([id, { example }]) => (
-          <label key={id} className="settings__option">
+          <label key={id} className="card card--choice settings__option">
             <input
               type="radio"
               name="notation"
@@ -37,9 +37,7 @@ export function Settings({ language, onLanguageChange, notation, onNotationChang
             />
             <span className="settings__option-text">
               <strong>{t.notations[id]}</strong>
-              <span className="settings__hint">
-                {t.notationHint(midiToLabel(MIDDLE_C, id), example)}
-              </span>
+              <span className="detail">{t.notationHint(midiToLabel(MIDDLE_C, id), example)}</span>
             </span>
           </label>
         ))}

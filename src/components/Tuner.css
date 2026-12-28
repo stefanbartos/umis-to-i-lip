@@ -2,7 +2,7 @@
   --verdict-color: var(--muted);
   display: grid;
   justify-items: center;
-  gap: 0.75rem;
+  gap: var(--space-sm);
   inline-size: min(100%, 36rem);
 }
 
@@ -34,7 +34,7 @@
 }
 
 .tuner__verdict {
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   color: var(--verdict-color);
 }
@@ -50,7 +50,7 @@
   position: relative;
   inline-size: 100%;
   block-size: 4rem;
-  margin-block: 1rem;
+  margin-block: var(--space-md);
   border-block-end: 2px solid var(--line);
 }
 
@@ -95,7 +95,7 @@
 .tuner__label {
   position: absolute;
   inset-block-end: 0.25rem;
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   color: var(--muted);
 }
 

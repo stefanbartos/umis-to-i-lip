@@ -20,11 +20,11 @@ export function RoutineEditor({ routine, onChange }) {
   return (
     <div className="routine">
       <h2 className="routine__title">{t.title}</h2>
-      <ol className="routine__list">
+      <ol className="list">
         {routine.map((item, i) => {
           const name = t.exercises[item.exerciseId]
           return (
-            <li key={i} className="routine__item">
+            <li key={i} className="card routine__item">
               <span className="routine__name">{name}</span>
               <select
                 aria-label={t.directionFor(name)}
