@@ -1,4 +1,5 @@
 import * as Tone from 'tone'
+import type { Exercise } from '../warmup/exercises'
 
 // Length of each reference note and the pause after it, in seconds.
 export const NOTE_SECONDS = 0.9
@@ -6,7 +7,7 @@ export const GAP_SECONDS = 0.15
 // Wait this long after the last note so its decay isn't picked up by the microphone.
 const TAIL_SECONDS = 0.4
 
-let synth = null
+let synth: Tone.PolySynth<Tone.Synth> | null = null
 
 function getSynth() {
   synth ??= new Tone.PolySynth(Tone.Synth, {
@@ -23,7 +24,7 @@ export function unlockAudio() {
 }
 
 // Plays MIDI notes one after another. Resolves once they have fully died away.
-export async function playNotes(midiNotes) {
+export async function playNotes(midiNotes: number[]) {
   await Tone.start()
   const s = getSynth()
   const start = Tone.now() + 0.05
@@ -35,12 +36,12 @@ export async function playNotes(midiNotes) {
   await new Promise((resolve) => setTimeout(resolve, total * 1000))
 }
 
-let drone = null
+let drone: Tone.Synth | null = null
 // Bumped by stopDrone(), so a startDrone() still waiting for Tone.start() doesn't sound after a stop.
 let droneToken = 0
 
 // Starts a note that keeps sounding until stopDrone() (or another startDrone()).
-export async function startDrone(midi) {
+export async function startDrone(midi: number) {
   stopDrone()
   const token = droneToken
   await Tone.start()
@@ -66,11 +67,16 @@ export function stopDrone() {
 // under the melody (the exercise's pattern), then REST_SECONDS of silence to breathe.
 const CHORD_LEAD_IN = 0.8
 const REST_SECONDS = 1.2
-const toFrequency = (midi) => Tone.Frequency(midi, 'midi').toFrequency()
+const toFrequency = (midi: number) => Tone.Frequency(midi, 'midi').toFrequency()
 
 // Plays one step of a warm-up exercise. Resolves when the step (including the rest) is over,
 // or straight away when `signal` aborts, which also silences it.
-export async function playPattern({ pattern, noteSeconds }, root, chord, signal) {
+export async function playPattern(
+  { pattern, noteSeconds }: Pick<Exercise, 'pattern' | 'noteSeconds'>,
+  root: number,
+  chord: number[],
+  signal?: AbortSignal,
+) {
   await Tone.start()
   if (signal?.aborted) return
 
@@ -98,7 +104,7 @@ export async function playPattern({ pattern, noteSeconds }, root, chord, signal)
     )
   })
 
-  await new Promise((resolve) => {
+  await new Promise<void>((resolve) => {
     const finish = () => {
       clearTimeout(timer)
       resolve()
