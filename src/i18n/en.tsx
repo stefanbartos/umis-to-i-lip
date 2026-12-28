@@ -141,6 +141,8 @@ export const en = {
   },
   settings: {
     language: 'Language',
+    theme: 'Theme',
+    themes: { system: 'Same as my device', light: 'Light', dark: 'Dark' },
     noteNames: 'Note names',
     notations: { scientific: 'International', helmholtz: 'Slovak / Czech' } satisfies Record<
       Notation,

@@ -129,6 +129,8 @@ export const cs: Messages = {
   },
   settings: {
     language: 'Jazyk',
+    theme: 'Vzhled',
+    themes: { system: 'Podle zařízení', light: 'Světlý', dark: 'Tmavý' },
     noteNames: 'Názvy tónů',
     notations: { scientific: 'Mezinárodní', helmholtz: 'České / slovenské' },
     notationHint: (middleC, example) => `Jednočárkované C = ${middleC} · např. ${example}`,

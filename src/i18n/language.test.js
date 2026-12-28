@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { EXERCISES, DIRECTIONS } from '../warmup/exercises'
 import { LEVELS } from '../intonation/levels'
 import { NOTATIONS } from '../pitch/notes'
+import { THEMES } from '../settings/theme'
 import { DEFAULT_LANGUAGE, detectLanguage, LANGUAGES, loadLanguage, saveLanguage } from './language'
 
 function memoryStorage() {
@@ -63,7 +64,7 @@ describe('messages', () => {
   })
 
   it.each(Object.keys(LANGUAGES))(
-    'names every exercise, direction, level and notation: %s',
+    'names every exercise, direction, level, theme and notation: %s',
     (id) => {
       const { warmup, speech, intonation, settings } = LANGUAGES[id].messages
       expect(Object.keys(warmup.exercises)).toEqual(ids(EXERCISES))
@@ -71,6 +72,7 @@ describe('messages', () => {
       expect(Object.keys(warmup.directions)).toEqual(ids(DIRECTIONS))
       expect(Object.keys(speech.directions)).toEqual(ids(DIRECTIONS))
       expect(Object.keys(intonation.levels)).toEqual(ids(LEVELS))
+      expect(Object.keys(settings.themes)).toEqual([...THEMES])
       expect(Object.keys(settings.notations)).toEqual(Object.keys(NOTATIONS))
     },
   )
