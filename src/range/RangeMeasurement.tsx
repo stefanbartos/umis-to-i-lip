@@ -3,17 +3,23 @@ import { useMessages } from '../i18n/language'
 import { useNoteNames } from '../settings/notation'
 import { usePitch } from '../pitch/usePitch'
 import { createRangeTracker } from './rangeTracker'
+import type { Range } from './storage'
 import './RangeMeasurement.css'
 
+interface Props {
+  saved: Range | null
+  onSave: (range: Range) => void
+}
+
 // Listens while the singer slides to their lowest and highest note.
-// `saved` is the range stored earlier (or null); `onSave` receives { lowest, highest }.
-export function RangeMeasurement({ saved, onSave }) {
+// `saved` is the range stored earlier (or null).
+export function RangeMeasurement({ saved, onSave }: Props) {
   const { common, range: t } = useMessages()
   const { label: noteLabel } = useNoteNames()
   const { status, error, reading, start, stop } = usePitch()
-  const tracker = useRef(null)
-  const [range, setRange] = useState(null)
-  const [held, setHeld] = useState(null)
+  const tracker = useRef<ReturnType<typeof createRangeTracker> | null>(null)
+  const [range, setRange] = useState<Range | null>(null)
+  const [held, setHeld] = useState<number | null>(null)
   const listening = status === 'listening'
 
   useEffect(() => {
@@ -31,6 +37,7 @@ export function RangeMeasurement({ saved, onSave }) {
   }
 
   const save = () => {
+    if (!range) return
     stop()
     onSave(range)
   }

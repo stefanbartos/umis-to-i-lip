@@ -1,16 +1,22 @@
 import { useState } from 'react'
 import { useMessages } from '../i18n/language'
-import { DIRECTIONS, EXERCISES } from './exercises'
+import { directionById, DIRECTIONS, exerciseById, EXERCISES } from './exercises'
+import type { Routine, RoutineItem } from './routine'
+
+interface Props {
+  routine: Routine
+  onChange: (routine: Routine) => void
+}
 
 // Build the warm-up from exercises: add, remove, reorder, and pick each one's direction.
-export function RoutineEditor({ routine, onChange }) {
+export function RoutineEditor({ routine, onChange }: Props) {
   const { warmup: t } = useMessages()
   const [toAdd, setToAdd] = useState(EXERCISES[0].id)
 
-  const change = (index, changes) =>
+  const change = (index: number, changes: Partial<RoutineItem>) =>
     onChange(routine.map((item, i) => (i === index ? { ...item, ...changes } : item)))
-  const remove = (index) => onChange(routine.filter((_, i) => i !== index))
-  const move = (index, by) => {
+  const remove = (index: number) => onChange(routine.filter((_, i) => i !== index))
+  const move = (index: number, by: number) => {
     const next = [...routine]
     const [item] = next.splice(index, 1)
     next.splice(index + by, 0, item)
@@ -29,7 +35,7 @@ export function RoutineEditor({ routine, onChange }) {
               <select
                 aria-label={t.directionFor(name)}
                 value={item.direction}
-                onChange={(e) => change(i, { direction: e.target.value })}
+                onChange={(e) => change(i, { direction: directionById(e.target.value).id })}
               >
                 {DIRECTIONS.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -71,7 +77,7 @@ export function RoutineEditor({ routine, onChange }) {
         <select
           aria-label={t.exerciseToAdd}
           value={toAdd}
-          onChange={(e) => setToAdd(e.target.value)}
+          onChange={(e) => setToAdd(exerciseById(e.target.value)?.id ?? toAdd)}
         >
           {EXERCISES.map((e) => (
             <option key={e.id} value={e.id}>
