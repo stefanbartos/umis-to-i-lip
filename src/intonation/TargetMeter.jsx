@@ -1,5 +1,5 @@
-import { Scale } from '../components/Tuner.jsx'
-import { useMessages } from '../i18n/language.js'
+import { Scale } from '../components/Tuner'
+import { useMessages } from '../i18n/language'
 
 // How far the voice is from the note to sing right now: a needle over the in-tune band.
 const METER_SPAN_CENTS = 100

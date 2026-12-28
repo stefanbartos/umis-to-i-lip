@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { loadTranspositions, saveTranspositions, SONGS } from './storage.js'
+import { loadTranspositions, saveTranspositions, SONGS } from './storage'
 
 function memoryStorage() {
   const data = new Map()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_ROUTINE, loadRoutine, saveRoutine } from './routine.js'
+import { DEFAULT_ROUTINE, loadRoutine, saveRoutine } from './routine'
 
 function memoryStorage() {
   const data = new Map()

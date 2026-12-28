@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_NOTATION } from '../pitch/notes.js'
-import { loadNotation, saveNotation } from './notation.js'
+import { DEFAULT_NOTATION } from '../pitch/notes'
+import { loadNotation, saveNotation } from './notation'
 
 function memoryStorage() {
   const data = new Map()

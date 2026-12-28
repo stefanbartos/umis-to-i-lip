@@ -1,4 +1,4 @@
-import { pluralFor } from './plural.js'
+import { pluralFor } from './plural'
 
 const plural = pluralFor('cs')
 const semitones = (n) => `${n} ${plural(n, { one: 'půltón', few: 'půltóny', other: 'půltónů' })}`

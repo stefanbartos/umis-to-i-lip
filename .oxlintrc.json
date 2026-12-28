@@ -29,6 +29,11 @@
     "react/self-closing-comp": "error",
 
     "import/no-cycle": "error",
+    // Assets (.css, .txt?raw) keep theirs.
+    "import/extensions": [
+      "error",
+      { "js": "never", "jsx": "never", "ts": "never", "tsx": "never" }
+    ],
 
     "eslint/eqeqeq": "error",
     "eslint/no-console": ["error", { "allow": ["warn", "error"] }],

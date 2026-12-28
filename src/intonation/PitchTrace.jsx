@@ -1,5 +1,5 @@
-import { useMessages } from '../i18n/language.js'
-import { useNoteNames } from '../settings/notation.js'
+import { useMessages } from '../i18n/language'
+import { useNoteNames } from '../settings/notation'
 
 const WIDTH = 600
 const HEIGHT = 240

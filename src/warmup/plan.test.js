@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EDGE_MARGIN, chordFor, planRoots } from './plan.js'
+import { EDGE_MARGIN, chordFor, planRoots } from './plan'
 
 const fifth = [0, 2, 4, 5, 7, 5, 4, 2, 0]
 const range = { lowest: 40, highest: 64 } // E2 – E4

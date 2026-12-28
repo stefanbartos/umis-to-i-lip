@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useMessages } from '../i18n/language.js'
-import { FRAME_SIZE, analyseFrame, createDetector } from './detect.js'
+import { useMessages } from '../i18n/language'
+import { FRAME_SIZE, analyseFrame, createDetector } from './detect'
 
 // How often to read the pitch. ~30 per second is smooth and cheap.
 const READ_INTERVAL_MS = 1000 / 30

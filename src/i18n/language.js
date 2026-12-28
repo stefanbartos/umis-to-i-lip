@@ -1,9 +1,9 @@
 // The language of the app (screen and spoken guidance), kept in the browser
 // and shared through React context.
 import { createContext, useContext } from 'react'
-import { cs } from './cs.jsx'
-import { en } from './en.jsx'
-import { sk } from './sk.jsx'
+import { cs } from './cs'
+import { en } from './en'
+import { sk } from './sk'
 
 const KEY = 'lip.language'
 

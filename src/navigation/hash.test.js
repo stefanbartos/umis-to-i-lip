@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { viewFromHash } from './hash.js'
+import { viewFromHash } from './hash'
 
 const IDS = ['range', 'intonation', 'songs', 'tuner', 'settings']
 

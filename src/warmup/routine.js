@@ -1,4 +1,4 @@
-import { DIRECTIONS, exerciseById } from './exercises.js'
+import { DIRECTIONS, exerciseById } from './exercises'
 
 // A routine is a list of { exerciseId, direction }, kept in the browser.
 const KEY = 'lip.routine'

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { useMessages } from '../i18n/language.js'
-import { useNoteNames } from '../settings/notation.js'
-import { usePitch } from '../pitch/usePitch.js'
-import { createRangeTracker } from './rangeTracker.js'
+import { useMessages } from '../i18n/language'
+import { useNoteNames } from '../settings/notation'
+import { usePitch } from '../pitch/usePitch'
+import { createRangeTracker } from './rangeTracker'
 import './RangeMeasurement.css'
 
 // Listens while the singer slides to their lowest and highest note.
