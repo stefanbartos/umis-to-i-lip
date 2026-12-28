@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { playNotes, unlockAudio } from '../audio/player'
+import { ChoiceCard } from '../components/ChoiceCard'
 import { useMessages } from '../i18n/language'
 import { useNoteNames } from '../settings/notation'
 import { usePitch } from '../pitch/usePitch'
@@ -165,17 +166,17 @@ export function IntonationTraining({ range, onMeasureRange }: Props) {
         <fieldset className="intonation__levels">
           <legend>{text.difficulty}</legend>
           {LEVELS.map((l) => (
-            <label key={l.id} className="card card--choice intonation__level">
-              <input
-                type="radio"
-                name="level"
-                value={l.id}
-                checked={l.id === levelId}
-                onChange={() => setLevelId(l.id)}
-              />
+            <ChoiceCard
+              key={l.id}
+              name="level"
+              value={l.id}
+              checked={l.id === levelId}
+              onChange={setLevelId}
+              hideRadio
+            >
               <span className="intonation__level-name">{text.levels[l.id]}</span>
               <span className="detail">{text.levelDetail(l.notes, l.toleranceCents)}</span>
-            </label>
+            </ChoiceCard>
           ))}
         </fieldset>
         {level.notes === 1 && (
