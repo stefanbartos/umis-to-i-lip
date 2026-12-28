@@ -43,6 +43,9 @@
 }
 
 .songs__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
   padding: var(--space-2xs) var(--space-xs);
   font: inherit;
   font-weight: 600;
@@ -69,12 +72,12 @@
 }
 
 .songs__step {
+  display: grid;
+  place-items: center;
   inline-size: 3.5rem;
   block-size: 3.5rem;
-  font: inherit;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
+  padding: 0;
+  font-size: var(--text-xl);
   color: var(--bg);
   background: var(--accent);
   border: none;

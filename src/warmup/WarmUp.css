@@ -71,6 +71,11 @@
   gap: var(--space-2xs);
 }
 
+.routine__buttons button {
+  display: grid;
+  place-items: center;
+}
+
 .routine select,
 .routine button {
   font: inherit;
