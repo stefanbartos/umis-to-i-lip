@@ -8,7 +8,15 @@ import vodaCoMaDrziNadVodou from './lyrics/voda-co-ma-drzi-nad-vodou.txt?raw'
 
 const KEY = 'lip.songs.transpose'
 
-export const SONGS = [
+export interface Song {
+  id: string
+  title: string
+  artist: string
+  /** Lyrics with chords; empty on the public site. */
+  body: string
+}
+
+export const SONGS: Song[] = [
   { id: 'chlap-z-kriza', title: 'Chlap z kríža', artist: 'Szidi Tobias', body: chlapZKriza },
   { id: 'ak-nie-si-moja', title: 'Ak nie si moja', artist: 'Elán', body: akNieSiMoja },
   {
@@ -25,13 +33,19 @@ export const SONGS = [
   },
 ]
 
-// { [songId]: semitones }
-export function loadTranspositions(storage = globalThis.localStorage) {
+// Semitones by song id.
+export type Transpositions = Record<string, number>
+
+export function loadTranspositions(
+  storage: Pick<Storage, 'getItem'> = globalThis.localStorage,
+): Transpositions {
   try {
-    const value = JSON.parse(storage.getItem(KEY))
+    const value: unknown = JSON.parse(storage.getItem(KEY) ?? 'null')
     if (value && typeof value === 'object' && !Array.isArray(value)) {
       return Object.fromEntries(
-        Object.entries(value).filter(([, steps]) => Number.isInteger(steps)),
+        Object.entries(value).filter((entry): entry is [string, number] =>
+          Number.isInteger(entry[1]),
+        ),
       )
     }
   } catch {
@@ -40,7 +54,10 @@ export function loadTranspositions(storage = globalThis.localStorage) {
   return {}
 }
 
-export function saveTranspositions(transpositions, storage = globalThis.localStorage) {
+export function saveTranspositions(
+  transpositions: Transpositions,
+  storage: Pick<Storage, 'setItem'> = globalThis.localStorage,
+): Transpositions {
   storage.setItem(KEY, JSON.stringify(transpositions))
   return transpositions
 }

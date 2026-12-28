@@ -7,12 +7,15 @@ import { viewFromHash } from './hash'
  * `ids` are the known sections (keep the array stable, e.g. module-level);
  * `fallback` is used when the hash is missing or unknown.
  */
-export function useView(ids, fallback) {
+export function useView<Id extends string>(
+  ids: readonly Id[],
+  fallback: Id,
+): [view: Id, go: (id: Id) => void] {
   const read = useCallback(
     () => viewFromHash(window.location.hash, ids) ?? fallback,
     [ids, fallback],
   )
-  const [view, setView] = useState(read)
+  const [view, setView] = useState<Id>(read)
 
   useEffect(() => {
     const sync = () => setView(read())
@@ -28,7 +31,7 @@ export function useView(ids, fallback) {
     }
   }, [ids, view])
 
-  const go = useCallback((id) => {
+  const go = useCallback((id: Id) => {
     window.location.hash = id
   }, [])
 
