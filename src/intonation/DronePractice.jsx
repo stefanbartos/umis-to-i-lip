@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { startDrone, stopDrone } from '../audio/player.js'
-import { useMessages } from '../i18n/language.js'
-import { useNoteNames } from '../settings/notation.js'
-import { pickNotes } from './pickNotes.js'
-import { PitchTrace } from './PitchTrace.jsx'
-import { TargetMeter } from './TargetMeter.jsx'
+import { startDrone, stopDrone } from '../audio/player'
+import { useMessages } from '../i18n/language'
+import { useNoteNames } from '../settings/notation'
+import { pickNotes } from './pickNotes'
+import { PitchTrace } from './PitchTrace'
+import { TargetMeter } from './TargetMeter'
 
 // How much of the past the scrolling graph shows, in ms.
 const WINDOW_MS = 10000

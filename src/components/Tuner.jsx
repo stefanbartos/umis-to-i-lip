@@ -1,5 +1,5 @@
-import { useMessages } from '../i18n/language.js'
-import { useNoteNames } from '../settings/notation.js'
+import { useMessages } from '../i18n/language'
+import { useNoteNames } from '../settings/notation'
 import './Tuner.css'
 
 // Within this many cents of the note counts as in tune on this screen.

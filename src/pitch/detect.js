@@ -1,5 +1,5 @@
 import { PitchDetector } from 'pitchy'
-import { frequencyToNote } from './notes.js'
+import { frequencyToNote } from './notes'
 
 // Samples analysed per reading. 2048 at 44.1/48 kHz is ~45 ms: enough for low voices.
 export const FRAME_SIZE = 2048

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isChord, parseSong, transposeChord, usesGermanNotation } from './chords.js'
+import { isChord, parseSong, transposeChord, usesGermanNotation } from './chords'
 
 describe('isChord', () => {
   it.each([

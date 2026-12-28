@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useMessages } from '../i18n/language.js'
-import { parseSong, transposeChord, usesGermanNotation } from './chords.js'
-import { loadTranspositions, saveTranspositions, SONGS } from './storage.js'
+import { useMessages } from '../i18n/language'
+import { parseSong, transposeChord, usesGermanNotation } from './chords'
+import { loadTranspositions, saveTranspositions, SONGS } from './storage'
 import './Songs.css'
 
 export function Songs() {

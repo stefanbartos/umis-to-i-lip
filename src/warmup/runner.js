@@ -1,8 +1,8 @@
 // Steps must run one after another, and pause(), next() and stop() change the loop flags
 // while a step is being awaited, so these two rules don't fit this file.
 /* oxlint-disable no-await-in-loop, no-unmodified-loop-condition */
-import { directionById, exerciseById } from './exercises.js'
-import { chordFor, planRoots } from './plan.js'
+import { directionById, exerciseById } from './exercises'
+import { chordFor, planRoots } from './plan'
 
 // Runs a warm-up routine: announces each exercise by voice, then plays it on every root
 // as it moves by a semitone through the singer's range.

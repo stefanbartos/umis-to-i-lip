@@ -1,6 +1,6 @@
 // The singer's chosen note notation, kept in the browser and shared through React context.
 import { createContext, useContext } from 'react'
-import { DEFAULT_NOTATION, midiToLabel, NOTATIONS, noteParts } from '../pitch/notes.js'
+import { DEFAULT_NOTATION, midiToLabel, NOTATIONS, noteParts } from '../pitch/notes'
 
 const KEY = 'lip.notation'
 

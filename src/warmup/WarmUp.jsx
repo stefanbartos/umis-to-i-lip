@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { playPattern, unlockAudio } from '../audio/player.js'
-import { useLanguage } from '../i18n/language.js'
-import { useNoteNames } from '../settings/notation.js'
-import { RoutineEditor } from './RoutineEditor.jsx'
-import { loadRoutine, saveRoutine } from './routine.js'
-import { createWarmUpRunner } from './runner.js'
-import { hasVoice, prepareSpeech, speak } from './speech.js'
+import { playPattern, unlockAudio } from '../audio/player'
+import { useLanguage } from '../i18n/language'
+import { useNoteNames } from '../settings/notation'
+import { RoutineEditor } from './RoutineEditor'
+import { loadRoutine, saveRoutine } from './routine'
+import { createWarmUpRunner } from './runner'
+import { hasVoice, prepareSpeech, speak } from './speech'
 import './WarmUp.css'
 
 // The warm-up screen: exercise at the top, progress in the middle, a few large buttons at the bottom.

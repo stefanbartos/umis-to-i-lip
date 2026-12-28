@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HOLD_MS, MAX_GAP_MS, createRangeTracker } from './rangeTracker.js'
+import { HOLD_MS, MAX_GAP_MS, createRangeTracker } from './rangeTracker'
 
 const FRAME = 33 // ~30 readings a second
 

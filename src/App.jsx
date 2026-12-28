@@ -5,18 +5,18 @@ import {
   loadLanguage,
   saveLanguage,
   useMessages,
-} from './i18n/language.js'
-import { Tuner } from './components/Tuner.jsx'
-import { usePitch } from './pitch/usePitch.js'
-import { IntonationTraining } from './intonation/IntonationTraining.jsx'
-import { RangeMeasurement } from './range/RangeMeasurement.jsx'
-import { WarmUp } from './warmup/WarmUp.jsx'
-import { loadRange, saveRange } from './range/storage.js'
-import { loadNotation, NotationContext, saveNotation } from './settings/notation.js'
-import { Settings } from './settings/Settings.jsx'
-import { GearIcon } from './icons/GearIcon.jsx'
-import { Songs } from './songs/Songs.jsx'
-import { useView } from './navigation/useView.js'
+} from './i18n/language'
+import { Tuner } from './components/Tuner'
+import { usePitch } from './pitch/usePitch'
+import { IntonationTraining } from './intonation/IntonationTraining'
+import { RangeMeasurement } from './range/RangeMeasurement'
+import { WarmUp } from './warmup/WarmUp'
+import { loadRange, saveRange } from './range/storage'
+import { loadNotation, NotationContext, saveNotation } from './settings/notation'
+import { Settings } from './settings/Settings'
+import { GearIcon } from './icons/GearIcon'
+import { Songs } from './songs/Songs'
+import { useView } from './navigation/useView'
 
 const VIEW_IDS = ['warmup', 'range', 'intonation', 'songs', 'tuner', 'settings']
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useMessages } from '../i18n/language.js'
-import { DIRECTIONS, EXERCISES } from './exercises.js'
+import { useMessages } from '../i18n/language'
+import { DIRECTIONS, EXERCISES } from './exercises'
 
 // Build the warm-up from exercises: add, remove, reorder, and pick each one's direction.
 export function RoutineEditor({ routine, onChange }) {

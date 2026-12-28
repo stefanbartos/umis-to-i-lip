@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FRAME_SIZE, analyseFrame, createDetector } from './detect.js'
+import { FRAME_SIZE, analyseFrame, createDetector } from './detect'
 
 const SAMPLE_RATE = 48000
 

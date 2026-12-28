@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { viewFromHash } from './hash.js'
+import { viewFromHash } from './hash'
 
 /**
  * The current section lives in the URL hash (e.g. "#tuner"), so a refresh or a
