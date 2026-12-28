@@ -12,6 +12,7 @@ import {
   saveLanguage,
   useMessages,
 } from './i18n/language'
+import { Button } from './components/Button'
 import { Tuner } from './components/Tuner'
 import { usePitch } from './pitch/usePitch'
 import { IntonationTraining } from './intonation/IntonationTraining'
@@ -66,16 +67,16 @@ export default function App() {
             {VIEW_IDS.map((id) => {
               const Icon = VIEW_ICONS[id]
               return (
-                <button
+                <Button
                   key={id}
-                  type="button"
+                  variant="plain"
                   className="app__nav-button"
                   aria-current={view === id ? 'page' : undefined}
                   onClick={() => setView(id)}
                 >
                   <Icon className="icon" />
                   {messages.nav[id]}
-                </button>
+                </Button>
               )
             })}
           </nav>
@@ -120,14 +121,9 @@ function TunerView() {
         </p>
       )}
 
-      <button
-        type="button"
-        className="app__button"
-        onClick={listening ? stop : start}
-        disabled={status === 'starting'}
-      >
+      <Button onClick={listening ? stop : start} disabled={status === 'starting'}>
         {listening ? common.stop : common.start}
-      </button>
+      </Button>
     </>
   )
 }

@@ -71,13 +71,7 @@
   gap: var(--space-2xs);
 }
 
-.routine__buttons button {
-  display: grid;
-  place-items: center;
-}
-
-.routine select,
-.routine button {
+.routine select {
   font: inherit;
   min-block-size: 2.5rem;
   padding: var(--space-2xs) var(--space-sm);
@@ -85,15 +79,6 @@
   background: transparent;
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
-}
-
-.routine button {
-  cursor: pointer;
-}
-
-.routine button:disabled {
-  opacity: 0.35;
-  cursor: default;
 }
 
 .routine__add {

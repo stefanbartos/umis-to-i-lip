@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { playPattern, unlockAudio } from '../audio/player'
+import { Button } from '../components/Button'
 import { useLanguage } from '../i18n/language'
 import { useNoteNames } from '../settings/notation'
 import { RoutineEditor } from './RoutineEditor'
@@ -56,9 +57,7 @@ export function WarmUp({ range, onMeasureRange }) {
     return (
       <section className="screen">
         <p className="hint">{t.needsRange}</p>
-        <button type="button" className="app__button" onClick={onMeasureRange}>
-          {common.measureRange}
-        </button>
+        <Button onClick={onMeasureRange}>{common.measureRange}</Button>
       </section>
     )
   }
@@ -68,9 +67,7 @@ export function WarmUp({ range, onMeasureRange }) {
       <section className="screen">
         <RoutineEditor routine={routine} onChange={updateRoutine} />
         {!voiceFound && <p className="hint">{t.noVoice}</p>}
-        <button type="button" className="app__button" onClick={start}>
-          {common.start}
-        </button>
+        <Button onClick={start}>{common.start}</Button>
       </section>
     )
   }
@@ -116,32 +113,22 @@ export function WarmUp({ range, onMeasureRange }) {
       <div className="actions">
         {done ? (
           <>
-            <button type="button" className="app__button" onClick={start}>
-              {t.again}
-            </button>
-            <button type="button" className="app__button app__button--secondary" onClick={stop}>
+            <Button onClick={start}>{t.again}</Button>
+            <Button variant="secondary" onClick={stop}>
               {t.edit}
-            </button>
+            </Button>
           </>
         ) : (
           <>
-            <button
-              type="button"
-              className="app__button"
-              onClick={() => (paused ? runner.current.resume() : runner.current.pause())}
-            >
+            <Button onClick={() => (paused ? runner.current.resume() : runner.current.pause())}>
               {paused ? t.resume : t.pause}
-            </button>
-            <button
-              type="button"
-              className="app__button app__button--secondary"
-              onClick={() => runner.current.next()}
-            >
+            </Button>
+            <Button variant="secondary" onClick={() => runner.current.next()}>
               {t.nextExercise}
-            </button>
-            <button type="button" className="app__button app__button--secondary" onClick={stop}>
+            </Button>
+            <Button variant="secondary" onClick={stop}>
               {common.stop}
-            </button>
+            </Button>
           </>
         )}
       </div>

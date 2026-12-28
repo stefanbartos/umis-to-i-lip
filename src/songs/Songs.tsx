@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ChevronLeftIcon from 'lucide-react/icons/chevron-left'
 import MinusIcon from 'lucide-react/icons/minus'
 import PlusIcon from 'lucide-react/icons/plus'
+import { Button } from '../components/Button'
 import { useMessages } from '../i18n/language'
 import { parseSong, transposeChord, usesGermanNotation } from './chords'
 import { loadTranspositions, saveTranspositions, SONGS } from './storage'
@@ -19,11 +20,11 @@ export function Songs() {
         <ul className="list">
           {SONGS.map((s) => (
             <li key={s.id}>
-              <button type="button" className="card songs__item" onClick={() => setOpenId(s.id)}>
+              <Button variant="plain" className="card songs__item" onClick={() => setOpenId(s.id)}>
                 <span className="songs__item-title">{s.title}</span>
                 {s.artist && <span className="songs__artist">{s.artist}</span>}
                 {!s.body.trim() && <span className="songs__item-empty">{t.noLyricsYet}</span>}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -38,10 +39,10 @@ export function Songs() {
   return (
     <section className="screen songs songs--open">
       <div className="songs__bar">
-        <button type="button" className="songs__link" onClick={() => setOpenId(null)}>
+        <Button variant="link" onClick={() => setOpenId(null)}>
           <ChevronLeftIcon className="icon" />
           {t.allSongs}
-        </button>
+        </Button>
       </div>
 
       <header className="songs__header">
@@ -70,29 +71,19 @@ function Transpose({ value, onChange }: TransposeProps) {
   const { songs: t } = useMessages()
   return (
     <div className="songs__transpose" role="group" aria-label={t.transpose}>
-      <button
-        type="button"
-        className="songs__step"
-        onClick={() => onChange(value - 1)}
-        aria-label={t.transposeDown}
-      >
+      <Button variant="round" onClick={() => onChange(value - 1)} aria-label={t.transposeDown}>
         <MinusIcon className="icon" />
-      </button>
+      </Button>
       <output className="songs__transpose-value" aria-live="polite">
         {value === 0 ? t.originalKey : t.transposedBy(value)}
       </output>
-      <button
-        type="button"
-        className="songs__step"
-        onClick={() => onChange(value + 1)}
-        aria-label={t.transposeUp}
-      >
+      <Button variant="round" onClick={() => onChange(value + 1)} aria-label={t.transposeUp}>
         <PlusIcon className="icon" />
-      </button>
+      </Button>
       {value !== 0 && (
-        <button type="button" className="songs__link" onClick={() => onChange(0)}>
+        <Button variant="link" onClick={() => onChange(0)}>
           {t.reset}
-        </button>
+        </Button>
       )}
     </div>
   )

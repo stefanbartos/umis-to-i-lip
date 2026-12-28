@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { startDrone, stopDrone } from '../audio/player'
+import { Button } from '../components/Button'
 import { useMessages } from '../i18n/language'
 import type { Reading } from '../pitch/detect'
 import type { Range } from '../range/storage'
@@ -84,12 +85,10 @@ export function DronePractice({ range, level, reading, onStop }: Props) {
       <TargetMeter reading={reading} target={target} toleranceCents={level.toleranceCents} />
 
       <div className="actions">
-        <button type="button" className="app__button" onClick={nextNote}>
-          {text.nextNote}
-        </button>
-        <button type="button" className="app__button app__button--secondary" onClick={onStop}>
+        <Button onClick={nextNote}>{text.nextNote}</Button>
+        <Button variant="secondary" onClick={onStop}>
           {common.stop}
-        </button>
+        </Button>
       </div>
     </section>
   )

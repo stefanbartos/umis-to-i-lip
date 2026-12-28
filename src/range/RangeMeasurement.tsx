@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Button } from '../components/Button'
 import { useMessages } from '../i18n/language'
 import { useNoteNames } from '../settings/notation'
 import { usePitch } from '../pitch/usePitch'
@@ -61,9 +62,7 @@ export function RangeMeasurement({ saved, onSave }: Props) {
             {error}
           </p>
         )}
-        <button type="button" className="app__button" onClick={begin}>
-          {saved ? t.measureAgain : common.measureRange}
-        </button>
+        <Button onClick={begin}>{saved ? t.measureAgain : common.measureRange}</Button>
       </section>
     )
   }
@@ -93,17 +92,12 @@ export function RangeMeasurement({ saved, onSave }: Props) {
       </dl>
 
       <div className="actions">
-        <button
-          type="button"
-          className="app__button"
-          onClick={save}
-          disabled={!range || range.lowest === range.highest}
-        >
+        <Button onClick={save} disabled={!range || range.lowest === range.highest}>
           {t.save}
-        </button>
-        <button type="button" className="app__button app__button--secondary" onClick={stop}>
+        </Button>
+        <Button variant="secondary" onClick={stop}>
           {t.cancel}
-        </button>
+        </Button>
       </div>
     </section>
   )

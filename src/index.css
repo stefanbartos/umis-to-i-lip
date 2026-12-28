@@ -90,30 +90,6 @@ legend {
   color: var(--muted);
 }
 
-.app__button {
-  min-inline-size: 12rem;
-  padding: var(--space-md) 2.5rem;
-  font: inherit;
-  font-size: var(--text-xl);
-  font-weight: 600;
-  color: var(--bg);
-  background: var(--accent);
-  border: none;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-}
-
-.app__button:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-.app__button--secondary {
-  color: var(--accent);
-  background: transparent;
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-
 .app__nav {
   display: flex;
   flex-wrap: wrap;
@@ -123,13 +99,9 @@ legend {
 
 .app__nav-button {
   padding: var(--space-xs) var(--space-lg);
-  font: inherit;
   font-weight: 600;
   color: var(--muted);
-  background: transparent;
-  border: none;
   border-radius: var(--radius-pill);
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
