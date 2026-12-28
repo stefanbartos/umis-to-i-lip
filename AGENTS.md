@@ -20,15 +20,16 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - **React + Vite**.
 - **Pitchy**: pitch detection (don't reinvent it).
 - **Tone.js**: playing tones and scales, transposing by a semitone.
-- **Plain JavaScript is enough.** Detecting the pitch of a single voice (~30 times per second, a few thousand samples) is light work for a modern laptop.
+- **TypeScript** (strict), adopted gradually: the setup is in place, the existing `.js`/`.jsx` files are not converted or checked yet. Write new files in TypeScript, and import them with the real extension (`./notes.ts`).
+- **No WebAssembly needed for pitch detection.** Detecting the pitch of a single voice (~30 times per second, a few thousand samples) is light work for a modern laptop.
 - Run pitch detection on the **main thread** first: read the microphone through an `AnalyserNode` about 30 times per second and pass the samples to Pitchy. Move it to an **AudioWorklet** only if the screen actually stutters (measure first).
 - Consider **WebAssembly** only for voice timbre analysis (a trained model). Measure first, and rewrite only if it is actually slow.
 
 ## Development
 
 - `npm install`, then `npm run dev` (Vite dev server; the microphone works on `localhost`).
-- `npm test` (Vitest), `npm run lint` (oxlint), `npm run format` (oxfmt; `npm run format:check` in CI), `npm run build`.
-- CI (`.github/workflows/ci.yml`) runs lint, format, tests and the build on every pull request. A push to `main` also deploys to GitHub Pages: https://stefanbartos.github.io/umis-to-i-lip/. That build sets `WITHOUT_LYRICS=true`, which leaves out the text of all songs (see `vite.config.js` and Licensing below).
+- `npm test` (Vitest), `npm run typecheck` (tsc; checks only, Vite compiles), `npm run lint` (oxlint), `npm run format` (oxfmt; `npm run format:check` in CI), `npm run build`.
+- CI (`.github/workflows/ci.yml`) runs lint, format, type checks, tests and the build on every pull request. A push to `main` also deploys to GitHub Pages: https://stefanbartos.github.io/umis-to-i-lip/. That build sets `WITHOUT_LYRICS=true`, which leaves out the text of all songs (see `vite.config.js` and Licensing below).
 - `src/pitch/`: note math (`notes.js`), detection of one frame of samples with Pitchy (`detect.js`), and the React hook that reads the microphone (`usePitch.js`).
 - `src/range/`: range measurement. A note counts only once it is held for 300 ms (`rangeTracker.js`); the range is saved in `localStorage` as MIDI note numbers (`storage.js`).
 - `src/intonation/`: intonation training. Difficulty levels with note count and tolerance in cents (`levels.js`), picking notes inside the range, away from its edges (`pickNotes.js`), splitting what is sung into notes and scoring them (`noteCollector.js`: a note ends when the singer stops or changes pitch and counts if it lasted at least 600 ms; it can be held as long as the singer likes, and its pitch is the average over the whole note except the first 150 ms). Listening has no time limit: the singer takes as long as they need (and can replay the notes), presses Done, and the last notes they sang are scored.
