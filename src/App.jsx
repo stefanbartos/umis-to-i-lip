@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { SettingsIcon } from 'lucide-react'
 import {
   LanguageContext,
   LANGUAGES,
@@ -14,7 +15,6 @@ import { WarmUp } from './warmup/WarmUp'
 import { loadRange, saveRange } from './range/storage'
 import { loadNotation, NotationContext, saveNotation } from './settings/notation'
 import { Settings } from './settings/Settings'
-import { GearIcon } from './icons/GearIcon'
 import { Songs } from './songs/Songs'
 import { useView } from './navigation/useView'
 
@@ -53,7 +53,7 @@ export default function App() {
                 aria-current={view === id ? 'page' : undefined}
                 onClick={() => setView(id)}
               >
-                {id === 'settings' && <GearIcon className="app__nav-icon" />}
+                {id === 'settings' && <SettingsIcon className="app__nav-icon" />}
                 {messages.nav[id]}
               </button>
             ))}
