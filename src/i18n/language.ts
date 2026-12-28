@@ -24,6 +24,7 @@ export const LANGUAGES: Record<LanguageId, Language> = {
   sk: { name: 'Slovenčina', locale: 'sk-SK', messages: sk },
   cs: { name: 'Čeština', locale: 'cs-CZ', messages: cs },
 }
+export const LANGUAGE_IDS = Object.keys(LANGUAGES) as LanguageId[]
 export const DEFAULT_LANGUAGE: LanguageId = 'en'
 
 const isLanguage = (value: string | null): value is LanguageId =>
@@ -62,7 +63,7 @@ export function saveLanguage(
   return language
 }
 
-export const LanguageContext = createContext(DEFAULT_LANGUAGE)
+export const LanguageContext = createContext<LanguageId>(DEFAULT_LANGUAGE)
 
 export function useLanguage() {
   return LANGUAGES[useContext(LanguageContext)]

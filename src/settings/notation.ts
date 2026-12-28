@@ -28,7 +28,7 @@ export function saveNotation(
   return notation
 }
 
-export const NotationContext = createContext(DEFAULT_NOTATION)
+export const NotationContext = createContext<Notation>(DEFAULT_NOTATION)
 
 // Note-name helpers bound to the notation the singer picked.
 export function useNoteNames() {

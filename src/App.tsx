@@ -19,7 +19,7 @@ import { Settings } from './settings/Settings'
 import { Songs } from './songs/Songs'
 import { useView } from './navigation/useView'
 
-const VIEW_IDS = ['warmup', 'range', 'intonation', 'songs', 'tuner', 'settings']
+const VIEW_IDS = ['warmup', 'range', 'intonation', 'songs', 'tuner', 'settings'] as const
 
 export default function App() {
   const [range, setRange] = useState(loadRange)
