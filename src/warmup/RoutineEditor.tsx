@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Button } from '../components/Button'
 import { useMessages } from '../i18n/language'
 import { directionById, DIRECTIONS, exerciseById, EXERCISES } from './exercises'
 import type { Routine, RoutineItem } from './routine'
@@ -44,30 +45,30 @@ export function RoutineEditor({ routine, onChange }: Props) {
                 ))}
               </select>
               <span className="routine__buttons">
-                <button
-                  type="button"
+                <Button
+                  variant="outline"
                   aria-label={t.moveUp(name)}
                   disabled={i === 0}
                   onClick={() => move(i, -1)}
                 >
                   ↑
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  variant="outline"
                   aria-label={t.moveDown(name)}
                   disabled={i === routine.length - 1}
                   onClick={() => move(i, 1)}
                 >
                   ↓
-                </button>
-                <button
-                  type="button"
+                </Button>
+                <Button
+                  variant="outline"
                   aria-label={t.remove(name)}
                   disabled={routine.length === 1}
                   onClick={() => remove(i)}
                 >
                   ✕
-                </button>
+                </Button>
               </span>
             </li>
           )
@@ -85,12 +86,12 @@ export function RoutineEditor({ routine, onChange }: Props) {
             </option>
           ))}
         </select>
-        <button
-          type="button"
+        <Button
+          variant="outline"
           onClick={() => onChange([...routine, { exerciseId: toAdd, direction: 'up' }])}
         >
           {t.addExercise}
-        </button>
+        </Button>
       </div>
     </div>
   )

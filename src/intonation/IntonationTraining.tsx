@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { playNotes, unlockAudio } from '../audio/player'
+import { Button } from '../components/Button'
 import { ChoiceCard } from '../components/ChoiceCard'
 import { useMessages } from '../i18n/language'
 import { useNoteNames } from '../settings/notation'
@@ -153,9 +154,7 @@ export function IntonationTraining({ range, onMeasureRange }: Props) {
     return (
       <section className="screen">
         <p className="hint">{text.needsRange}</p>
-        <button type="button" className="app__button" onClick={onMeasureRange}>
-          {common.measureRange}
-        </button>
+        <Button onClick={onMeasureRange}>{common.measureRange}</Button>
       </section>
     )
   }
@@ -195,14 +194,9 @@ export function IntonationTraining({ range, onMeasureRange }: Props) {
             {error}
           </p>
         )}
-        <button
-          type="button"
-          className="app__button"
-          onClick={begin}
-          disabled={status === 'starting'}
-        >
+        <Button onClick={begin} disabled={status === 'starting'}>
           {common.start}
-        </button>
+        </Button>
       </section>
     )
   }
@@ -270,45 +264,25 @@ export function IntonationTraining({ range, onMeasureRange }: Props) {
       <div className="actions">
         {phase === 'results' && (
           <>
-            <button
-              type="button"
-              className="app__button"
-              onClick={() => playRound(pickNotes(range, level))}
-            >
-              {text.next}
-            </button>
-            <button
-              type="button"
-              className="app__button app__button--secondary"
-              onClick={() => playRound(targets)}
-            >
+            <Button onClick={() => playRound(pickNotes(range, level))}>{text.next}</Button>
+            <Button variant="secondary" onClick={() => playRound(targets)}>
               {text.tryAgain}
-            </button>
+            </Button>
           </>
         )}
         {phase === 'listening' && (
           <>
-            <button
-              type="button"
-              className="app__button"
-              onClick={() => finish(round.current.id)}
-              disabled={replaying}
-            >
+            <Button onClick={() => finish(round.current.id)} disabled={replaying}>
               {text.done}
-            </button>
-            <button
-              type="button"
-              className="app__button app__button--secondary"
-              onClick={replay}
-              disabled={replaying}
-            >
+            </Button>
+            <Button variant="secondary" onClick={replay} disabled={replaying}>
               {text.playAgain}
-            </button>
+            </Button>
           </>
         )}
-        <button type="button" className="app__button app__button--secondary" onClick={quit}>
+        <Button variant="secondary" onClick={quit}>
           {phase === 'results' ? text.changeLevel : common.stop}
-        </button>
+        </Button>
       </div>
     </section>
   )
