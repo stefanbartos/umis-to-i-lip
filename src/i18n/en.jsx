@@ -1,5 +1,7 @@
-const plural = (n, one, many) => (Math.abs(n) === 1 ? one : many)
-const semitones = (n) => `${n} ${plural(n, 'semitone', 'semitones')}`
+import { pluralFor } from './plural.js'
+
+const plural = pluralFor('en')
+const semitones = (n) => `${n} ${plural(n, { one: 'semitone', other: 'semitones' })}`
 
 export const en = {
   nav: {
@@ -60,7 +62,8 @@ export const en = {
     needsRange: 'Intonation training uses notes from your range. Measure it first.',
     difficulty: 'Difficulty',
     levels: { easy: 'Easy', medium: 'Medium', hard: 'Hard', expert: 'Expert' },
-    levelDetail: (notes, cents) => `${notes} ${plural(notes, 'note', 'notes')}, ±${cents} cents`,
+    levelDetail: (notes, cents) =>
+      `${notes} ${plural(notes, { one: 'note', other: 'notes' })}, ±${cents} cents`,
     keepPlaying: 'Keep the note playing while I sing',
     droneHint:
       'The note keeps sounding until you stop it. Use wired headphones: with speakers, the microphone hears the note instead of you.',

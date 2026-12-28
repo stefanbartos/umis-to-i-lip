@@ -1,10 +1,7 @@
-// Czech has three forms: 1 tón, 2–4 tóny, 5 and more (and 0) tónů.
-const plural = (n, one, few, many) => {
-  const count = Math.abs(n)
-  if (count === 1) return one
-  return count >= 2 && count <= 4 ? few : many
-}
-const semitones = (n) => `${n} ${plural(n, 'půltón', 'půltóny', 'půltónů')}`
+import { pluralFor } from './plural.js'
+
+const plural = pluralFor('cs')
+const semitones = (n) => `${n} ${plural(n, { one: 'půltón', few: 'půltóny', other: 'půltónů' })}`
 
 export const cs = {
   nav: {
@@ -25,7 +22,7 @@ export const cs = {
     inTune: 'Čistě',
     flat: 'Nízko',
     sharp: 'Vysoko',
-    cents: (n) => `${n} ${plural(n, 'cent', 'centy', 'centů')}`,
+    cents: (n) => `${n} ${plural(n, { one: 'cent', few: 'centy', other: 'centů' })}`,
   },
   microphone: {
     blocked:
@@ -65,7 +62,7 @@ export const cs = {
     difficulty: 'Obtížnost',
     levels: { easy: 'Lehká', medium: 'Střední', hard: 'Těžká', expert: 'Expert' },
     levelDetail: (notes, cents) =>
-      `${notes} ${plural(notes, 'tón', 'tóny', 'tónů')}, ±${cents} ${plural(cents, 'cent', 'centy', 'centů')}`,
+      `${notes} ${plural(notes, { one: 'tón', few: 'tóny', other: 'tónů' })}, ±${cents} ${plural(cents, { one: 'cent', few: 'centy', other: 'centů' })}`,
     keepPlaying: 'Nechat tón znít, zatímco zpívám',
     droneHint:
       'Tón zní, dokud ho nezastavíš. Použij kabelová sluchátka: s reproduktory mikrofon slyší tón místo tebe.',
