@@ -30,6 +30,15 @@
   color: var(--text);
 }
 
+/* The theme picked in Settings (src/settings/theme.ts); otherwise the device decides. */
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
 * {
   box-sizing: border-box;
 }

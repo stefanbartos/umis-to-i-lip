@@ -14,6 +14,7 @@ import { RangeMeasurement } from './range/RangeMeasurement'
 import { WarmUp } from './warmup/WarmUp'
 import { loadRange, saveRange } from './range/storage'
 import { loadNotation, NotationContext, saveNotation } from './settings/notation'
+import { applyTheme, loadTheme, saveTheme } from './settings/theme'
 import { Settings } from './settings/Settings'
 import { Songs } from './songs/Songs'
 import { useView } from './navigation/useView'
@@ -24,6 +25,7 @@ export default function App() {
   const [range, setRange] = useState(loadRange)
   const [language, setLanguage] = useState(loadLanguage)
   const [notation, setNotation] = useState(loadNotation)
+  const [theme, setTheme] = useState(loadTheme)
   // Range measurement comes first: everything else depends on it.
   const [view, setView] = useView(VIEW_IDS, range ? 'warmup' : 'range')
 
@@ -32,6 +34,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language
   }, [language])
+
+  useEffect(() => applyTheme(theme), [theme])
 
   return (
     <LanguageContext value={language}>
@@ -72,6 +76,8 @@ export default function App() {
             <Settings
               language={language}
               onLanguageChange={(l) => setLanguage(saveLanguage(l))}
+              theme={theme}
+              onThemeChange={(th) => setTheme(saveTheme(th))}
               notation={notation}
               onNotationChange={(n) => setNotation(saveNotation(n))}
             />

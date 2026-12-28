@@ -29,6 +29,53 @@
   margin: 0;
 }
 
+/* Radio buttons shown as one row of icon buttons, as wide as the cards. */
+.settings__segments {
+  display: flex;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.settings__segment {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--space-xs);
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.settings__segment:hover {
+  color: var(--text);
+}
+
+.settings__segment:has(input:checked) {
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 15%, transparent);
+}
+
+/* The radio button fills the segment, invisible; the segment shows its state. */
+.settings__segment input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.settings__segment:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+}
+
+.settings__segment-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
 .settings__option-text {
   display: flex;
   flex-direction: column;

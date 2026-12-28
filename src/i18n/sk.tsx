@@ -129,6 +129,8 @@ export const sk: Messages = {
   },
   settings: {
     language: 'Jazyk',
+    theme: 'Vzhľad',
+    themes: { system: 'Podľa zariadenia', light: 'Svetlý', dark: 'Tmavý' },
     noteNames: 'Názvy tónov',
     notations: { scientific: 'Medzinárodné', helmholtz: 'Slovenské / české' },
     notationHint: (middleC, example) => `Stredné C = ${middleC} · napr. ${example}`,

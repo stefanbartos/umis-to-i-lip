@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved theme before the first paint (see src/settings/theme.ts).
+      try {
+        const theme = localStorage.getItem('lip.theme')
+        if (theme) document.querySelector('meta[name="color-scheme"]').content = theme
+      } catch {
+        // Storage unavailable: follow the device.
+      }
+    </script>
     <title>Líp</title>
   </head>
   <body>
