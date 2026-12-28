@@ -88,7 +88,7 @@ export const sk = {
   },
   warmup: {
     needsRange: 'Rozcvička prechádza tvojím rozsahom. Najprv si ho zmeraj.',
-    exercises: { 'lip-roll': 'Bzučanie perami', humming: 'Brumendo' },
+    exercises: { 'lip-roll': 'Lip roll', humming: 'Brumendo' },
     directions: { up: 'Hore', down: 'Dole', 'up-down': 'Hore a dole' },
     noVoice:
       'V tomto prehliadači sa nenašiel slovenský hlas, takže hlasové pokyny môžu znieť zvláštne. V systéme macOS ho pridáš v časti Nastavenia systému → Prístupnosť → Predčítaný obsah.',
@@ -114,7 +114,7 @@ export const sk = {
     nextExercise: 'Ďalšie cvičenie',
   },
   speech: {
-    exercises: { 'lip-roll': 'Bzučanie perami', humming: 'Brumendo' },
+    exercises: { 'lip-roll': 'Lip roll', humming: 'Brumendo' },
     directions: { up: 'smerom hore', down: 'smerom dole', 'up-down': 'hore a dole' },
     done: 'Rozcvička je hotová. Výborne!',
   },

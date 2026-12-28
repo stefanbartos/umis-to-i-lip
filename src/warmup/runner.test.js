@@ -52,7 +52,7 @@ describe('createWarmUpRunner', () => {
     await flush()
     for (let i = 0; i < 8; i++) await sound.finish()
     expect(sound.log).toEqual([
-      'say: Bzučanie perami, smerom hore.',
+      'say: Lip roll, smerom hore.',
       'lip-roll@50',
       'lip-roll@51',
       'lip-roll@52',
