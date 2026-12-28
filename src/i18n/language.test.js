@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { EXERCISES, DIRECTIONS } from '../warmup/exercises.js'
 import { LEVELS } from '../intonation/levels.js'
 import { NOTATIONS } from '../pitch/notes.js'
-import { DEFAULT_LANGUAGE, LANGUAGES, loadLanguage, saveLanguage } from './language.js'
+import {
+  DEFAULT_LANGUAGE,
+  detectLanguage,
+  LANGUAGES,
+  loadLanguage,
+  saveLanguage,
+} from './language.js'
 
 function memoryStorage() {
   const data = new Map()
@@ -24,21 +30,35 @@ function shape(messages) {
     .toSorted()
 }
 
+describe('browser language', () => {
+  it.each([
+    [['sk-SK', 'en-US'], 'sk'],
+    [['cs'], 'cs'],
+    [['CS-cz'], 'cs'],
+    [['en-GB', 'sk'], 'en'],
+    [['de-DE', 'sk', 'en'], 'sk'],
+    [['de-DE'], DEFAULT_LANGUAGE],
+    [[], DEFAULT_LANGUAGE],
+  ])('%j → %s', (preferred, language) => {
+    expect(detectLanguage(preferred)).toBe(language)
+  })
+})
+
 describe('language storage', () => {
-  it('uses the default when nothing is saved', () => {
-    expect(loadLanguage(memoryStorage())).toBe(DEFAULT_LANGUAGE)
+  it("uses the browser's language when nothing is saved", () => {
+    expect(loadLanguage(memoryStorage(), ['cs-CZ'])).toBe('cs')
   })
 
   it('saves and loads the language', () => {
     const storage = memoryStorage()
     saveLanguage('sk', storage)
-    expect(loadLanguage(storage)).toBe('sk')
+    expect(loadLanguage(storage, ['cs-CZ'])).toBe('sk')
   })
 
   it('ignores unknown values', () => {
     const storage = memoryStorage()
     storage.setItem('lip.language', 'xx')
-    expect(loadLanguage(storage)).toBe(DEFAULT_LANGUAGE)
+    expect(loadLanguage(storage, ['cs-CZ'])).toBe('cs')
     expect(() => saveLanguage('xx', storage)).toThrow('Unknown language: xx')
   })
 })

@@ -16,14 +16,24 @@ export const LANGUAGES = {
 }
 export const DEFAULT_LANGUAGE = 'en'
 
-export function loadLanguage(storage = globalThis.localStorage) {
+// The first of the browser's preferred languages the app has, e.g. "sk-SK" → sk.
+export function detectLanguage(preferred = globalThis.navigator?.languages ?? []) {
+  return (
+    preferred
+      .map((tag) => tag.toLowerCase().split('-')[0])
+      .find((id) => Object.hasOwn(LANGUAGES, id)) ?? DEFAULT_LANGUAGE
+  )
+}
+
+// The language picked in Settings, otherwise the browser's.
+export function loadLanguage(storage = globalThis.localStorage, preferred = undefined) {
   try {
     const value = storage.getItem(KEY)
     if (Object.hasOwn(LANGUAGES, value)) return value
   } catch {
-    // Storage unavailable: fall back to the default.
+    // Storage unavailable: fall back to the browser's language.
   }
-  return DEFAULT_LANGUAGE
+  return detectLanguage(preferred)
 }
 
 export function saveLanguage(language, storage = globalThis.localStorage) {
