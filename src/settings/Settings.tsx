@@ -3,10 +3,19 @@ import MoonIcon from 'lucide-react/icons/moon'
 import SunIcon from 'lucide-react/icons/sun'
 import { ChoiceCard } from '../components/ChoiceCard'
 import { SegmentedControl } from '../components/SegmentedControl'
-import { LANGUAGES, useMessages } from '../i18n/language'
-import { midiToLabel, NOTATIONS } from '../pitch/notes'
-import { THEMES } from './theme'
+import { LANGUAGE_IDS, LANGUAGES, useMessages, type LanguageId } from '../i18n/language'
+import { midiToLabel, NOTATION_IDS, NOTATIONS, type Notation } from '../pitch/notes'
+import { THEMES, type Theme } from './theme'
 import './Settings.css'
+
+interface Props {
+  language: LanguageId
+  onLanguageChange: (language: LanguageId) => void
+  theme: Theme
+  onThemeChange: (theme: Theme) => void
+  notation: Notation
+  onNotationChange: (notation: Notation) => void
+}
 
 const MIDDLE_C = 60
 
@@ -20,7 +29,7 @@ export function Settings({
   onThemeChange,
   notation,
   onNotationChange,
-}) {
+}: Props) {
   const { settings: t } = useMessages()
   return (
     <section className="settings">
@@ -35,7 +44,7 @@ export function Settings({
       </fieldset>
       <fieldset className="settings__group">
         <legend className="settings__legend">{t.language}</legend>
-        {Object.entries(LANGUAGES).map(([id, { name }]) => (
+        {LANGUAGE_IDS.map((id) => (
           <ChoiceCard
             key={id}
             name="language"
@@ -43,13 +52,13 @@ export function Settings({
             checked={language === id}
             onChange={onLanguageChange}
           >
-            <strong lang={id}>{name}</strong>
+            <strong lang={id}>{LANGUAGES[id].name}</strong>
           </ChoiceCard>
         ))}
       </fieldset>
       <fieldset className="settings__group">
         <legend className="settings__legend">{t.noteNames}</legend>
-        {Object.entries(NOTATIONS).map(([id, { example }]) => (
+        {NOTATION_IDS.map((id) => (
           <ChoiceCard
             key={id}
             name="notation"
@@ -59,7 +68,9 @@ export function Settings({
           >
             <span className="settings__option-text">
               <strong>{t.notations[id]}</strong>
-              <span className="detail">{t.notationHint(midiToLabel(MIDDLE_C, id), example)}</span>
+              <span className="detail">
+                {t.notationHint(midiToLabel(MIDDLE_C, id), NOTATIONS[id].example)}
+              </span>
             </span>
           </ChoiceCard>
         ))}

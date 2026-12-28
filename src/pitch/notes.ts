@@ -49,6 +49,7 @@ export const NOTATIONS = {
   helmholtz: { example: 'c1, fis, h1' },
 }
 export type Notation = keyof typeof NOTATIONS
+export const NOTATION_IDS = Object.keys(NOTATIONS) as Notation[]
 export const DEFAULT_NOTATION: Notation = 'helmholtz'
 
 const HELMHOLTZ_NAMES = ['c', 'cis', 'd', 'dis', 'e', 'f', 'fis', 'g', 'gis', 'a', 'ais', 'h']
