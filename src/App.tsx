@@ -74,7 +74,7 @@ export default function App() {
                   aria-current={view === id ? 'page' : undefined}
                   onClick={() => setView(id)}
                 >
-                  <Icon className="app__nav-icon" />
+                  <Icon className="icon" />
                   {messages.nav[id]}
                 </Button>
               )
