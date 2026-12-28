@@ -16,19 +16,6 @@
   color: var(--muted);
 }
 
-.settings__option {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: center;
-}
-
-.settings__option input {
-  accent-color: var(--accent);
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
-  margin: 0;
-}
-
 .settings__option-text {
   display: flex;
   flex-direction: column;

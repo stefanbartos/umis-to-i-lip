@@ -197,22 +197,3 @@ legend {
   border: 2px solid var(--line);
   border-radius: var(--radius-md);
 }
-
-/* A card with a radio button inside: the whole card is the choice. */
-.card--choice {
-  cursor: pointer;
-}
-
-.card--choice:has(input:checked) {
-  border-color: var(--accent);
-  background: color-mix(in oklab, var(--accent) 10%, transparent);
-}
-
-.card--choice:has(input:focus-visible) {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.card--choice input:focus-visible {
-  outline: none;
-}

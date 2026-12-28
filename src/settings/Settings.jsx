@@ -1,6 +1,7 @@
 import MonitorIcon from 'lucide-react/icons/monitor'
 import MoonIcon from 'lucide-react/icons/moon'
 import SunIcon from 'lucide-react/icons/sun'
+import { ChoiceCard } from '../components/ChoiceCard'
 import { SegmentedControl } from '../components/SegmentedControl'
 import { LANGUAGES, useMessages } from '../i18n/language'
 import { midiToLabel, NOTATIONS } from '../pitch/notes'
@@ -35,34 +36,32 @@ export function Settings({
       <fieldset className="settings__group">
         <legend className="settings__legend">{t.language}</legend>
         {Object.entries(LANGUAGES).map(([id, { name }]) => (
-          <label key={id} className="card card--choice settings__option">
-            <input
-              type="radio"
-              name="language"
-              value={id}
-              checked={language === id}
-              onChange={() => onLanguageChange(id)}
-            />
+          <ChoiceCard
+            key={id}
+            name="language"
+            value={id}
+            checked={language === id}
+            onChange={onLanguageChange}
+          >
             <strong lang={id}>{name}</strong>
-          </label>
+          </ChoiceCard>
         ))}
       </fieldset>
       <fieldset className="settings__group">
         <legend className="settings__legend">{t.noteNames}</legend>
         {Object.entries(NOTATIONS).map(([id, { example }]) => (
-          <label key={id} className="card card--choice settings__option">
-            <input
-              type="radio"
-              name="notation"
-              value={id}
-              checked={notation === id}
-              onChange={() => onNotationChange(id)}
-            />
+          <ChoiceCard
+            key={id}
+            name="notation"
+            value={id}
+            checked={notation === id}
+            onChange={onNotationChange}
+          >
             <span className="settings__option-text">
               <strong>{t.notations[id]}</strong>
               <span className="detail">{t.notationHint(midiToLabel(MIDDLE_C, id), example)}</span>
             </span>
-          </label>
+          </ChoiceCard>
         ))}
       </fieldset>
     </section>

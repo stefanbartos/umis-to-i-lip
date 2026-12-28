@@ -1,0 +1,39 @@
+.choice-card {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  cursor: pointer;
+}
+
+.choice-card:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+
+.choice-card:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choice-card input {
+  accent-color: var(--accent);
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+}
+
+.choice-card input:focus-visible {
+  outline: none;
+}
+
+.choice-card--no-radio {
+  display: grid;
+  gap: var(--space-2xs);
+  align-items: normal;
+  padding: var(--space-sm);
+}
+
+.choice-card--no-radio input {
+  position: absolute;
+  opacity: 0;
+}
