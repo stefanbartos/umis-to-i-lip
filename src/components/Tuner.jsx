@@ -1,4 +1,4 @@
-import { useMessages } from '../i18n/language.js'
+import { useMessages } from '../i18n/language.ts'
 import { useNoteNames } from '../settings/notation.js'
 import './Tuner.css'
 

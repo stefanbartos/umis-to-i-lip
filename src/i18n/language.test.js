@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { EXERCISES, DIRECTIONS } from '../warmup/exercises.js'
-import { LEVELS } from '../intonation/levels.js'
-import { NOTATIONS } from '../pitch/notes.js'
-import { DEFAULT_LANGUAGE, LANGUAGES, loadLanguage, saveLanguage } from './language.js'
+import { EXERCISES, DIRECTIONS } from '../warmup/exercises.ts'
+import { LEVELS } from '../intonation/levels.ts'
+import { NOTATIONS } from '../pitch/notes.ts'
+import { DEFAULT_LANGUAGE, LANGUAGES, loadLanguage, saveLanguage } from './language.ts'
 
 function memoryStorage() {
   const data = new Map()

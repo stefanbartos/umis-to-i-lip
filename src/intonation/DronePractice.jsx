@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { startDrone, stopDrone } from '../audio/player.js'
-import { useMessages } from '../i18n/language.js'
+import { useMessages } from '../i18n/language.ts'
 import { useNoteNames } from '../settings/notation.js'
-import { pickNotes } from './pickNotes.js'
+import { pickNotes } from './pickNotes.ts'
 import { PitchTrace } from './PitchTrace.jsx'
 import { TargetMeter } from './TargetMeter.jsx'
 

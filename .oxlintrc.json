@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "oxc", "unicorn", "import", "jsx-a11y", "promise"],
+  "plugins": ["react", "typescript", "oxc", "unicorn", "import", "jsx-a11y", "promise"],
   "env": { "browser": true, "es2024": true },
   "categories": {
     "correctness": "error",
@@ -40,7 +40,7 @@
   },
   "overrides": [
     {
-      "files": ["**/*.test.{js,jsx}"],
+      "files": ["**/*.test.{js,jsx,ts,tsx}"],
       "plugins": ["vitest"],
       "rules": {
         "vitest/expect-expect": "error",

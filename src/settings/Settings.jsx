@@ -1,5 +1,5 @@
-import { LANGUAGES, useMessages } from '../i18n/language.js'
-import { midiToLabel, NOTATIONS } from '../pitch/notes.js'
+import { LANGUAGES, useMessages } from '../i18n/language.ts'
+import { midiToLabel, NOTATIONS } from '../pitch/notes.ts'
 import './Settings.css'
 
 const MIDDLE_C = 60

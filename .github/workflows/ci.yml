@@ -28,6 +28,9 @@ jobs:
       - name: Format
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format:check
+      - name: Types
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run typecheck
       - name: Test
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
