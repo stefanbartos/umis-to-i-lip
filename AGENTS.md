@@ -21,7 +21,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - **Pitchy**: pitch detection (don't reinvent it).
 - **Tone.js**: playing tones and scales, transposing by a semitone.
 - **Lucide** (`lucide-react`): icons. Import each from its own file, under an `…Icon` name: `import SettingsIcon from 'lucide-react/icons/settings'` (oxlint rejects imports from `lucide-react` itself); they take the text colour and are hidden from screen readers by default.
-- **TypeScript** (strict), adopted gradually: the logic and most components are converted; `App`, `Settings`, `WarmUp`, `main` and the tests are still JavaScript. Write new files in TypeScript. Import without the extension (`./notes`), except for assets such as `.css`.
+- **TypeScript** (strict), adopted gradually: only `App`, `Settings`, `WarmUp`, `main` and two tests (`language`, `runner`) are still JavaScript. Write new files in TypeScript. Import without the extension (`./notes`), except for assets such as `.css`.
 - **No WebAssembly needed for pitch detection.** Detecting the pitch of a single voice (~30 times per second, a few thousand samples) is light work for a modern laptop.
 - Run pitch detection on the **main thread** first: read the microphone through an `AnalyserNode` about 30 times per second and pass the samples to Pitchy. Move it to an **AudioWorklet** only if the screen actually stutters (measure first).
 - Consider **WebAssembly** only for voice timbre analysis (a trained model). Measure first, and rewrite only if it is actually slow.
@@ -41,6 +41,7 @@ A web app for voice training for singers. This file sums up what was agreed duri
 - `src/settings/theme.ts`: the colour theme (same as the device by default, light or dark), picked in Settings and saved in `localStorage`. It sets `<meta name="color-scheme">`, which `index.css` maps to `color-scheme`; a small script in `index.html` applies it before the first paint. Write colours as `light-dark()` variables in `src/index.css`, not with `prefers-color-scheme`, which ignores the choice.
 - `src/components/`: parts shared by screens. To pick one of a few options, use `ChoiceCard` (cards with text) or `SegmentedControl` (a row of icons), not a bare `<input type="radio">`.
 - Styles are plain CSS, no framework. `src/index.css` holds the variables (colours, spacing, text sizes, corner radius), the one focus outline, and the classes shared by all screens (`screen`, `actions`, `list`, `card`, `hint`, `detail`, `error`). Each feature's own CSS file holds only what is specific to it; reuse the shared classes and variables first.
+- Tests of saved data use `src/testing/memoryStorage.ts` in place of `localStorage`.
 - Test pitch detection with generated signals (sine waves at known frequencies), not a real microphone.
 - Work in a git worktree, never in the main checkout.
 

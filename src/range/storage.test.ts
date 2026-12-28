@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { memoryStorage } from '../testing/memoryStorage'
 import { loadRange, saveRange } from './storage'
-
-function memoryStorage() {
-  const data = new Map()
-  return {
-    getItem: (k) => (data.has(k) ? data.get(k) : null),
-    setItem: (k, v) => data.set(k, String(v)),
-  }
-}
 
 describe('range storage', () => {
   it('returns null when nothing is saved', () => {

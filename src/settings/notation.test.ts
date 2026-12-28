@@ -1,14 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { memoryStorage } from '../testing/memoryStorage'
 import { DEFAULT_NOTATION } from '../pitch/notes'
 import { loadNotation, saveNotation } from './notation'
-
-function memoryStorage() {
-  const data = new Map()
-  return {
-    getItem: (k) => (data.has(k) ? data.get(k) : null),
-    setItem: (k, v) => data.set(k, String(v)),
-  }
-}
 
 describe('notation storage', () => {
   it('uses the default when nothing is saved', () => {
@@ -27,6 +20,7 @@ describe('notation storage', () => {
     const storage = memoryStorage()
     storage.setItem('lip.notation', 'solfege')
     expect(loadNotation(storage)).toBe(DEFAULT_NOTATION)
+    // @ts-expect-error: not a notation
     expect(() => saveNotation('solfege', storage)).toThrow('Unknown notation: solfege')
   })
 })

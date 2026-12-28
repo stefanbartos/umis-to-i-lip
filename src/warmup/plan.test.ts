@@ -8,7 +8,7 @@ describe('planRoots', () => {
   it('goes up by semitones, keeping the pattern inside the range minus the margins', () => {
     const roots = planRoots(fifth, 'up', range)
     expect(roots[0]).toBe(40 + EDGE_MARGIN)
-    expect(roots.at(-1) + 7).toBe(64 - EDGE_MARGIN)
+    expect(roots.at(-1)).toBe(64 - EDGE_MARGIN - 7)
     roots.slice(1).forEach((r, i) => expect(r - roots[i]).toBe(1))
   })
 

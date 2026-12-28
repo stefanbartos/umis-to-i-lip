@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { memoryStorage } from '../testing/memoryStorage'
 import { loadTranspositions, saveTranspositions, SONGS } from './storage'
-
-function memoryStorage() {
-  const data = new Map()
-  return {
-    getItem: (k) => (data.has(k) ? data.get(k) : null),
-    setItem: (k, v) => data.set(k, String(v)),
-  }
-}
 
 describe('songs', () => {
   it('ships Chlap z kríža with chords', () => {
