@@ -1,6 +1,7 @@
 import MonitorIcon from 'lucide-react/icons/monitor'
 import MoonIcon from 'lucide-react/icons/moon'
 import SunIcon from 'lucide-react/icons/sun'
+import { SegmentedControl } from '../components/SegmentedControl'
 import { LANGUAGES, useMessages } from '../i18n/language'
 import { midiToLabel, NOTATIONS } from '../pitch/notes'
 import { THEMES } from './theme'
@@ -24,24 +25,12 @@ export function Settings({
     <section className="settings">
       <fieldset className="settings__group">
         <legend className="settings__legend">{t.theme}</legend>
-        <div className="settings__segments">
-          {THEMES.map((id) => {
-            const Icon = THEME_ICONS[id]
-            return (
-              <label key={id} className="settings__segment" title={t.themes[id]}>
-                <input
-                  type="radio"
-                  name="theme"
-                  value={id}
-                  aria-label={t.themes[id]}
-                  checked={theme === id}
-                  onChange={() => onThemeChange(id)}
-                />
-                <Icon className="settings__segment-icon" />
-              </label>
-            )
-          })}
-        </div>
+        <SegmentedControl
+          name="theme"
+          options={THEMES.map((id) => ({ value: id, label: t.themes[id], Icon: THEME_ICONS[id] }))}
+          value={theme}
+          onChange={onThemeChange}
+        />
       </fieldset>
       <fieldset className="settings__group">
         <legend className="settings__legend">{t.language}</legend>
